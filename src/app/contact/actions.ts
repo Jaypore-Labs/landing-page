@@ -3,6 +3,7 @@
 import { after } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { notifyInquiry } from "./notify";
+import { spamReason } from "./spam";
 
 export type InquiryInput = {
   name: string;
@@ -13,6 +14,10 @@ export type InquiryInput = {
   source?: string;
   heardFrom?: string;
   aiPrompt?: string;
+  /** Hidden field; people never see it, bots fill it in. */
+  website?: string;
+  /** Milliseconds between the form rendering and submit. */
+  elapsedMs?: number;
 };
 
 export type InquiryResult =
@@ -49,6 +54,35 @@ export async function submitInquiry(input: InquiryInput): Promise<InquiryResult>
     heard_from: input.heardFrom?.trim().slice(0, 64) || null,
     ai_prompt: input.aiPrompt?.trim().slice(0, 2000) || null,
   };
+
+  // Bots get the normal success message so they don't adapt. Their rows are
+  // kept with status "spam" for review, and no email is sent.
+  const spam = spamReason({
+    name,
+    email,
+    company: record.company,
+    message,
+    honeypot: input.website,
+    elapsedMs: input.elapsedMs,
+  });
+  const success = {
+    ok: true as const,
+    message: "Thank you. We will reply within one business day.",
+  };
+
+  if (spam) {
+    console.warn("[inquiry:spam]", spam, email);
+    if (url && key) {
+      const supabase = createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const { error } = await supabase
+        .from("inquiries")
+        .insert({ ...record, status: "spam", notes: `auto-flagged: ${spam}` });
+      if (error) console.error("[inquiry:spam-db-error]", error);
+    }
+    return { ...success, storage: url && key ? "supabase" : "log" };
+  }
 
   if (!url || !key) {
     // Fallback: persist to the server log so nothing gets lost while Supabase

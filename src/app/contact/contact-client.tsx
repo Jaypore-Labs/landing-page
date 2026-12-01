@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, Plus } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { Eyebrow, SectionHeader, Wrap } from "@/components/ui/primitives";
@@ -40,6 +40,8 @@ export function ContactForm({ industry }: { industry?: string } = {}) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const renderedAt = useRef(Date.now());
 
   const set = (k: keyof typeof emptyForm) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -50,7 +52,12 @@ export function ContactForm({ industry }: { industry?: string } = {}) {
     setSubmitting(true);
     setError(null);
     try {
-      const payload = { ...formData, aiPrompt: askPrompt ? formData.aiPrompt : "" };
+      const payload = {
+        ...formData,
+        aiPrompt: askPrompt ? formData.aiPrompt : "",
+        website: honeypot,
+        elapsedMs: Date.now() - renderedAt.current,
+      };
       const res = await submitInquiry(
         industry ? { ...payload, source: `industry-page:${industry}` } : payload
       );
@@ -91,6 +98,19 @@ export function ContactForm({ industry }: { industry?: string } = {}) {
 
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
+      {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <div>
         <Label htmlFor="name" required>Full name</Label>
         <input id="name" type="text" required autoComplete="name" value={formData.name} onChange={set("name")} className={fieldClass} />
