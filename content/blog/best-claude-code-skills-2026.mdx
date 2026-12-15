@@ -1,0 +1,199 @@
+---
+title: "Best Claude Code skills in 2026: 12 picks by use case"
+description: "The Claude Code skills worth installing in 2026, grouped by the job they do: planning, review, security, design, documents and research. Install commands included."
+date: "2026-12-15"
+author: "Yash Shah"
+category: "Engineering"
+tags: ["Claude Code", "Skills", "AI Tools", "Developer Tools", "Engineering"]
+---
+
+There are now thousands of Claude Code skills on GitHub. Most of them are a prompt in a folder. A few have changed how working engineering teams use Claude Code day to day. This guide covers the twelve we would actually install in December 2026, grouped by the job each one does, with the command to install it and the catch you should know first.
+
+If you want the raw popularity ranking instead, read the companion piece: [the most-starred Claude Code skills on GitHub, counted](/blog/most-starred-claude-code-skills-github-2026).
+
+## Quick answer
+
+| Job | Skill | Why it's on the list |
+|---|---|---|
+| A whole development method | [obra/superpowers](https://github.com/obra/superpowers) | Spec, plan, test-first build and review, triggered automatically |
+| Small, composable engineering habits | [mattpocock/skills](https://github.com/mattpocock/skills) | Short skills you can read in a minute and adapt |
+| Lifecycle commands for a team | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `/spec`, `/plan`, `/build`, `/test`, `/review`, `/ship` |
+| Review before merge | [garrytan/gstack](https://github.com/garrytan/gstack) | Review, browser QA and a destructive-command guard, with published evals |
+| Less code, same safety | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Pushes the agent to reuse what exists before writing new code |
+| Security audit | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Multi-agent audit with an independent second check per finding |
+| Security tooling | [trailofbits/skills](https://github.com/trailofbits/skills) | A marketplace of security-analysis plugins from a security firm |
+| Frontend design quality | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Critique, audit and a deterministic "AI slop" detector |
+| Office documents | [anthropics/skills](https://github.com/anthropics/skills) | The docx, xlsx, pptx and pdf skills behind Claude's own file features |
+| Codebase understanding | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | A local knowledge graph you query instead of grepping |
+| Research | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | Searches Reddit, HN, X, YouTube and more for what people said recently |
+| Writing | [blader/humanizer](https://github.com/blader/humanizer) | Edits AI-sounding prose into plain writing |
+
+Star counts and versions in this article are from GitHub on 15 December 2026.
+
+## How we picked
+
+Popularity was the starting point, not the decision. A skill made this list if it met three tests:
+
+1. **It changes the output, not just the tone.** A skill that only says "be careful" in a nicer way didn't make it.
+2. **You can read it.** Every pick is open source and the core instructions fit in a few files your team can review.
+3. **It survives contact with a real codebase.** We favoured skills that publish evals, or that we have seen hold up on client work.
+
+We left out collections of hundreds of skills. They are useful to browse, but installing all of them fills Claude's context with descriptions it rarely needs.
+
+## Planning and building
+
+### Superpowers
+
+[Superpowers](https://github.com/obra/superpowers) (338k stars) is a full development method packaged as skills. When it sees you starting to build, it asks what you actually want, writes a spec in short sections for you to approve, turns it into a test-first plan, then runs subagents through the tasks and reviews their work. Skills include `brainstorming`, `writing-plans`, `test-driven-development`, `systematic-debugging` and `using-git-worktrees`.
+
+Install it from the [official Claude plugin marketplace](https://claude.com/plugins/superpowers).
+
+**The catch:** it owns the process. That is the point, but teams with an existing ticket-to-PR flow can find it opinionated.
+
+### Matt Pocock's skills
+
+[mattpocock/skills](https://github.com/mattpocock/skills) (348k stars) takes the opposite view: small skills that you call when you need them, without a method on top. The ones we use most are `grill-me` (the agent interviews you until a plan has no open branches), `tdd`, `diagnosing-bugs`, `to-tickets` and `handoff`, which compresses a session into a document another agent can pick up.
+
+```bash
+claude plugin install mattpocock-skills@claude-plugins-official
+```
+
+Run `/setup-matt-pocock-skills` once per repository to point it at your issue tracker.
+
+### Addy Osmani's agent-skills
+
+[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (125k stars) maps 26 skills to ten slash commands that follow the development lifecycle: define, plan, build, verify, review, ship. It's the easiest of the three to explain to a team lead, because each command has one principle ("spec before code", "tests are proof").
+
+```bash
+/plugin marketplace add addyosmani/agent-skills
+/plugin install agent-skills@addy-agent-skills
+```
+
+**Pick one of these three, not all of them.** They overlap, and two planning methods in one session will compete for the same moments.
+
+## Review and quality
+
+### gstack
+
+[gstack](https://github.com/garrytan/gstack) (144k stars), built by Y Combinator's Garry Tan, gives Claude Code roles as slash commands: `/office-hours` challenges an idea, `/review` checks a diff for production bugs, `/qa` tests in a real browser and `/gstack-ship` opens a PR with its evidence attached. What sets it apart is that it publishes evals and removes commands that lose. Its own November 2026 numbers report the review panel catching 78.9% of planted bugs against 42.2% for a single plain read.
+
+```bash
+/plugin marketplace add garrytan/gstack
+/plugin install gstack@gstack
+```
+
+Then run `/gstack:gstack-setup`.
+
+### Ponytail
+
+[Ponytail](https://github.com/DietrichGebert/ponytail) (214k stars) makes the agent behave like the senior engineer who replaces fifty lines with one. Before writing code it looks for what the repository and the platform already provide. Its rule is not "fewest tokens": validation, error handling, security and accessibility are never cut. Recent versions add `/ponytail-review`, `/ponytail-audit` and `/ponytail-task-to-pr`.
+
+```bash
+/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail
+```
+
+## Security
+
+### Cloudflare security-audit
+
+[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (88k stars) is the skill that seeded Cloudflare's own vulnerability-discovery harness. Ask for "security audit this codebase" and it plans the run, tells you the expected time and cost, then reports each defect with an attack path, impact, fix and the verdict of an independent second check. The README puts a medium repository at about 1 to 2.5 hours and $17 to $51 at medium effort.
+
+**The catch:** run it in a disposable container or VM. It reads code you may not trust with an agent that can run commands as you. Findings are strong leads, not proof.
+
+### Trail of Bits skills
+
+[trailofbits/skills](https://github.com/trailofbits/skills) (8.8k stars) is a marketplace of security-analysis plugins from a firm that audits code for a living. Fewer stars than the rest of this list, and more specialist, which is why it's here.
+
+```bash
+/plugin marketplace add trailofbits/skills
+```
+
+## Design
+
+### Impeccable
+
+[Impeccable](https://github.com/pbakaus/impeccable) (127k stars) gives the agent a design vocabulary. `/impeccable bolder the pricing cards` loads a playbook for that one move. `critique` scores a design against usability heuristics, `audit` checks accessibility, performance and responsive behaviour, and 63 deterministic rules flag the usual tells: Inter everywhere, purple gradients, cards in cards.
+
+```bash
+npx impeccable install
+```
+
+Then run `/impeccable init`. It is strongest on interfaces that already exist.
+
+## Documents, context and research
+
+### Anthropic's skills
+
+[anthropics/skills](https://github.com/anthropics/skills) (208k stars) is the reference implementation. It holds the Agent Skills specification, a template, and the document skills that power Claude's own Word, Excel, PowerPoint and PDF features. If your agents produce reports, decks or filled-in forms, start here.
+
+```bash
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+```
+
+### Graphify
+
+[Graphify](https://github.com/Graphify-Labs/graphify) (161k stars) turns a repository into a knowledge graph. Code is parsed locally with tree-sitter, so nothing leaves your machine for that step, and every edge is marked as read from source or inferred. Useful on large or unfamiliar codebases where the agent would otherwise spend half its context reading files.
+
+```bash
+uv tool install graphifyy
+graphify install
+```
+
+### last30days
+
+[last30days](https://github.com/mvanhorn/last30days-skill) (85k stars) researches a topic across Reddit, Hacker News, X, YouTube, Polymarket and GitHub, weighted by what people engaged with. Good for product and market questions where search engines lag.
+
+```bash
+/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days
+```
+
+### Humanizer
+
+[Humanizer](https://github.com/blader/humanizer) (81k stars) edits AI-sounding English into plain writing for the person reading it. We use it on release notes, customer emails and docs that an agent drafted.
+
+```bash
+npx skills add blader/humanizer
+```
+
+## Before you roll skills out to a team
+
+Skills are instructions that run with your agent's permissions. Treat them like any other dependency:
+
+1. **Read the SKILL.md before installing.** It is usually short. Scripts bundled with a skill deserve the same review as any code you would run.
+2. **Install from the source repository.** Popular projects attract lookalikes; the ECC project's README now opens with a warning to install only from its official channels.
+3. **Pin versions for team installs.** Plugins that update themselves are convenient for one developer and surprising for fifty.
+4. **Measure.** Run the same task with and without a skill on your own code. gstack's habit of deleting commands that lose an eval is a good one to copy.
+
+For writing your own, our earlier piece on [skills files as reusable recipes](/blog/skills-files-recipes) covers triggers, versioning and review.
+
+## FAQ
+
+### What is a Claude Code skill?
+
+A folder with a `SKILL.md` file: a name, a description of when to use it, and instructions, sometimes with scripts and reference files. Claude reads the description up front and loads the full skill only when a task matches. Skills follow the open [Agent Skills](https://agentskills.io) format, so most also work in Codex, Cursor, Gemini CLI and GitHub Copilot.
+
+### How do I install a Claude Code skill?
+
+Most are distributed as plugins: add the repository as a marketplace with `/plugin marketplace add <owner>/<repo>`, then `/plugin install <plugin>@<marketplace>`. You can also copy a skill folder into `~/.claude/skills/` for all projects or `.claude/skills/` for one repository.
+
+### How many skills should I install?
+
+Fewer than you think. Every installed skill adds its description to the context. Start with one method skill, one review skill and the document skills, then add by need.
+
+### Are Claude Code skills safe?
+
+As safe as the code and instructions inside them. A skill can tell the agent to run commands. Read it, install from the official repository, and run security tools that execute code in a container.
+
+## Related reading
+
+- [Most-starred Claude Code skills on GitHub (December 2026)](/blog/most-starred-claude-code-skills-github-2026)
+- [Claude Code skills to watch in 2027](/blog/claude-code-skills-to-watch-2027)
+- [Claude Code trends for 2027](/blog/claude-code-trends-2027)
+- [How to install Claude Code](/blog/how-to-install-claude-code)
+
+---
+
+**Rolling Claude Code out across an engineering organisation?** We help teams choose, review and standardise skills, permissions and plugins so agents behave the same way for every developer. [Talk to a senior architect](/contact).

@@ -1,0 +1,107 @@
+---
+title: "Claude Code trends for 2027: 8 shifts engineering leaders should plan for"
+description: "Where Claude Code and agentic coding are heading in 2027: skills as team knowledge, orchestrated agents, review as the bottleneck, governance, cost and computer use."
+date: "2026-12-15"
+author: "Yash Shah"
+category: "Strategy"
+tags: ["Claude Code", "AI Agents", "Skills", "Enterprise AI", "AI Engineering"]
+---
+
+In 2025, Claude Code was a capable assistant in a terminal. By December 2026 (version 2.1.347 at the time of writing), it plans, delegates to subagents, runs multi-step workflows, reviews its own changes, and installs a growing ecosystem of skills and plugins. The question for 2027 is no longer whether teams will use coding agents. It's how they will run them: who reviews the work, what it costs, what the agents are allowed to do, and how a team's knowledge gets into them.
+
+These are the eight shifts we expect to shape 2027. Each one is grounded in something already shipping in December 2026. The predictions are ours.
+
+## 1. Skills become how a team's knowledge is stored
+
+In 2026 the most-starred Claude Code repositories weren't tools. They were methods: how to plan, how to test, how to review. [Our count of the most-starred skills](/blog/most-starred-claude-code-skills-github-2026) found three of the top five are instructions about how to work.
+
+In 2027 we expect the same thing to happen inside companies. The code-review checklist, the incident runbook, the way your team writes migrations: each becomes a versioned skill in the repository, reviewed like code. The open [Agent Skills](https://agentskills.io) format helps, because one skill now runs in Claude Code, Codex, Cursor, Gemini CLI and Copilot.
+
+**Plan for:** an owner for your organisation's skills, a review process, and a place to publish them internally.
+
+## 2. From one agent to orchestrated teams of agents
+
+Anthropic's own [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf) describes the engineer's role moving toward orchestrating agents, with new skills needed in task decomposition and coordination. The product has moved the same way: subagents that run while Claude keeps working, workflows you can resume after a failure, and an experimental Code Mode, [reported by InfoQ](https://www.infoq.com/news/2026/11/claude-code-mode/) in November, in which Claude writes JavaScript to chain and parallelise tool calls.
+
+In 2027 the common unit of work will be a small team of agents with defined roles (plan, build, review, test) rather than one long conversation. Popular skills like [Superpowers](https://github.com/obra/superpowers) and [gstack](https://github.com/garrytan/gstack) are already built this way.
+
+**Plan for:** work broken into tasks that agents can own end to end, with clear acceptance tests.
+
+## 3. Review becomes the bottleneck, so review gets automated and measured
+
+When agents write most of the code, the scarce resource is someone checking it. 2026 answered with multi-agent review, cross-model review councils, and reviewers that deliberately start without the author's context, such as Google's [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model). Claude Code itself now ships tooling to test its code review against a repository's past pull requests.
+
+In 2027 we expect teams to treat review as a measured system: what share of planted or historical bugs does our review catch, and at what cost? gstack's public evals, which report its review panel catching 78.9% of planted bugs against 42.2% for a single read, show what that looks like.
+
+**Plan for:** a review eval built from your own past incidents and bug-fix PRs.
+
+## 4. Governance moves from "allowed or not" to policy as code
+
+Enterprises spent 2026 deciding whether to allow coding agents. In 2027 the question becomes how to govern them in detail: which commands need approval, which plugins are allowed, which MCP servers can see production data, and who signs off on changes an agent merges. Managed settings, permission rules and approval policies stored in the repository are where this is heading.
+
+Supply-chain risk is part of it. Skills and plugins run with the agent's permissions. The ECC project's README now opens with a warning to install only from its official channels, and it ships a scanner for prompts, hooks, MCP config and secrets.
+
+**Plan for:** an approved list of skills and plugins, pinned versions, and the same dependency review you apply to npm packages.
+
+## 5. Cost per merged change becomes the metric
+
+Two of the fastest-growing skills of 2026, [Ponytail](https://github.com/DietrichGebert/ponytail) and [Caveman](https://github.com/JuliusBrussee/caveman), lead with cost numbers: less code written, fewer tokens read. That is a sign that agent spend has reached someone's budget.
+
+In 2027 we expect engineering leaders to track cost per merged change, and per resolved incident, alongside quality. Distillation will grow too: tools like [skill-distill](https://github.com/sybil-solutions/skill-distill) turn a good frontier-model session into a skill a cheaper open-weight model can follow.
+
+**Plan for:** a dashboard that joins agent spend to delivery outcomes, not just a monthly invoice.
+
+## 6. Agents leave the terminal
+
+Claude Code now runs in the terminal, IDEs, a desktop app, the web and the cloud, with scheduled tasks that start an agent on a timetable. OpenAI pushed the same direction from the other side on 14 December 2026 with [Skydive](/blog/chatgpt-skydive-use-cases), which lets ChatGPT operate a Mac by voice in real time.
+
+In 2027 the boundary between "coding agent" and "computer agent" will keep blurring. The skills format is already being used for Blender, video and design tools. Expect coding agents to file the ticket, update the dashboard and draft the release note, not just write the diff.
+
+**Plan for:** clear rules on which systems agents may operate outside the repository, and an audit trail of what they did.
+
+## 7. Comprehension debt gets named and managed
+
+Teams are merging more code than they have read. The gap between what's in the repository and what anyone understands is a new kind of technical debt. Skills such as [rederive](https://github.com/EricJujianZou/rederive), which makes engineers re-derive the design of AI-written code, and knowledge-graph tools like [Graphify](https://github.com/Graphify-Labs/graphify) are early responses.
+
+In 2027 we expect regulated industries, where someone must be able to explain a system to an auditor, to make this explicit: design records, handoff documents and "explain it back" reviews for AI-written changes.
+
+**Plan for:** architecture decision records that agents must update, and periodic human walkthroughs of critical paths.
+
+## 8. Multi-vendor by default
+
+Most popular skills now install into several agents. Codex can read Claude plugin marketplaces. Review skills like [tstack's council](https://github.com/t3dotgg/tstack) deliberately ask models from different providers. In 2027 we expect few serious teams to run a single model for everything: one for planning, another for review, a cheaper one for repetitive work.
+
+**Plan for:** a vendor-neutral layer for skills, prompts and evals, so switching models doesn't mean rewriting your process.
+
+## What to do in Q1 2027
+
+1. **Inventory** the skills, plugins and MCP servers your engineers already use. Most organisations are surprised by the list.
+2. **Pick a baseline** of one method skill, one review skill and your document skills. Our [2026 picks by use case](/blog/best-claude-code-skills-2026) are a starting point.
+3. **Write three internal skills** for the workflows your team repeats most, and put them under code review.
+4. **Build one eval** for agent review from your own past bugs.
+5. **Start tracking cost per merged change.**
+
+## FAQ
+
+### What is the biggest Claude Code trend for 2027?
+
+Moving from one assistant to orchestrated teams of agents, with skills carrying the team's methods and review measured as a system. The other trends in this article follow from that shift.
+
+### Will skills replace CLAUDE.md files?
+
+No. CLAUDE.md holds always-on project context. Skills hold procedures that load only when a task needs them. Mature teams use both.
+
+### Is Claude Code ready for enterprise use?
+
+Yes, with the same discipline as any production tool: managed settings, approved plugins, permission policies, audit logs and measured review. The risk in 2027 is less the model and more ungoverned sprawl.
+
+## Related reading
+
+- [Claude Code skills to watch in 2027](/blog/claude-code-skills-to-watch-2027)
+- [Best Claude Code skills in 2026](/blog/best-claude-code-skills-2026)
+- [ChatGPT Skydive: what it is and real use cases](/blog/chatgpt-skydive-use-cases)
+- [Claude Code vs. Codex: which to reach for](/blog/claude-code-vs-codex)
+
+---
+
+**Setting your 2027 engineering plan?** We help CIOs and CTOs roll out coding agents with governance, measured review and cost controls built in. [Talk to a senior architect](/contact).

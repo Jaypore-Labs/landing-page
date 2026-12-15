@@ -52,6 +52,13 @@
 - [MCP servers for enterprise](https://jayporelabs.com/blog/mcp-servers-for-enterprise)
 - [LangGraph for enterprise](https://jayporelabs.com/blog/langgraph-for-enterprise)
 
+## Guides: Claude Code skills and 2027 outlook
+- [Best Claude Code skills in 2026](https://jayporelabs.com/blog/best-claude-code-skills-2026): 12 picks by use case with install commands
+- [Most-starred Claude Code skills on GitHub (December 2026)](https://jayporelabs.com/blog/most-starred-claude-code-skills-github-2026): top 20 by GitHub stars, counted from the GitHub API
+- [Claude Code skills to watch in 2027](https://jayporelabs.com/blog/claude-code-skills-to-watch-2027): 10 rising repos
+- [Claude Code trends for 2027](https://jayporelabs.com/blog/claude-code-trends-2027): 8 shifts for engineering leaders
+- [ChatGPT Skydive: what it is and use cases](https://jayporelabs.com/blog/chatgpt-skydive-use-cases): OpenAI's real-time Mac computer control, limits, privacy, enterprise use cases
+
 ## Guides: Claude Code and Codex integrations
 - [Sentry MCP for Claude Code](https://jayporelabs.com/blog/claude-code-sentry-integration)
 - [PostHog MCP for Claude Code](https://jayporelabs.com/blog/claude-code-posthog-integration)
