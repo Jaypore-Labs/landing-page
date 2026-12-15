@@ -38,6 +38,12 @@ This guide covers what Skydive does, who can use it, its limits and privacy term
 
 **Setup.** Update the ChatGPT Mac app, then press the Skydive button next to your profile in the bottom-left corner. macOS will ask you to allow ChatGPT to record your screen and control your Mac. Settings live under Settings → Integrations → Skydive, including custom instructions, model speed, mouse speed and a memory reset.
 
+<Flow
+  title="A Skydive session"
+  steps="Start::Press the Skydive button next to your profile. | Describe::Speak or type the task; it starts while you're still talking. | Watch*::It clicks, types and annotates the screen as it works. | Take over::Move the mouse to steer; it resumes when you pause. | Stop::Press Esc twice to end the session."
+  caption="It pauses for review before actions like sending a message or permanently deleting files (per MacRumors)."
+/>
+
 ## Speed and plans
 
 OpenAI's announcement says Skydive operates more than 10 times faster than ChatGPT's existing computer-use features. MacRumors reports higher figures, 17x on the Default speed and up to 26x on Fastest. Treat any single multiple as a benchmark result, not a promise for your apps; some apps limit how fast they can be operated.
@@ -75,6 +81,14 @@ Voice control of the whole computer at near-human speed is a meaningful change f
 ### 5. QA walkthroughs and demos
 
 A product manager can talk through a user journey ("sign up, add a card, cancel") and watch it happen, then repeat it with variations. It's not a substitute for automated tests, but it is a fast way to explore a flow.
+
+<Compare
+  title="Fit for team use, December 2026"
+  leftTitle="Not yet"
+  rightTitle="Good fit"
+  left="Screens showing regulated data | Unattended or scheduled jobs | Thousands of repetitions a month | Windows teams, Pro users in the EEA, UK or Switzerland"
+  right="Desktop apps with no API | Learning an unfamiliar tool | Short, repetitive cross-app tasks | Accessibility and voice-only work | Exploratory QA walkthroughs"
+/>
 
 ## Where it doesn't fit (yet)
 
@@ -118,6 +132,8 @@ Move your mouse or type in another app to take over, or press Esc twice within o
 ### Does Skydive record my screen?
 
 It sees live video of your screen while running. MacRumors reports that OpenAI doesn't save screen images, video or audio and doesn't plan to train on them, but may keep transcripts, action records and a text screen summary if safety checks flag a concern.
+
+Deciding between a computer-use agent and a proper integration is a core part of our [systems integration and applied AI work](/solutions). See examples in our [case studies](/portfolio).
 
 ## Related reading
 

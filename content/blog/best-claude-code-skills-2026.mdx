@@ -30,6 +30,14 @@ If you want the raw popularity ranking instead, read the companion piece: [the m
 
 Star counts and versions in this article are from GitHub on 15 December 2026.
 
+<BarChart
+  title="GitHub stars for our 12 picks"
+  format="k"
+  data="mattpocock/skills::347707 | obra/superpowers::338145 | DietrichGebert/ponytail::213527 | anthropics/skills::208268 | Graphify-Labs/graphify::161178 | garrytan/gstack::144110 | pbakaus/impeccable::126747 | addyosmani/agent-skills::124845 | cloudflare/security-audit*::87837 | last30days-skill::84632 | blader/humanizer::80955 | trailofbits/skills*::8830"
+  caption="Highlighted: two security picks. Trail of Bits has a fraction of the stars and earns its place on specialism, which is why popularity was our starting point, not our filter."
+  source="GitHub API, 15 December 2026"
+/>
+
 ## How we picked
 
 Popularity was the starting point, not the decision. A skill made this list if it met three tests:
@@ -158,6 +166,11 @@ graphify install
 npx skills add blader/humanizer
 ```
 
+<Flow
+  title="Rolling a skill out to a team"
+  steps="Read::Open SKILL.md and any bundled scripts before installing. | Trial::Run one real task with and without the skill. | Measure*::Compare output quality, time and token cost. | Pin::Install from the official repo at a fixed version. | Review::Re-check quarterly and when the skill updates."
+/>
+
 ## Before you roll skills out to a team
 
 Skills are instructions that run with your agent's permissions. Treat them like any other dependency:
@@ -186,6 +199,8 @@ Fewer than you think. Every installed skill adds its description to the context.
 ### Are Claude Code skills safe?
 
 As safe as the code and instructions inside them. A skill can tell the agent to run commands. Read it, install from the official repository, and run security tools that execute code in a container.
+
+We set up skills, plugins and permissions for engineering teams as part of our [applied AI and automation work](/solutions); you can see how in our [case studies](/portfolio).
 
 ## Related reading
 

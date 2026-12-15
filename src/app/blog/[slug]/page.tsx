@@ -7,6 +7,7 @@ import { ArrowLink, CtaBand, SectionHeader, Wrap } from "@/components/ui/primiti
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { articleGraphics } from "@/components/blog/graphics";
 import { getPostBySlug, getAllPostSlugs, getAllPosts, slugify } from "@/lib/blog";
 import { siteConfig } from "@/data/site";
 
@@ -109,6 +110,7 @@ const mdxComponents = {
     <strong className="text-ink font-semibold" {...props} />
   ),
   em: (props: React.HTMLAttributes<HTMLElement>) => <em className="italic" {...props} />,
+  ...articleGraphics,
 };
 
 export default async function BlogPostPage({ params }: PageProps) {

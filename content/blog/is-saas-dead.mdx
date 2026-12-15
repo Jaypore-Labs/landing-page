@@ -1,0 +1,99 @@
+---
+title: "Is SaaS dead? What AI agents actually threaten, and what survives"
+description: "SaaS isn't dead, but the seat is dying. Which software categories AI agents put at risk, which get stronger, and what buyers and builders should do in 2027."
+date: "2026-12-15"
+author: "Yash Shah"
+category: "Strategy"
+tags: ["SaaS", "Enterprise AI", "AI Agents", "Strategy", "Architecture"]
+---
+
+In the first week of February 2026, Anthropic released a set of plugins for Claude Cowork that handled legal, finance, sales and support work. Software stocks fell hard. Coverage at the time reported that the iShares software ETF had already had its worst month since 2008 in January, and the selloff deepened as investors decided, all at once, that agents might replace the people software companies charge for. "SaaS is dead" went from a provocative tweet to a market thesis.
+
+It isn't dead. But something in it is, and it's worth being precise about what.
+
+## What's actually dying: the seat
+
+Most SaaS is priced per user per month. That model assumes value scales with the number of humans logging in. For twenty years, that was roughly true: more salespeople meant more CRM seats, more support agents meant more helpdesk seats.
+
+Agents break the link. If one AI agent does the work that used to require ten people clicking through an interface, the vendor's value to the customer goes up and its seat count goes down. A business model that earns less when the product works better is in trouble. That's what the market priced in.
+
+<Compare
+  title="Two ways to charge for software"
+  leftTitle="Seat pricing"
+  rightTitle="Usage and outcome pricing"
+  left="Revenue tracks human headcount | Easy to budget, easy to forecast | Punishes the vendor when automation works | Hides waste: unused seats are pure margin | Breaks when agents do the work"
+  right="Revenue tracks work done: tasks, tickets, documents | Harder to forecast for buyer and seller | Rewards the vendor when automation works | Exposes the real cost of AI inference | Fits a world where agents are the users"
+/>
+
+## What's not dying: the system of record
+
+Here's what the "SaaS is dead" argument misses. An agent needs somewhere to read from and write to. Customer records, ledgers, contracts, inventory, permissions, audit history. Agents don't replace the database of truth; they make it more important, because every action they take has to land somewhere authoritative and auditable.
+
+The software that owns that truth, along with its data model, its integrations and its compliance certifications, is very hard to displace. What's easy to displace is the thin layer of screens and workflows on top, which exists mainly to let humans do data entry.
+
+<Matrix
+  title="Which software is exposed to agents"
+  xLabel="How much of the value is the interface for human work"
+  yLabel="How much of the value is owned data and compliance"
+  quadrants="Strengthened|Must reinvent|Commodity utilities|Most at risk"
+  items="ERP and ledgers::22::90 | Core banking::15::94 | CRM*::62::72 | Helpdesk::80::48 | Point workflow tools*::86::22 | Form and survey tools::78::16 | Data platforms::30::76 | Project tracking::70::36"
+  caption="Our assessment. Bottom right: seat-priced tools that mostly exist to help humans move information around."
+/>
+
+**Strengthened:** systems of record with deep data and compliance (ERP, core banking, data platforms). Agents increase usage of these systems through their APIs.
+
+**Must reinvent:** large platforms that own important data but charge for human seats, such as CRM and service platforms. They survive by moving to agent-friendly pricing and becoming the platform agents run on. Many are already doing it.
+
+**Most at risk:** thin workflow tools priced per seat, where the product is mostly a UI for moving information between people. An agent with API access to the system of record can often do the job directly.
+
+## Build versus buy, revisited
+
+The second argument is that AI makes building your own software cheap enough to skip buying. There's something to it. With coding agents, an internal tool that would have taken a team a quarter can take an engineer a few weeks.
+
+But the cost of software was never mostly the first version. It's the next ten years: security patches, compliance, integrations that change, the engineer who built it leaving. Coding agents shrink the build cost a lot and the ownership cost much less.
+
+<Layers
+  title="The real cost of 'just build it'"
+  layers="First version::Much cheaper with coding agents. This is the part demos show. | Integrations::Every connected system changes on its own schedule | Security and compliance::Pen tests, audits, access reviews, certifications | Operations::On-call, upgrades, backups, incident response | Ownership over years*::The cost that decides build versus buy, and the one agents reduce least"
+/>
+
+Our rule of thumb for 2027: **build** where the workflow is your competitive advantage or where off-the-shelf tools force you into someone else's process. **Buy** systems of record and anything with heavy compliance. **Replace** thin seat-priced tools with agents working directly against your systems of record, when the volume justifies it.
+
+## What buyers should do in 2027
+
+1. **Map your seats to work.** For each major SaaS contract, estimate how many of those seats are doing work an agent could do by 2028.
+2. **Renegotiate before you're locked in.** Push for usage- or outcome-based options at renewal, and for API access that lets your own agents work in the product.
+3. **Own your data paths.** Make sure every critical system has an API your agents can use under your governance, not only the vendor's built-in AI.
+4. **Don't rebuild systems of record.** Use agents to remove the busywork around them instead.
+
+## What builders should do
+
+If you sell software, the question is whether your product is the place truth lives, or a screen in front of it. Move towards the first: own a valuable data model, expose it cleanly to agents, price on work done, and make audit trails a feature. The vendors who do this will look like the winners of 2027. The ones defending seat counts will look like the "SaaS is dead" story.
+
+<KeyLine>SaaS isn't dead. The seat is. The systems that hold the truth are worth more than ever; the screens that only move it around are not.</KeyLine>
+
+## FAQ
+
+### Is SaaS dead in 2026?
+
+No. What's under pressure is seat-based pricing and thin workflow tools whose main job is helping people move information around. Systems of record are getting more important as agents use them.
+
+### Will AI agents replace SaaS?
+
+Agents will replace some SaaS interfaces and the work done through them. They still need systems to read from and write to, so the data and compliance layer of SaaS survives and often grows.
+
+### What replaces seat-based pricing?
+
+Mostly hybrids: a platform fee plus usage (tasks, documents, API calls) or outcomes (resolved tickets, processed invoices). Pure outcome pricing is still rare because outcomes are hard to measure fairly.
+
+Mapping a software estate against agent-driven work is part of our [architecture assessment and systems integration work](/solutions). See examples in our [case studies](/portfolio).
+
+## Related reading
+
+- [Big AI trends for 2027](/blog/big-ai-trends-2027)
+- [AI inference explained](/blog/ai-inference-explained)
+- [ChatGPT Skydive: use cases](/blog/chatgpt-skydive-use-cases)
+
+---
+
+**Deciding what to build, buy or replace with agents?** We help enterprises map their software estate against agent-driven work and plan the moves that pay back. [Talk to a senior architect](/contact).

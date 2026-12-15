@@ -1,0 +1,96 @@
+---
+title: "Changes to expect in software engineering in 2027"
+description: "The concrete changes coming to software teams in 2027: how work is planned, reviewed and staffed, what tooling looks like, and what gets measured."
+date: "2026-12-15"
+author: "Yash Shah"
+category: "Engineering"
+tags: ["Engineering", "AI Engineering", "Leadership", "Claude Code", "AI Agents"]
+---
+
+Most writing about AI and software engineering is either breathless or dismissive. Both miss what's happening on real teams, which is less dramatic and more interesting: the daily mechanics of the job are changing one practice at a time.
+
+This is a practical list of the changes we expect to see on working engineering teams in 2027, based on what's already happening across the teams we work with in late 2026. Not "AI will replace programmers". Things like: who writes the ticket, what a pull request contains, and what the weekly metrics review looks at.
+
+## The development loop, before and after
+
+<Compare
+  title="A feature, start to finish"
+  leftTitle="2024"
+  rightTitle="2027"
+  left="Product writes a ticket, engineer interprets it | Engineer writes the code, with autocomplete | One reviewer reads the whole diff | Tests written after, sometimes | Knowledge lives in people's heads"
+  right="Engineer and agent turn the ticket into a short spec, human approves | Agents implement in parallel branches against the spec | Automated review first, human reviews decisions and risk | Tests and evidence attached to every PR by default | Team methods live in versioned skills and decision records"
+/>
+
+## 1. Specs come back
+
+For a decade, agile teams moved away from written specifications. Agents are bringing them back. An agent with a vague ticket produces plausible, wrong code quickly. An agent with a one-page spec and acceptance criteria produces something reviewable.
+
+Expect 2027 tickets to carry more structure: the problem, the constraints, what "done" looks like, and what must not change. The most popular agent skills of 2026, such as [Superpowers](https://github.com/obra/superpowers) and [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills), all start with a spec step for this reason.
+
+## 2. Pull requests carry their own evidence
+
+When a human wrote every line, a reviewer could trust some of the reasoning. When an agent wrote it, the PR has to prove itself. Expect PR templates in 2027 to require: test results, screenshots or recordings for UI changes, the spec it implements, and a short list of decisions made, so a reviewer can check them. Several open-source tools already generate this automatically.
+
+## 3. Review is split in two
+
+Code review is now the bottleneck on many teams, because generation got fast and reading didn't. The response is to split review:
+
+- **Machine review** for correctness, style, known bug patterns and security issues, often by several agents or several models.
+- **Human review** for what machines are bad at: is this the right thing to build, what did it decide on our behalf, and what's the blast radius if it's wrong?
+
+Teams that do this well will measure their automated review against real past bugs. Claude Code shipped tooling for exactly that in late 2026.
+
+## 4. Work runs in parallel
+
+An engineer running three agents in three branches on three tasks is already normal on teams that have adopted agents. In 2027 it becomes a planning assumption. That changes how work is sliced: smaller, independent tasks with clear interfaces, so agents don't collide.
+
+<Flow
+  title="What a typical day looks like on an agent-heavy team"
+  steps="Morning::Review overnight agent runs and their evidence. Merge or send back. | Specify*::Turn the next three tasks into short specs with acceptance tests. | Dispatch::Run agents on each, in separate branches or worktrees. | Steer::Answer agent questions, correct direction early. | Hard problem::Spend the protected block on design, debugging or a review that needs a human."
+/>
+
+## 5. Team knowledge becomes code
+
+Every team has unwritten rules: how we name things, how migrations are done, what we never do in the payments service. In 2027 these move into versioned files that agents read: a project instruction file (CLAUDE.md, AGENTS.md), skills for repeatable procedures, and decision records. They get reviewed like code because they behave like code: change the file and the agents' output changes.
+
+## 6. Governance gets specific
+
+The 2025 question was "are we allowed to use AI?" The 2027 question is "which tools, with which permissions, on which repositories?" Expect platform teams to own an approved list of agent skills, plugins and MCP servers, pinned versions, permission policies in the repository, and audit logs of what agents did. Security will treat a skill like a dependency.
+
+## 7. Metrics change
+
+Lines of code, PR counts and story points were weak metrics before. With agents, they're meaningless. Expect 2027 engineering reviews to look at:
+
+<Layers
+  title="What engineering leaders will measure in 2027"
+  layers="Lead time from spec to production::Still the best single measure of flow | Change failure rate and time to restore::Quality hasn't stopped mattering; agents can make it worse quietly | Cost per merged change*::Agent and inference spend joined to delivered work | Review load per engineer::The new bottleneck, and the new burnout risk | Decision coverage::Share of significant changes with a recorded, human-owned decision"
+/>
+
+## 8. Hiring and the junior question
+
+The uncomfortable one. Agents do much of the work that used to train junior engineers: small bug fixes, boilerplate, simple features. Many companies slowed junior hiring in 2025 and 2026. In 2027 we expect the better ones to reverse that deliberately, because senior engineers come from somewhere, and to redesign the junior role around reading, debugging and reviewing rather than typing.
+
+Interviews are changing too. Expect fewer algorithm puzzles and more exercises like "here's an agent's pull request; find what's wrong with it."
+
+## 9. Legacy modernisation speeds up
+
+The work that benefits most from agents isn't new features. It's the large, tedious, well-specified work that teams have put off for years: upgrading frameworks, migrating languages, adding tests to untested code, documenting systems nobody understands. In 2027 we expect modernisation projects that were scoped in years to be scoped in quarters, with the bottleneck being verification rather than effort.
+
+## 10. The job description shifts
+
+The core of the job moves from producing code to deciding what should be built, specifying it precisely, and verifying that what was built is right. Typing becomes a smaller share of the day. Judgement becomes a larger one. We explore what that means for the craft in [How AI will change software engineering in 2027](/blog/how-ai-changes-software-engineering-2027).
+
+<KeyLine>In 2027, the scarce skill isn't writing code. It's knowing what correct looks like, and proving it.</KeyLine>
+
+We help engineering organisations make these changes in practice. See our [engineering services](/services) and [solutions](/solutions).
+
+## Related reading
+
+- [10 things engineering teams should do to get ahead in 2027](/blog/software-engineering-teams-2027-playbook)
+- [Outsourced thinking](/blog/outsourced-thinking-developers)
+- [Claude Code trends for 2027](/blog/claude-code-trends-2027)
+- [Best Claude Code skills in 2026](/blog/best-claude-code-skills-2026)
+
+---
+
+**Redesigning how your engineering organisation works with agents?** We help teams rebuild specs, review, metrics and governance around AI-enabled delivery. [Talk to a senior architect](/contact).

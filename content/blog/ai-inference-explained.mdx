@@ -1,0 +1,108 @@
+---
+title: "AI inference: why tokens got cheap and your AI bill didn't"
+description: "What AI inference is, where the cost actually comes from, why price per token fell 280x while spend kept rising, and how to plan inference for 2027."
+date: "2026-12-15"
+author: "Yash Shah"
+category: "Engineering"
+tags: ["AI Engineering", "LLM", "Production AI", "Architecture", "Enterprise AI"]
+---
+
+Training gets the headlines. Inference gets the invoice.
+
+Training is the one-off act of making a model. Inference is everything after: every question answered, every line of code generated, every step an agent takes. For most companies in 2026 inference is the only part of AI they pay for, and it's the part whose cost behaves strangely. The price of a token has collapsed. Bills have not.
+
+This piece explains what inference is, where its cost really comes from, and how to think about it as you plan for 2027.
+
+## What actually happens when you call a model
+
+A request to a language model runs in two phases.
+
+**Prefill** reads your whole prompt at once: the system instructions, the conversation, any documents you attached. It is compute-heavy but parallel, so it's relatively fast per token. Long prompts make it expensive.
+
+**Decode** writes the answer one token at a time. Each new token needs the model to look back over everything before it, held in memory as a key-value (KV) cache. Decode is limited less by raw compute and more by how fast the chip can move data from memory. It's why output tokens are priced several times higher than input tokens by most providers.
+
+<Flow
+  title="The life of one model request"
+  steps="Queue::The request waits for a slot on a GPU alongside others. | Prefill::The full prompt is processed in parallel and the KV cache is built. | Decode*::Output is generated token by token, each step reading the whole cache. | Stream::Tokens are sent back as they're produced. | Release::Memory is freed, or the cache is kept for reuse if the prompt repeats."
+  caption="Most latency users feel is decode. Most cost hidden in long prompts is prefill."
+/>
+
+Everything an inference provider does to make this cheaper is a trick to keep expensive chips busy: batching many users' requests together, caching repeated prompt prefixes, compressing the cache, using a small model to guess tokens a large model then verifies (speculative decoding), and quantising weights to smaller number formats. Open-source engines like [vLLM](/blog/vllm-for-enterprise) package most of these.
+
+## The price of a token fell off a cliff
+
+The [Stanford AI Index 2025](https://hai.stanford.edu/ai-index/2025-ai-index-report) measured the cost of querying a model that scores at GPT-3.5's level on a standard benchmark. In November 2022 it was about $20 per million tokens. By October 2024 it was about $0.07. That's a fall of more than 280 times in two years, and the trend continued through 2026 as smaller models caught up with larger ones and providers competed on price.
+
+<Stats
+  items="$20::Per million tokens for GPT-3.5-level performance::November 2022 | $0.07*::Same capability, per million tokens::October 2024 | 280x+::Fall in price for a fixed level of capability::Two years"
+  source="Stanford HAI, AI Index Report 2025"
+/>
+
+If that were the whole story, AI would be nearly free by now. It isn't, for three reasons.
+
+## Why the bill kept going up
+
+**1. Nobody buys a fixed level of capability.** The 280x figure holds quality constant. Real teams don't. When a better model ships, they move to it, and the frontier is always priced at a premium. The cheap tokens belong to last year's intelligence.
+
+**2. Reasoning models think out loud, and you pay for it.** Models that reason before answering generate thousands of hidden tokens per question. The answer may be 200 tokens; the thinking behind it may be 10,000. Cost per token falls; tokens per task rise.
+
+**3. Agents multiply everything.** A chatbot makes one call per question. A coding agent makes dozens or hundreds: read files, plan, edit, run tests, read the errors, try again, often with a growing context each time. One task becomes a loop, and each turn of the loop re-reads the context.
+
+<Layers
+  title="Why cost per task rises while cost per token falls"
+  layers="Price per token::Falling fast for any fixed level of quality | Tokens per answer::Rising with reasoning models that think before replying | Calls per task::Rising as single answers become multi-step agent loops | Context per call::Rising as agents carry files, history and tool output | Cost per completed task*::The number that reaches your budget, and the only one worth tracking"
+/>
+
+This is Jevons' paradox, applied to intelligence. When something becomes cheaper, people use far more of it. You can see it in how products are sold. ChatGPT's plans now come in Pro tiers by usage, and OpenAI's new Skydive computer-use mode [draws from the same ChatGPT and Codex usage limits](/blog/chatgpt-skydive-use-cases) as everything else. Usage, not seats, is becoming the unit.
+
+## Hardware is not getting cheaper as fast as tokens
+
+Underneath the API price sits a physical business: accelerators, memory, power, cooling and buildings. Demand for inference capacity grew faster than supply through 2026, and the bottlenecks are as much about electricity and high-bandwidth memory as about chips. Providers have absorbed this with efficiency gains so far. Don't plan on unlimited further price cuts at the frontier.
+
+## Hosted or self-hosted?
+
+Most enterprises ask this early and answer it too generally. The honest answer depends on two things: how much volume you have, and how sensitive the data is.
+
+<Matrix
+  title="Where to run inference"
+  xLabel="Volume of repeatable work"
+  yLabel="Data sensitivity"
+  quadrants="Private API or VPC|Self-host open models|Hosted API|Hosted API, then reconsider"
+  items="Coding agents::22::40 | Internal copilot::35::62 | Clinical notes*::62::88 | Contract review::30::80 | Support triage at scale*::85::55 | Marketing drafts::40::15 | Document extraction::88::70"
+  caption="Self-hosting pays off when the workload is high-volume, stable and sensitive. Frontier reasoning stays hosted for almost everyone."
+/>
+
+**Hosted APIs** win for frontier reasoning, low or bursty volume, and teams without GPU operations skills. Most coding agents belong here.
+
+**Self-hosted open models** win for high-volume, narrow, stable tasks (classification, extraction, routing) and for data that legally cannot leave your environment. A fine-tuned small model can match a frontier model on a narrow task at a fraction of the cost.
+
+**The real answer is usually both**: a router that sends each request to the cheapest model that can do it well. In 2027, routing will matter more than model choice.
+
+## How to plan inference for 2027
+
+**Track cost per task, not cost per token.** Cost per resolved ticket, per merged pull request, per processed document. That's the number that tells you whether AI is paying for itself.
+
+**Cache aggressively.** Put stable instructions and documents at the start of prompts so providers can reuse them. Prompt caching often cuts input costs dramatically on repeated work.
+
+**Use the smallest model that passes your evals.** Build an evaluation set first, then try cheaper models against it. Many tasks don't need the frontier.
+
+**Cap agent loops.** Set limits on steps, tokens and wall-clock time per task, and alert on outliers. One runaway agent can cost more than a team's daily usage.
+
+**Measure latency where users feel it.** Time to first token for chat, total time for agents. Streaming hides a lot.
+
+**Keep an exit.** Abstract the model behind your own interface so that moving providers, or moving a workload in-house, is a configuration change and not a rewrite.
+
+<KeyLine>Inference is now an operating cost, like cloud. Treat it with the same discipline: measured per unit of value, routed, cached and capped.</KeyLine>
+
+Inference architecture, model routing and cost control are part of our [applied AI and automation work](/solutions). See how it applies in [financial services](/industries/financial-services) and [healthcare](/industries/healthcare).
+
+## Related reading
+
+- [Big AI trends for 2027](/blog/big-ai-trends-2027)
+- [vLLM for enterprise](/blog/vllm-for-enterprise)
+- [Ollama for enterprise](/blog/ollama-for-enterprise)
+- [Is SaaS dead?](/blog/is-saas-dead)
+
+---
+
+**Inference bill growing faster than value?** We help enterprises measure cost per task, route between hosted and private models, and build the evals that let you use cheaper models with confidence. [Talk to a senior architect](/contact).
