@@ -1,0 +1,119 @@
+---
+title: "Claude Code skills to watch in 2027: 10 rising repos"
+description: "Ten newer Claude Code skills likely to matter in 2027: fresh-context review, security audits, skills that improve skills, distillation to open models, and more."
+date: "2026-12-15"
+author: "Yash Shah"
+category: "Engineering"
+tags: ["Claude Code", "Skills", "AI Tools", "Open Source", "Developer Tools"]
+---
+
+The most-starred skills of 2026 are already on everyone's list. This piece looks at what comes next: ten repositories, most created in the second half of 2026, that point at where Claude Code skills are heading in 2027. Some are small. We picked them for the idea they carry, not their current size.
+
+Star counts are from the GitHub API on 15 December 2026. For the established leaders, see [the most-starred Claude Code skills](/blog/most-starred-claude-code-skills-github-2026) and [our 2026 picks by use case](/blog/best-claude-code-skills-2026).
+
+## The watchlist
+
+| Skill | Stars | Created | What it signals for 2027 |
+|---|---|---|---|
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | 27,230 | Sep 2026 | Reviewers with deliberately no context |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 87,837 | Jun 2026 | Companies open-sourcing their internal agent harnesses |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 213,527 | Jun 2026 | Skills judged by cost and code volume, not just correctness |
+| [sybil-solutions/skill-distill](https://github.com/sybil-solutions/skill-distill) | 1,495 | Nov 2026 | Frontier sessions turned into skills for cheaper open models |
+| [rebelytics/one-skill-to-rule-them-all](https://github.com/rebelytics/one-skill-to-rule-them-all) | 4,194 | Feb 2026 | Skills that watch and improve other skills |
+| [alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill) | 7,313 | Apr 2026 | Evolutionary optimisation of skills against real output |
+| [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | 4,712 | Oct 2026 | Multi-model review councils and PR babysitting |
+| [EricJujianZou/rederive](https://github.com/EricJujianZou/rederive) | 2,582 | Oct 2026 | Paying down "comprehension debt" in AI-written code |
+| [morganlinton/BeautifulRust](https://github.com/morganlinton/BeautifulRust) | 2,316 | Oct 2026 | Language-specific skills paired with enforceable lints |
+| [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | 6,214 | Oct 2026 | Skills that leave code for professional creative tools |
+
+## 1. Elephant Goldfish Model (Google)
+
+A Google open-source plugin with a memorable idea. The **Elephant** holds your project context and drafts a specification. **Goldfish** reviewers read the draft and the referenced source *without* the earlier conversation, so they catch the assumptions the author and the drafting agent both stopped seeing. You make the decisions. Start it with `/egm`.
+
+The project's own example: a design both the author and the agent thought was ready, where a context-free reviewer noticed the plan's build step didn't bundle the Cloudflare Worker the change touched.
+
+**Why it matters in 2027:** long sessions accumulate shared blind spots. Fresh-context review is going to become a standard step, the way code review is for humans.
+
+## 2. Cloudflare security-audit
+
+The skill that seeded Cloudflare's own vulnerability-discovery harness. It audits a whole codebase with isolated agents, checks every finding a second time independently, and reviews later changes in CI against the audit's result. It estimates time and cost before it starts.
+
+**Why it matters in 2027:** expect more companies to publish the skill behind an internal agent system. A skill is the cheapest way to share a working method without sharing infrastructure.
+
+## 3. Ponytail
+
+Created in June 2026 and already the fastest-growing skill we measured, at more than 1,100 stars a day on average. Ponytail makes the agent reuse what already exists before writing anything new, while refusing to cut validation, security or accessibility. Version 5 reports 53% less code and 45% fewer tokens on its own benchmarks, with risky logic shipped with a test 98% of the time.
+
+**Why it matters in 2027:** as teams move to metered agent plans, skills will be compared on cost per merged change. Ponytail and [Caveman](https://github.com/JuliusBrussee/caveman) are early examples of skills that lead with a cost number.
+
+## 4. skill-distill
+
+Small, new and pointed at a big question: can a cheaper open-weight model do a task that a frontier model did well, given the right instructions? You run skill-distill at the end of a good Claude Code or Codex session and name a "student" model. The teacher writes a skill, runs the student on a fresh copy, finds where it went wrong, fixes the skill and repeats until the outputs match. You approve the result.
+
+**Why it matters in 2027:** enterprises want frontier quality for design and open-model cost for repetition. Distilling successful sessions into skills is a practical route between the two.
+
+## 5. Task Observer ("One Skill to Rule Them All")
+
+A meta-skill that watches how your other skills perform and proposes improvements, including to itself. The author reports more than 2,700 logged observations across 91 skills, and over 100 contributors.
+
+## 6. Darwin skill
+
+Inspired by Andrej Karpathy's autoresearch, Darwin runs an improvement loop on a skill: change it, run it, have judges blind-compare the real output, keep the change only if it wins. Version 3.0 (November 2026) moved judging from reading the skill to scoring what it actually produces. Microsoft Research listed it in its SkillOpt project.
+
+**Why both matter in 2027:** skills are becoming software with feedback loops. A skill that nobody measures decays. Expect "skill evals" to become as normal as unit tests.
+
+## 7. tstack (Theo Browne)
+
+The skills Theo Browne uses every day, cleaned up. `council` gets review from three models from different providers and loops until they agree. `babysit-pr` watches a PR through CI and review bots and fixes real findings. `full-send` takes a change all the way to a merged PR.
+
+**Why it matters in 2027:** single-model review has known blind spots. Cross-provider review and agents that shepherd PRs to merge are both heading into mainstream team workflows.
+
+## 8. rederive
+
+A skill that refuses to explain. It asks you how you would build each part of a repository so you re-derive its design yourself, rather than memorising what the agent said. Built for engineers who need to defend AI-written code in an interview or a design review.
+
+**Why it matters in 2027:** teams are shipping more code than they have read. The gap between what's in the repository and what the team understands is a real risk, and skills that close it will find buyers in regulated industries.
+
+## 9. Beautiful Rust
+
+Three skills (`rust-best-practices`, `rust-review`, `rust-port`) plus a clippy configuration that enforces the machine-checkable rules in CI. Every code example compiles on stable Rust.
+
+**Why it matters in 2027:** the pattern of a skill for judgement plus a linter for enforcement is the right one. Expect it for every major language and framework, published by the people who maintain them.
+
+## 10. Blender skills
+
+Professional Blender 5.2 and 5.3 workflows as skills: camera framing, compositing, Gaussian splats, export QA. Each one asks the agent to produce evidence, such as renders and measured errors, not just a claim that it worked.
+
+**Why it matters in 2027:** skills are leaving the code editor. The same format now drives 3D, video and design tools, and "show me the evidence" is becoming the standard for skills in any domain.
+
+## Patterns across the list
+
+Four ideas repeat:
+
+1. **Fresh eyes as a feature.** Goldfish reviewers, cross-model councils and independent second checks all add a reviewer that doesn't share the author's context.
+2. **Measured, not claimed.** Ponytail, Darwin and Task Observer all treat a skill as something to score and improve.
+3. **Cost-aware by design.** Distillation and token-saving skills exist because agent spend is now a line in someone's budget.
+4. **Evidence over assertion.** Security findings with attack paths, Blender renders, PRs that carry their own test results.
+
+We cover where the wider tool is heading in [Claude Code trends for 2027](/blog/claude-code-trends-2027).
+
+## FAQ
+
+### What are the newest popular Claude Code skills?
+
+Among repositories created in the second half of 2026, Ponytail (June), Cloudflare's security-audit skill (June) and Google's Elephant Goldfish Model (September) had the most stars on 15 December 2026.
+
+### How do I spot a skill worth adopting early?
+
+Look for a recent push date, a clear trigger description, published evals or examples of real output, and an author who uses it daily. Star count alone tells you very little about a young repository.
+
+## Related reading
+
+- [Best Claude Code skills in 2026: 12 picks by use case](/blog/best-claude-code-skills-2026)
+- [Most-starred Claude Code skills on GitHub (December 2026)](/blog/most-starred-claude-code-skills-github-2026)
+- [Claude Code trends for 2027](/blog/claude-code-trends-2027)
+- [Skills files: recipes the model can call](/blog/skills-files-recipes)
+
+---
+
+**Planning your 2027 agent tooling?** We help engineering teams pilot, measure and standardise skills before they spread across the organisation. [Talk to a senior architect](/contact).
