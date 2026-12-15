@@ -59,6 +59,15 @@
 - [Claude Code trends for 2027](https://jayporelabs.com/blog/claude-code-trends-2027): 8 shifts for engineering leaders
 - [ChatGPT Skydive: what it is and use cases](https://jayporelabs.com/blog/chatgpt-skydive-use-cases): OpenAI's real-time Mac computer control, limits, privacy, enterprise use cases
 
+## Essays: AI and software engineering in 2027
+- [Outsourced thinking](https://jayporelabs.com/blog/outsourced-thinking-developers): what developers lose when the model makes the decisions, and how to keep judgement
+- [AI inference explained](https://jayporelabs.com/blog/ai-inference-explained): why tokens got cheap and AI bills didn't
+- [Big AI trends for 2027](https://jayporelabs.com/blog/big-ai-trends-2027): seven trends for enterprises
+- [Changes to expect in software engineering in 2027](https://jayporelabs.com/blog/software-engineering-changes-2027)
+- [How AI will change software engineering in 2027](https://jayporelabs.com/blog/how-ai-changes-software-engineering-2027)
+- [Is SaaS dead?](https://jayporelabs.com/blog/is-saas-dead): what AI agents threaten and what survives
+- [10 things engineering teams should do to get ahead in 2027](https://jayporelabs.com/blog/software-engineering-teams-2027-playbook)
+
 ## Guides: Claude Code and Codex integrations
 - [Sentry MCP for Claude Code](https://jayporelabs.com/blog/claude-code-sentry-integration)
 - [PostHog MCP for Claude Code](https://jayporelabs.com/blog/claude-code-posthog-integration)

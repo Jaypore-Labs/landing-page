@@ -1,0 +1,91 @@
+---
+title: "How AI will change software engineering in 2027"
+description: "When code becomes cheap, understanding becomes expensive. An essay on how AI reshapes the craft of software engineering in 2027: specs, verification and judgement."
+date: "2026-12-15"
+author: "Yash Shah"
+category: "Strategy"
+tags: ["AI Engineering", "Engineering", "Leadership", "AI Agents", "Architecture"]
+---
+
+For fifty years, the expensive part of software was writing it. Requirements were cheap to change on a whiteboard and expensive to change in code, so the whole profession organised itself around the cost of producing code: estimation, sprints, code reuse, frameworks, outsourcing, the ten-person team.
+
+In 2027 that assumption breaks. Producing code is becoming close to free. And when the cost of one thing collapses, the value moves to whatever it was hiding.
+
+## Code was never the product
+
+A useful way to see it: a software system is a set of decisions. What data to keep. What happens when the network fails. Who is allowed to do what. Which edge cases matter. Code is how those decisions are written down in a form a machine can run.
+
+For most of computing history, writing the decisions down was so laborious that it was easy to confuse the writing with the deciding. A senior engineer was fast partly because they typed fewer wrong things. Agents separate the two. They write very fast, and they make decisions silently while they do it.
+
+<Compare
+  title="Where the cost moved"
+  leftTitle="Got cheaper"
+  rightTitle="Got more expensive"
+  left="Producing code | Trying an idea | Boilerplate and glue | Translating between languages and frameworks | Writing a first draft of tests and docs"
+  right="Deciding what to build | Knowing what correct looks like | Reading and verifying what was produced | Holding the whole system in your head | Being accountable when it fails"
+/>
+
+## Three things that become the job
+
+### Specification
+
+If an agent will build exactly what you describe, the quality of the description is the quality of the software. In 2027 the best engineers will be noticeably better at writing down intent: precise, short, with the constraints and the non-goals stated. This is not a return to hundred-page requirements documents. It's closer to a good test suite in prose: what must be true when we're done.
+
+### Verification
+
+When you didn't write the code, you have to establish that it's right some other way. Tests matter more, but so does a broader idea of evidence: recordings of the UI working, benchmarks, migration dry-runs, a second agent asked to find what's wrong. The engineering skill is designing checks that would catch the mistakes this particular system is likely to make.
+
+### Judgement
+
+What should we not build? Which of these three working designs will we regret in two years? What's the blast radius if this is wrong? Models are getting better at these questions, but they don't carry the accountability, and they don't sit in the incident review. In 2027 judgement becomes the most visible thing that separates senior engineers from everyone else, including the agents.
+
+<Spectrum
+  title="Where an engineer's time goes"
+  leftLabel="Deciding and verifying"
+  rightLabel="Producing"
+  marks="2015 engineer::78::Most of the day producing code; design squeezed into meetings. | 2025 engineer::52::Autocomplete and chat help produce code faster; review load starts rising. | 2027 engineer*::18::Most of the day specifying, steering agents, reviewing evidence and deciding. | 2027 agent::92::Produces most of the code, and makes many small decisions unless told otherwise."
+  caption="Our view of the shift. The dot shows where the bulk of the time goes, from deciding and verifying on the left to producing on the right."
+/>
+
+## The new failure modes
+
+Every change in tooling brings new ways to fail. Three to plan for.
+
+**Comprehension debt.** Teams merge more code than they read. The gap between what's in the repository and what anyone understands grows quietly, until an incident at 3am reveals that nobody knows how the retry logic works. We wrote about the human side of this in [Outsourced thinking](/blog/outsourced-thinking-developers).
+
+**Plausible wrongness.** Agent-written code is rarely obviously broken. It compiles, it's tidy, it passes the tests it wrote for itself. The bugs that survive are the subtle ones: wrong assumptions, missed edge cases, a security check in the wrong layer. Review has to look for decisions, not syntax.
+
+**Volume.** When code is cheap, there's more of it. More features, more services, more surface area to maintain and secure. The discipline of deleting code and saying no matters more, not less.
+
+## What happens to teams
+
+Smaller teams will ship what larger teams used to. That's already visible. But it doesn't follow that companies will need fewer engineers in total. Every previous drop in the cost of producing software, from compilers to open source to cloud, ended with more software being built and more people building it. The demand for systems that work is very large.
+
+What changes is the shape of the team. Fewer people writing routine code. More of the work in architecture, platform, security, verification and product. Juniors still matter, because seniors come from them, but the junior job moves towards reading, debugging and reviewing.
+
+<Matrix
+  title="Which engineering work changes most"
+  xLabel="How much agents can do it"
+  yLabel="Cost of getting it wrong"
+  quadrants="Human-led, agent-assisted|Agent-led, human-verified|Human-led, low priority|Delegate freely"
+  items="Architecture decisions::22::88 | Security boundaries::38::92 | Data migrations*::72::84 | Framework upgrades*::84::62 | CRUD features::86::34 | Internal tools::80::18 | Incident command::25::80 | Test scaffolding::90::28"
+  caption="Our assessment. Top right is where 2027's biggest productivity gains and biggest risks sit together."
+/>
+
+## What doesn't change
+
+Users still don't care how the code was written. Systems still fail at the boundaries between them. Data still outlives every application that touches it. Security is still about trust boundaries. The engineer who understands the business, the data and the failure modes was valuable in 2015 and will be more valuable in 2027, because agents multiply whatever direction they're pointed in.
+
+<KeyLine>AI doesn't take the engineering out of software. It takes the typing out, and leaves the engineering exposed.</KeyLine>
+
+This is the shift behind our approach to [legacy modernisation and enterprise delivery](/solutions); see it applied in our [case studies](/portfolio).
+
+## Related reading
+
+- [Changes to expect in software engineering in 2027](/blog/software-engineering-changes-2027)
+- [10 things engineering teams should do to get ahead in 2027](/blog/software-engineering-teams-2027-playbook)
+- [Big AI trends for 2027](/blog/big-ai-trends-2027)
+
+---
+
+**Reshaping your engineering organisation for agent-heavy delivery?** We help CTOs redesign roles, review and architecture practices around specification, verification and judgement. [Talk to a senior architect](/contact).

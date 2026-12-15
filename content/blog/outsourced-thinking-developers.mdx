@@ -1,0 +1,114 @@
+---
+title: "Outsourced thinking: what developers lose when the model makes the decisions"
+description: "AI makes developers faster at producing code and slower at understanding it. The evidence on skill loss, the habits behind it, and how to keep your judgement."
+date: "2026-12-15"
+author: "Yash Shah"
+category: "Engineering"
+tags: ["AI Engineering", "Developer Tools", "Claude Code", "Engineering", "Leadership"]
+---
+
+Picture a design review. Someone asks why the payment service retries a failed charge three times with a fixed two-second delay. The engineer who shipped it scrolls, pauses, and says: "That's what it generated." Nobody in the room decided it. The code was clean. The tests passed. The decision had simply never been made by a person.
+
+This is the quiet cost of working with AI in 2026. Not bad code; we have reviews for that. The cost is decisions that no human made, in systems humans are still accountable for. And underneath it, a slower loss: the ability to make those decisions at all.
+
+## The work we hand over is not the work we think
+
+When people talk about delegating to an AI, they picture handing over typing. That was true of autocomplete. It isn't true of agents. When you ask an agent to "add retries to the payment client", you are handing over a dozen small decisions: how many retries, which errors are retryable, whether the operation is idempotent, what happens to the customer while it waits. The model makes each one, plausibly and silently.
+
+None of those decisions is hard. That's the trap. Each is small enough to skip, and the sum of them is the design of your system.
+
+<Spectrum
+  title="Four ways to use a model, from outsourced to assisted"
+  leftLabel="Thinking outsourced"
+  rightLabel="Thinking kept"
+  marks="Write it for me::5::The model decides and implements. You review the output, if you review it. | Give me options::38::The model proposes, you choose. Better, but you only judge what it thought of. | Check my reasoning::70::You decide first, then ask the model to attack the decision. | Explain why*::92::You use the model to understand, and you write or approve every decision yourself."
+  caption="Where the decision is made matters more than who types the code."
+/>
+
+## What the evidence says
+
+For two years the argument was mostly anecdote. It isn't any more.
+
+In January 2026 Anthropic published a randomised controlled trial on [how AI assistance affects the formation of coding skills](https://www.anthropic.com/research/AI-assistance-coding-skills). Developers, mostly junior, learned a new library either with an AI assistant or by hand, then took a quiz on what they had learned. The AI group averaged 50%. The hand-coding group averaged 67%. The gap was widest on debugging questions, which is the skill you need most when the generated code goes wrong. The AI group wasn't even meaningfully faster: the speed-up didn't reach statistical significance.
+
+A year earlier, [METR's study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) of experienced open-source developers working in their own repositories found something stranger. With AI tools they were 19% *slower*. Before starting, they expected to be 24% faster. Afterwards, they still believed they had been about 20% faster.
+
+<Stats
+  items="50% vs 67%*::Quiz scores, AI-assisted vs hand-coding learners::Anthropic RCT, January 2026 | 19% slower::Experienced developers using AI on their own repos::METR, July 2025 | +20%::How much faster those same developers believed they were::METR, July 2025"
+  caption="Two studies, two different populations, one shared pattern: the feeling of progress is not the same as progress."
+/>
+
+Medicine has seen this before. A study in *The Lancet Gastroenterology & Hepatology* in 2025 found that after endoscopists started using AI to help spot polyps, their detection rate in procedures *without* the AI fell from 28.4% to 22.4%. The tool helped while it was on. The skill underneath it weakened.
+
+The research is still young. The [International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012) calls the evidence on AI and critical thinking "nascent". But the direction is consistent, and it matches what we see in code review every week.
+
+## It's not the tool. It's the pattern of use.
+
+The most useful finding in the Anthropic study is not the gap. It's who didn't fall into it. Using AI did not guarantee a lower score. The low scorers had recognisable habits: they delegated whole tasks, leaned on the model more as the task went on, and debugged by pasting errors back until something worked. The higher scorers used the same assistant differently. They asked follow-up questions to understand the code after it was generated.
+
+Same model. Same task. The difference was whether the person was still doing the thinking.
+
+<Compare
+  title="Two developers, same assistant"
+  leftTitle="Thinking outsourced"
+  rightTitle="Thinking kept"
+  left="Pastes the error back until the tests pass | Accepts the first design that compiles | Can't say why a value is 3 and not 5 | Reads diffs for style, not for decisions | Feels fast, can't estimate the next task"
+  right="Forms a hypothesis before asking the model | Asks for two alternatives and picks one, out loud | Writes down the decision and the reason | Reads diffs for what was decided on their behalf | Slower on day one, faster by month three"
+/>
+
+## The bits and pieces that go first
+
+Skill loss with AI isn't dramatic. Nobody forgets how to program. What goes is smaller, and it goes in this order in the teams we work with:
+
+**Estimation.** If you haven't built the last five features yourself, your sense of how long the sixth will take is borrowed. Estimates drift, and nobody can say why.
+
+**Debugging from first principles.** Forming a hypothesis, designing the smallest test that could disprove it, reading the stack trace instead of pasting it. This is exactly where the Anthropic study found the biggest gap.
+
+**Reading code you didn't write.** Ironically, the skill AI makes most necessary. When most of the code is generated, reading is the job. Developers who stopped writing often stop reading carefully too.
+
+**Holding the system in your head.** The mental model of how data flows, what breaks when this service is slow, which table is the real source of truth. You build it by making decisions. If the model makes them, you don't build it.
+
+**Saying no.** A model rarely pushes back on a bad request. Engineers learn to push back by having been burned by their own bad decisions. Outsource the decisions and you outsource the scar tissue.
+
+<KeyLine>The code still gets written. What stops getting built is the engineer.</KeyLine>
+
+## How to keep your thinking (and still use the model)
+
+None of this is an argument against AI. We use coding agents all day, and on the right work they're a large multiplier. The goal is to keep the decisions with the people who are accountable for them.
+
+**Decide before you prompt.** Write one sentence of what you think the answer is before you ask. If the model disagrees, you've learned something. If you had no opinion, you've learned something too.
+
+**Ask for options, never for "the" answer.** "Give me two ways to do this and the trade-off" makes you the one who chooses.
+
+**Make the model explain, then explain it back.** If you can't restate why the code works without looking, you don't own it yet. Tools such as [rederive](https://github.com/EricJujianZou/rederive), a Claude Code skill that quizzes you on the design of code an agent wrote, exist for exactly this.
+
+**Debug by hand once a week.** Pick one real bug and solve it without the model. Treat it like a pilot's manual-flying hours: boring, deliberate, and the reason you're safe when the autopilot disengages.
+
+**Write decisions down.** A short decision record for anything that would surprise the next engineer: retry policies, data retention, auth boundaries. If an agent made the call, the record says so and a human signs it.
+
+**Review for decisions, not syntax.** In code review, ask "what did this change decide on our behalf?" before "is this clean?"
+
+<Flow
+  title="A working loop that keeps judgement with the engineer"
+  steps="Decide*::Write your own answer in one line before asking. | Generate::Let the model draft code or options. | Interrogate::Ask why, ask for the alternative, ask what breaks. | Own::Restate the design without looking. Record the decision. | Verify::Tests, review and a human signature on the choices that matter."
+/>
+
+## What leaders should watch
+
+If you run an engineering team, the risk isn't that people use AI. It's that you can't tell, from the outside, the difference between a team that's faster and a team that's hollowing out. Both ship more.
+
+Watch for the signals: design reviews where nobody can explain a choice, estimates that keep missing in the same direction, incidents where time-to-diagnose goes up while lines shipped also go up, and juniors who can't debug without the assistant open. Then protect the practices that build judgement: real design reviews, written decisions, rotation on incidents, and time for people to do hard things by hand.
+
+The model is very good at producing answers. Your job, and your team's, is to stay the kind of engineers who know which answers are wrong.
+
+We help teams adopt coding agents without losing engineering judgement; our [engineering services](/services) and [case studies](/portfolio) show how.
+
+## Related reading
+
+- [How AI will change software engineering in 2027](/blog/how-ai-changes-software-engineering-2027)
+- [10 things engineering teams should do to get ahead in 2027](/blog/software-engineering-teams-2027-playbook)
+- [Claude Code trends for 2027](/blog/claude-code-trends-2027)
+
+---
+
+**Rolling out coding agents without hollowing out your team?** We help engineering leaders design the review, decision-record and training practices that keep judgement in-house. [Talk to a senior architect](/contact).
