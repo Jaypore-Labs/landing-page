@@ -92,6 +92,19 @@ export default function AboutPage() {
                   see production-ready software every sprint, and retain full
                   ownership of code, infrastructure and IP.
                 </p>
+                <p>
+                  For branding, websites, search and advertising, we work with
+                  our sister studio,{" "}
+                  <a
+                    href="https://dellahq.com"
+                    target="_blank"
+                    rel="noopener"
+                    className="text-ink underline underline-offset-4 hover:text-accent transition-colors"
+                  >
+                    Della
+                  </a>
+                  .
+                </p>
               </div>
             </div>
 
