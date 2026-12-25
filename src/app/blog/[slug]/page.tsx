@@ -4,11 +4,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Linkedin, Twitter } from "lucide-react";
 import { InsightCard, formatDate } from "@/components/sections/insights";
 import { ArrowLink, CtaBand, SectionHeader, Wrap } from "@/components/ui/primitives";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { articleGraphics } from "@/components/blog/graphics";
-import { getPostBySlug, getAllPostSlugs, getAllPosts, slugify } from "@/lib/blog";
+import { getPostBySlug, getAllPostSlugs, getAllPosts, remarkHeadingIds, slugify, type Heading } from "@/lib/blog";
+import { ArticleBrief, contentsFor } from "@/components/blog/article-brief";
 import { siteConfig } from "@/data/site";
 
 interface PageProps {
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     authors: [{ name: post.author }],
     keywords: post.tags,
     alternates: { canonical },
+    ...(post.index ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: post.title,
       description: post.description,
@@ -59,7 +61,7 @@ const mdxComponents = {
     <h2 className="display text-[2rem] text-ink mt-14 mb-5" {...props} />
   ),
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h2 className="display text-[1.75rem] text-ink mt-12 mb-4" {...props} />
+    <h2 className="display text-[1.75rem] text-ink mt-12 mb-4 scroll-mt-28" {...props} />
   ),
   h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3 className="display text-[1.375rem] text-ink mt-10 mb-3" {...props} />
@@ -128,6 +130,14 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   const shareUrl = `${siteConfig.url}/blog/${slug}`;
 
+  // Compile first so the H2 ids are known before rendering the contents list.
+  const headings: Heading[] = [];
+  const { content } = await compileMDX({
+    source: post.content,
+    components: mdxComponents,
+    options: { mdxOptions: { remarkPlugins: [remarkGfm, [remarkHeadingIds, { collect: headings }]] } },
+  });
+
   return (
     <>
       <BreadcrumbJsonLd
@@ -188,11 +198,8 @@ export default async function BlogPostPage({ params }: PageProps) {
         <Wrap className="py-14 md:py-20">
           <div className="grid grid-cols-12 gap-x-4 md:gap-x-10">
             <article className="col-span-12 lg:col-span-8 max-w-[720px]">
-              <MDXRemote
-                source={post.content}
-                components={mdxComponents}
-                options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-              />
+              <ArticleBrief takeaways={post.takeaways} contents={contentsFor(headings)} />
+              {content}
 
               {post.tags.length > 0 && (
                 <div className="mt-14 border-t border-line pt-8">

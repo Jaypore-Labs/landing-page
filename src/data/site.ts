@@ -16,7 +16,7 @@ export const siteConfig = {
     experience: "8+ years",
     github: "https://github.com/theguidingstar",
     upwork: "https://www.upwork.com/freelancers/theguidingstar",
-    linkedin: "https://linkedin.com/in/yashshah",
+    linkedin: "https://www.linkedin.com/in/yash-shah-5a76b735",
   },
   social: {
     github: "https://github.com/theguidingstar",

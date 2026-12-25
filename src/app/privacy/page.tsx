@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { CountSwitch } from "@/components/count-visits";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/page-hero";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
@@ -45,9 +46,10 @@ const sections = [
         <br />
         <br />
         <strong>Analytics.</strong> Anonymous page views and Core Web Vitals via{" "}
-        Vercel Analytics and Google Analytics 4. No fingerprinting. No ad
-        retargeting. We use this to know which articles people read, not who
-        read them.
+        Vercel Analytics, and Google Analytics 4 if you allow it (see{" "}
+        <a href="#counting" className="text-accent-ink underline underline-offset-4">Analytics and cookies</a>).
+        No fingerprinting. No ad retargeting. We use this to know which
+        articles people read, not who read them.
         <br />
         <br />
         <strong>Server logs.</strong> Standard request logs (IP, user-agent,
@@ -66,14 +68,20 @@ const sections = [
     ),
   },
   {
-    h: "Cookies",
+    h: "Analytics and cookies",
+    id: "counting",
     p: (
       <>
-        Vercel Analytics uses a single first-party cookie for session
-        de-duplication. GA4 uses standard Google cookies if you have
+        Vercel Analytics counts page views without cookies. Google Analytics 4
+        only runs after you say yes in the EU and EEA, the UK, Switzerland and
+        Canada, or wherever we can&apos;t tell your country. A browser&apos;s
+        Global Privacy Control signal counts as no. When it runs, it sets the
+        standard Google
         <code className="mono px-1.5 py-0.5 mx-1 bg-paper-deep text-ink text-sm">_ga</code>
-        accepted in your browser. No marketing or advertising cookies are set
-        by this site.
+        cookies for up to 13 months, with advertising features and Google
+        signals turned off. No marketing or advertising cookies are set by
+        this site. Turning it off deletes those cookies.
+        <CountSwitch />
       </>
     ),
   },
@@ -152,7 +160,7 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-16 md:py-24">
           <div className="space-y-16">
             {sections.map((s) => (
-              <div key={s.h} className="grid grid-cols-12 gap-y-8 gap-x-4 md:gap-x-8 items-start">
+              <div key={s.h} id={s.id} className="scroll-mt-28 grid grid-cols-12 gap-y-8 gap-x-4 md:gap-x-8 items-start">
                 <div className="col-span-12 md:col-span-4">
                   <h2 className="display text-[1.5rem] md:text-[1.75rem] text-ink">
                     {s.h}
