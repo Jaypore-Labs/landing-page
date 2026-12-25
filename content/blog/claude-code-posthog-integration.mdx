@@ -1,18 +1,25 @@
 ---
 title: "PostHog MCP for Claude Code: setup, queries, and skills"
 description: "Connect the PostHog MCP server to Claude Code with one command, the wizard, or the plugin, sign in, then run cohort, funnel, and experiment queries in the CLI."
-date: "2026-05-14"
-updated: "2026-11-25"
+date: "2026-05-06"
+updated: "2026-12-26"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["Claude Code", "PostHog", "MCP", "Tutorial", "Analytics"]
+takeaways:
+  - "Connect PostHog to Claude Code with one command: claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user. Then log in through /mcp."
+  - "The server can write to your project, including feature flags, dashboards and experiments. Add readonly=true to the URL until you trust the workflow."
+  - "PostHog MCP answers what users did: events, funnels, retention and experiments. Supabase MCP answers what state your database is in."
+  - "Write metric definitions such as active user into CLAUDE.md, and check the first answers against the PostHog UI."
 ---
 
-This is part 9 of the AI-tools-for-engineers series. The orientation lives in [part 1](/blog/ai-tools-for-engineers-getting-started). This article wires up PostHog, the analytics layer most product engineers we work with use today, and one of the most underrated MCP integrations for day-to-day engineering.
+The PostHog MCP server is PostHog's free, hosted Model Context Protocol endpoint at `https://mcp.posthog.com/mcp`, which lets an AI assistant such as Claude Code query and manage your PostHog project in plain language. To connect it, run `claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user`, start Claude Code, run `/mcp`, and log in to PostHog in the browser.
 
-By the end, you'll be running cohort queries, comparing A/B test variants, and generating event-tracking code from the assistant. The practical change is that "I'll ask the data team" becomes "let me check."
+That command is the manual option from [PostHog's Claude Code guide](https://posthog.com/docs/model-context-protocol/claude-code), checked in December 2026. No API key is needed for it, and the same URL works for US and EU accounts.
 
-## What we're building
+PostHog is the analytics layer most product engineers we work with use today, and its MCP server is one of the most underrated integrations for day-to-day engineering. By the end of this guide, you'll be running cohort queries, comparing A/B test variants, and generating event-tracking code from the assistant. The practical change is that "I'll ask the data team" becomes "let me check."
+
+## What the PostHog MCP server lets you do in Claude Code
 
 A working integration that lets you:
 
@@ -24,9 +31,9 @@ A working integration that lets you:
 What we're not building:
 
 - A way to bypass your team's data-modeling discipline. The integration is for ad-hoc analysis, not for replacing dashboards.
-- A way to overwrite event definitions or destroy data. The MCP server we use is read-focused.
+- An unsupervised agent with write access. The server can create and change things in your project, so this guide shows how to restrict it to read-only tools.
 
-## Quick setup
+## PostHog MCP quick setup: three install options
 
 PostHog documents three ways to connect its MCP server to Claude Code. Pick one.
 
@@ -43,7 +50,7 @@ claude plugin install posthog
 
 Then start Claude Code, run `/mcp`, select `posthog`, and log in through the browser. Confirm with `claude mcp list`.
 
-## Prerequisites
+## Prerequisites for the PostHog MCP server
 
 - A PostHog Cloud project and an account that can see it.
 - Claude Code installed and logged in. New to it? Start with [how to install Claude Code](/blog/how-to-install-claude-code).
@@ -74,22 +81,47 @@ claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user
 
 An earlier version of this article told you to create a personal API key and run an npm package with environment variables. You don't need to for this setup. You log in to PostHog the first time the server is used, and the server acts with your PostHog permissions.
 
-## Step 2: log in and verify
+## Step 2: log in to PostHog and verify
 
-Start Claude Code and run `/mcp`. Select `posthog` and follow the browser prompts. Then check from your shell:
+Start Claude Code and run `/mcp`. Select `posthog` (or `plugin:posthog:posthog` if you used the plugin) and follow the browser prompts. Then check from your shell:
 
 ```bash
 claude mcp list
 claude mcp get posthog
 ```
 
-PostHog describes the server as covering analytics queries, feature flag and experiment management, SQL, CDP destinations, and support ticket triage. The full list is in their MCP tools reference.
+[PostHog's MCP overview](https://posthog.com/docs/model-context-protocol) lists tool categories that cover product analytics, web analytics, session replay, feature flags, experiments, error tracking, logs, surveys, AI observability, the data warehouse, data pipelines, dashboards, notebooks, cohorts and more. The server's source code is public in the [PostHog repository](https://github.com/PostHog/posthog/tree/master/services/mcp).
+
+Those tools are not all read-only. PostHog's own examples include creating feature flags and their targeting rules, creating and updating saved insights and dashboards, launching and ending experiments, and creating surveys. Treat the connection like any other account with write access.
 
 ### PostHog MCP and Claude Code skills
 
 If you install with `claude plugin install posthog`, you get the plugin route that PostHog documents. Plugins can bundle skills alongside the MCP connection. Run `/plugin` to see what your installed version includes, and `/mcp` to confirm the server is connected. If you only want the raw MCP tools, Option A is the smallest footprint.
 
-## Step 3: first queries
+## Lock down the PostHog MCP server: read-only, tool filters, projects
+
+Before you point the assistant at a production project, decide what it may change. [PostHog's MCP FAQ](https://posthog.com/docs/model-context-protocol/faq) documents three controls.
+
+**Read-only mode.** Add `readonly=true` to the URL (or send the `x-posthog-read-only: true` header). PostHog then removes every tool that creates, updates or deletes data:
+
+```bash
+claude mcp add --transport http posthog "https://mcp.posthog.com/mcp?readonly=true" -s user
+```
+
+**Tool filtering.** The `features` parameter exposes whole categories, and `tools` exposes named tools. When you pass both, PostHog exposes the union:
+
+```bash
+claude mcp add --transport http posthog \
+  "https://mcp.posthog.com/mcp?readonly=true&features=insights,dashboards" -s user
+```
+
+Quote the URL, because your shell will otherwise split it at the `&`.
+
+**Project access.** On the OAuth screen, under "Organization & project access", choose specific projects. Requests for other projects then fail with a 403. PostHog notes that pinning a connection to a project only sets the starting context; it doesn't stop the agent from switching to another project the login can reach.
+
+PostHog's overview also warns that agents can follow instructions hidden in untrusted data, a prompt-injection risk, so read each tool call before you approve it. Some AI-powered tools may be billed as PostHog AI spend.
+
+## Step 3: first PostHog queries from Claude Code
 
 Start with something you can check against the PostHog UI:
 
@@ -105,11 +137,11 @@ The assistant calls the server, gets back the event catalog, summarizes. You can
 > Which events haven't fired in the last 7 days?
 ```
 
-That last query — events that should be firing but aren't — is one of the most useful uses we've found. Silent breakage of event tracking is a common bug; the assistant surfaces it in seconds.
+That last query, events that should be firing but aren't, is one of the most useful uses we've found. Silent breakage of event tracking is a common bug, and the assistant surfaces it in one prompt.
 
 ## Step 4: cohort queries in plain language
 
-The pattern that earns the integration's keep: cohort questions you'd otherwise ping the data team for.
+The pattern that earns the integration's keep: cohort questions you'd otherwise ping the data team for. The numbers in the examples below are illustrative, from a sample project, so expect your own output to differ.
 
 ```
 You:    How many users signed up in the last 30 days, and what
@@ -135,7 +167,7 @@ Claude: [reads the experiment results through the PostHog MCP server]
 
 The conversation is the analyst loop, compressed. You'd write each of those queries by hand in PostHog; here you ask, the assistant translates, runs, summarizes. You can verify any number by clicking through to the underlying PostHog query.
 
-## Step 5: event-tracking drafts
+## Step 5: draft PostHog event-tracking code
 
 When you're shipping a new feature, you need to add event tracking. The assistant can draft it consistent with the team's conventions.
 
@@ -191,7 +223,7 @@ Claude: [runs the funnel query]
 You:    Show me 4-week retention for users who signed up in the last quarter,
         broken down by acquisition channel.
 
-Claude: [runs the retention query, summarises]
+Claude: [runs the retention query, summarizes]
         Channel: organic_search
             W1: 78%, W2: 64%, W3: 56%, W4: 51%
         Channel: paid_social
@@ -202,33 +234,43 @@ Claude: [runs the retention query, summarises]
         Referral users retain meaningfully better; paid_social drops fastest.
 ```
 
-That kind of question — once you have the integration — takes 30 seconds. Without it, it's a 30-minute analyst request.
+Once the integration is running, that kind of question is one prompt. Without it, it's usually a request in an analyst's queue.
 
 ## PostHog MCP vs Supabase MCP for product analytics
 
-Teams on Supabase often ask whether they need both. Short answer: they answer different questions.
+Teams on Supabase often ask whether they need both. Short answer: they answer different questions, because they sit on different data.
 
-- **PostHog MCP** reads behavioral data: events, funnels, retention, feature flags, and experiment results. Use it for "what did users do?" questions, and for anything involving flags or A/B tests.
-- **Supabase MCP** reads and manages your Postgres database and project: tables, rows, migrations, logs. Use it for "what is the state of the data?" questions, such as how many accounts are on a plan right now.
+- **PostHog MCP** works with behavioral data: events, funnels, retention, session replay, feature flags and experiment results, per [PostHog's tool list](https://posthog.com/docs/model-context-protocol). Use it for "what did users do?" questions, and for anything involving flags or A/B tests.
+- **Supabase MCP** lets an assistant "interact with and query your Supabase projects," per [Supabase's MCP docs](https://supabase.com/docs/guides/getting-started/mcp). Its tool groups cover the database, debugging, development, Edge Functions, docs and branching. Use it for "what is the state of the data?" questions, such as how many accounts are on a plan right now.
+
+| | PostHog MCP | Supabase MCP |
+| --- | --- | --- |
+| Hosted URL | `https://mcp.posthog.com/mcp` | `https://mcp.supabase.com/mcp` |
+| Data it sees | Events, cohorts, flags, experiments, replays | Postgres tables, schema, logs, migrations |
+| Best question | What did users do, and did the experiment win? | What is in the database right now? |
+| Read-only switch | `readonly=true` | `read_only=true` |
+| Narrow the tools | `features=` or `tools=` | `features=` |
+| Scope to one project | Choose projects on the OAuth screen | `project_ref=` in the URL |
 
 For product analytics, PostHog is the right default, because events and experiments live there. Reach for Supabase when the metric depends on application state that never became an event. If you connect both, tell the assistant which source defines each metric (in `CLAUDE.md`), or it may compute "active users" two different ways and give you two different answers. Supabase setup is covered in [Supabase MCP for Claude Code](/blog/claude-code-supabase-integration).
 
-## Patterns and pitfalls
+## PostHog MCP pitfalls: data semantics, quality, and cost
 
 **Verify a few numbers manually at first.** When you're new to the integration, click through the assistant's claims to the underlying PostHog query a few times. Confirm the numbers match. Build trust gradually.
 
 **The assistant doesn't know your team's data semantics.** A query like "how many active users do we have?" is ambiguous. "Active" means different things at different companies. Be explicit; or document the team's definitions in `CLAUDE.md` so the assistant uses the right one consistently.
 
-**Don't skip data quality checks.** If event tracking is broken, the assistant's answer is confidently wrong. Periodically ask "are any events that should be firing not firing?" — that's the simplest data-quality check.
+**Don't skip data quality checks.** If event tracking is broken, the assistant's answer is confidently wrong. Periodically ask "are any events that should be firing not firing?" It's the simplest data-quality check.
 
 **Mind the cost of expensive queries.** Some PostHog queries scan a lot of data. The assistant doesn't always know which are cheap and which are expensive. If you see queries timing out, scope them to a smaller window.
 
-## Troubleshooting
+## Troubleshooting the PostHog MCP connection
 
 - **`posthog` shows as needing authentication.** Run `/mcp`, select it, and log in again.
 - **Queries return another project's data, or none.** Your account may have several projects. Name the project in your prompt, and check which project you selected during login.
 - **You still have an old stdio entry.** If you followed an older guide, `claude mcp list` may show a `posthog` server that runs an npm command. Remove it with `claude mcp remove posthog` and add the hosted server.
-- **Self-hosted PostHog.** The hosted server at mcp.posthog.com is for PostHog Cloud. Check [PostHog's MCP docs](https://posthog.com/docs/model-context-protocol) for current self-hosted options rather than guessing.
+- **Writes happen when they shouldn't.** Your URL is missing `readonly=true`. Check with `claude mcp get posthog`, then remove and re-add the server with the read-only URL.
+- **Self-hosted PostHog.** The hosted server at mcp.posthog.com is for PostHog Cloud, and as of December 2026 PostHog's MCP docs and FAQ describe only US and EU Cloud. Check [PostHog's MCP docs](https://posthog.com/docs/model-context-protocol) for current self-hosted options rather than guessing.
 
 ## FAQ
 
@@ -244,7 +286,15 @@ Not for the hosted setup in this guide. You log in on first use.
 
 No. PostHog uses one URL and routes you to US or EU based on the account you log in with.
 
-## When this integration shines
+### Can I make the PostHog MCP server read-only?
+
+Yes. Add `readonly=true` to the server URL, or send the `x-posthog-read-only` header. PostHog then hides every tool that creates, updates or deletes data.
+
+### Should I use PostHog MCP or Supabase MCP for product analytics?
+
+Use PostHog MCP for events, funnels, retention and experiments. Use Supabase MCP when the number depends on application state in your Postgres database. Many teams connect both and define each metric's source in `CLAUDE.md`.
+
+## When the PostHog MCP server is worth it
 
 - Product engineers who want to validate their own hypotheses without context-switching to PostHog's UI.
 - Engineering managers who want quick read-outs of cohort behavior during planning.
@@ -253,9 +303,9 @@ No. PostHog uses one URL and routes you to US or EU based on the account you log
 
 When this integration is overkill: ad-hoc one-off queries you'd run twice a year. The setup cost is real; you want a daily-use case to justify it.
 
-## What's next
+## Next in the series: a working day with Claude Code and three MCP servers
 
-Part 10, the final article in the series, ties it all together. A working day with Claude Code, three MCP integrations, and the daily habits that make the stack durable.
+This guide is part 9 of the AI-tools-for-engineers series; the orientation lives in [part 1](/blog/ai-tools-for-engineers-getting-started). Part 10, the final article in the series, ties it all together. A working day with Claude Code, three MCP integrations, and the daily habits that make the stack durable.
 
 Before then: get the PostHog integration running, run a few real queries through it, and verify the numbers against the PostHog UI for a week. Then trust the conversation more than the UI.
 

@@ -1,10 +1,11 @@
 ---
 title: "The LLM judge pattern for confidence scoring"
 description: "Pay double for confidence when the cost of being wrong is higher than the cost of two model calls."
-date: "2026-04-09"
+date: "2026-04-28"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["LLM", "Judges", "Engineering", "Predictable Output", "Quality"]
+index: false
 ---
 
 Most teams' first LLM feature has one model call per request. The team ships, accuracy is 92%, the 8% misses cause occasional incidents. Adding a judge — a second model call that grades the first — bumps reliability to 98%+. The cost: double the inference. The trade-off: usually worth it for stakes-bearing features.

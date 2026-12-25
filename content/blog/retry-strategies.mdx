@@ -5,6 +5,7 @@ date: "2026-04-30"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["LLM", "Retry", "Engineering", "Predictable Output", "Reliability"]
+index: false
 ---
 
 A team's "automatic retry on failure" pattern caused a customer-facing incident. The LLM's first call had succeeded but the team's downstream connection had timed out. The retry produced a duplicate output. The user saw the same email twice. Compounding the original failure.

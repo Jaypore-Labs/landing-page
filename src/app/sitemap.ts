@@ -1,92 +1,83 @@
 import { MetadataRoute } from "next";
-import {
-  getAllPosts,
-  getAllCategories,
-  getAllTags,
-  getPostsByCategory,
-  getPostsByTag,
-  slugify,
-} from "@/lib/blog";
+import { getIndexablePosts, getAllCategories, slugify, type BlogPostMeta } from "@/lib/blog";
 import { siteConfig } from "@/data/site";
 import { caseStudies } from "@/data/case-studies";
 import { industries } from "@/data/industries";
 
-// Minimum posts required for a tag/category page to be considered worth
-// indexing. Thinner pages get flagged "Crawled - currently not indexed"
-// by Google because they duplicate the underlying article without adding
-// signal. Bumping this threshold cleans up the index.
+// Minimum posts required for a category page to be worth indexing.
+// Tag pages are noindex and stay out of the sitemap entirely.
 const MIN_POSTS_FOR_INDEX_HUB = 5;
+
+/**
+ * The day each fixed page last changed in a way a reader would notice.
+ * Google only trusts `lastmod` when it is consistently accurate, so these are
+ * real dates, edited by hand when the page really changes. Never use the
+ * build time here.
+ */
+const changed = {
+  home: "2026-11-23",
+  solutions: "2026-12-26",
+  services: "2026-12-26",
+  portfolio: "2026-12-26",
+  about: "2026-12-26",
+  contact: "2026-12-26",
+  privacy: "2026-12-26",
+  terms: "2026-11-23",
+  industries: "2026-12-26",
+  industryPages: "2026-12-26",
+} as const;
+
+/** Case studies, by slug. */
+const caseStudyChanged: Record<string, string> = {
+  "clinic-management-platform": "2026-11-23",
+  "clinical-documentation-platform": "2026-12-26",
+  "workplace-wellbeing-desktop-app": "2026-12-26",
+  "voice-driven-clinical-workflow": "2026-12-26",
+  "research-data-analysis-tool": "2026-11-23",
+  "medical-audit-analytics": "2026-11-23",
+  "meeting-documentation-platform": "2026-12-26",
+};
+
+const lastChange = (p: BlogPostMeta) => p.updated ?? p.date;
+const newest = (posts: BlogPostMeta[]) =>
+  posts.reduce<string | undefined>((max, p) => (!max || lastChange(p) > max ? lastChange(p) : max), undefined);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
-  const now = new Date();
+  const posts = getIndexablePosts();
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/solutions`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/portfolio`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: `${baseUrl}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${baseUrl}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${baseUrl}/industries`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    ...industries.map((i) => ({
-      url: `${baseUrl}/industries/${i.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    })),
-    ...caseStudies.map((c) => ({
-      url: `${baseUrl}/portfolio/${c.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    { url: baseUrl, lastModified: changed.home },
+    { url: `${baseUrl}/solutions`, lastModified: changed.solutions },
+    { url: `${baseUrl}/services`, lastModified: changed.services },
+    { url: `${baseUrl}/portfolio`, lastModified: changed.portfolio },
+    { url: `${baseUrl}/about`, lastModified: changed.about },
+    { url: `${baseUrl}/contact`, lastModified: changed.contact },
+    { url: `${baseUrl}/blog`, lastModified: newest(posts) },
+    { url: `${baseUrl}/privacy`, lastModified: changed.privacy },
+    { url: `${baseUrl}/terms`, lastModified: changed.terms },
+    { url: `${baseUrl}/industries`, lastModified: changed.industries },
+    ...industries.map((i) => ({ url: `${baseUrl}/industries/${i.slug}`, lastModified: changed.industryPages })),
+    ...caseStudies.map((c) => {
+      const lastModified = caseStudyChanged[c.slug];
+      if (!lastModified) throw new Error(`sitemap: add a real change date for case study "${c.slug}"`);
+      return { url: `${baseUrl}/portfolio/${c.slug}`, lastModified };
+    }),
   ];
 
-  // Posts use frontmatter dates for lastModified — gives Google a real
-  // freshness signal so crawl budget concentrates on recent content.
-  // Recency-weighted priority (decays from 0.8 to 0.4 over time).
-  const posts = getAllPosts();
-  const newestTs = posts.length ? new Date(posts[0].date).getTime() : now.getTime();
-  const oldestTs = posts.length ? new Date(posts[posts.length - 1].date).getTime() : now.getTime();
-  const span = Math.max(newestTs - oldestTs, 1);
+  // Articles: the frontmatter date, or `updated` after a real revision.
+  // Articles marked `index: false` are noindex and left out.
+  const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: lastChange(post),
+  }));
 
-  const blogPages: MetadataRoute.Sitemap = posts.map((post) => {
-    const postDate = new Date(post.date);
-    const recencyRatio = (postDate.getTime() - oldestTs) / span;
-    // Newest gets ~0.8, oldest gets ~0.4. Rounded to two decimals.
-    const priority = Math.round((0.4 + recencyRatio * 0.4) * 100) / 100;
-    return {
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.updated ? new Date(post.updated) : postDate,
-      changeFrequency: "monthly",
-      priority,
-    };
+  // Category pages: the newest indexable article in them.
+  const categoryPages: MetadataRoute.Sitemap = getAllCategories().flatMap((c) => {
+    const inCategory = posts.filter((p) => p.category.toLowerCase() === c.toLowerCase());
+    if (inCategory.length < MIN_POSTS_FOR_INDEX_HUB) return [];
+    return [{ url: `${baseUrl}/category/${slugify(c)}`, lastModified: newest(inCategory) }];
   });
 
-  // Only emit tag/category pages that aggregate real content. A page with
-  // one article competes with that article and rarely ranks; Google flags
-  // it as low value. The blog post itself stays in the sitemap regardless.
-  const categoryPages: MetadataRoute.Sitemap = getAllCategories()
-    .filter((c) => getPostsByCategory(c).length >= MIN_POSTS_FOR_INDEX_HUB)
-    .map((c) => ({
-      url: `${baseUrl}/category/${slugify(c)}`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    }));
-
-  const tagPages: MetadataRoute.Sitemap = getAllTags()
-    .filter((t) => getPostsByTag(t).length >= MIN_POSTS_FOR_INDEX_HUB)
-    .map((t) => ({
-      url: `${baseUrl}/tag/${slugify(t)}`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.5,
-    }));
-
-  return [...staticPages, ...blogPages, ...categoryPages, ...tagPages];
+  return [...staticPages, ...blogPages, ...categoryPages];
 }

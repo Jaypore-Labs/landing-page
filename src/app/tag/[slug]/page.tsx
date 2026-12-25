@@ -24,17 +24,13 @@ function findTagLabel(slug: string): string | null {
   return tags.find((t) => slugify(t) === slug) ?? null;
 }
 
-// Thin tag pages (< this many posts) get robots:noindex,follow so Google
-// doesn't waste crawl budget on near-duplicate hub pages and so they
-// stop showing up as "Crawled — currently not indexed" in GSC. The page
-// stays accessible to humans clicking a tag chip from an article.
-const MIN_POSTS_FOR_INDEX = 5;
-
+// Tag pages are for readers clicking a topic chip, not for search: they
+// repeat the articles they list, and Google read and left out the ones it
+// crawled. All of them are noindex,follow and none are in the sitemap.
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const tag = findTagLabel(slug);
   if (!tag) return { title: "Tag not found" };
-  const postCount = getPostsByTag(tag).length;
   const desc = `Field notes from Jaypore Labs Insights tagged "${tag}".`;
   return {
     title: `${tag} Articles and Guides`,
@@ -45,10 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: desc,
       url: `${siteConfig.url}/tag/${slug}`,
     },
-    robots:
-      postCount < MIN_POSTS_FOR_INDEX
-        ? { index: false, follow: true }
-        : { index: true, follow: true },
+    robots: { index: false, follow: true },
   };
 }
 

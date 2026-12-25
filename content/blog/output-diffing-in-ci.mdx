@@ -1,10 +1,11 @@
 ---
 title: "Output diffing in CI for LLM apps"
 description: "Diffing the model's output against expected catches regressions early. The diff is the eval."
-date: "2026-03-04"
+date: "2026-04-28"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["LLM", "Diffing", "Engineering", "Predictable Output", "CI"]
+index: false
 ---
 
 A team's prompt change passed the eval. They merged. Two weeks later, customer complaints surfaced about a category of behavior the eval hadn't covered. The team realized: the eval had checked accuracy, not output. Output had drifted on cases the eval didn't flag.

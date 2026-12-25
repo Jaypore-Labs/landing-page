@@ -1,10 +1,11 @@
 ---
 title: "LLM-as-judge: when to trust it, when not"
 description: "LLM judges are useful and limited. The discipline is calibration."
-date: "2026-03-30"
+date: "2026-04-28"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["Evals", "LLM-as-judge", "Engineering", "Output Testing", "Calibration"]
+index: false
 ---
 
 A team I helped last summer was using an LLM to grade their own LLM's outputs. The judge had been running for six months. Output quality looked stable on the dashboard. Then a customer complaint revealed the judge had quietly drifted — it was now scoring outputs more leniently than the team's own humans would. The team had a "passing" feature that was, in fact, getting subtly worse.

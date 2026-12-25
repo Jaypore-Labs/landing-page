@@ -226,7 +226,8 @@ export function ArticleJsonLd({ article }: { article: ArticleInput }) {
       url: siteConfig.founder.linkedin,
     },
     publisher: { "@id": `${siteConfig.url}#organization` },
-    image: `${siteConfig.url}/opengraph-image`,
+    // The article's own share picture (src/app/blog/[slug]/opengraph-image.tsx).
+    image: `${url}/opengraph-image`,
   };
   return <JsonLd data={data} />;
 }
