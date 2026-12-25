@@ -3,12 +3,14 @@ import type { Heading } from "@/lib/blog";
 /** H2s that close an article; they add nothing to a contents list. */
 const SKIP = new Set(["related reading", "close"]);
 
-/** Contents lists only help on long articles. */
+/** Contents lists only help on long articles: 5+ sections and 1,000+ words. */
 const MIN_HEADINGS_FOR_CONTENTS = 5;
+const MIN_WORDS_FOR_CONTENTS = 1000;
 
-export function contentsFor(headings: Heading[]): Heading[] {
+export function contentsFor(headings: Heading[], source: string): Heading[] {
   const parts = headings.filter((h) => !SKIP.has(h.text.toLowerCase()));
-  return parts.length >= MIN_HEADINGS_FOR_CONTENTS ? parts : [];
+  const words = source.replace(/```[\s\S]*?```/g, "").split(/\s+/).length;
+  return parts.length >= MIN_HEADINGS_FOR_CONTENTS && words >= MIN_WORDS_FOR_CONTENTS ? parts : [];
 }
 
 /**

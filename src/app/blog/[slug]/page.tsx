@@ -198,7 +198,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <Wrap className="py-14 md:py-20">
           <div className="grid grid-cols-12 gap-x-4 md:gap-x-10">
             <article className="col-span-12 lg:col-span-8 max-w-[720px]">
-              <ArticleBrief takeaways={post.takeaways} contents={contentsFor(headings)} />
+              <ArticleBrief takeaways={post.takeaways} contents={contentsFor(headings, post.content)} />
               {content}
 
               {post.tags.length > 0 && (
