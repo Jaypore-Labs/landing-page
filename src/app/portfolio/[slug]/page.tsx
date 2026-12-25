@@ -119,6 +119,34 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </ol>
             </div>
 
+            {cs.architecture && cs.architecture.length > 0 && (
+              <div className="grid grid-cols-12 gap-x-4 md:gap-x-10 gap-y-5">
+                <h2 className="col-span-12 lg:col-span-3 display text-[1.75rem] text-ink">How it&rsquo;s built</h2>
+                <dl className="col-span-12 lg:col-span-7 lg:col-start-5 border-t border-line">
+                  {cs.architecture.map((a) => (
+                    <div key={a.component} className="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-x-6 gap-y-1.5 border-b border-line py-5">
+                      <dt className="eyebrow text-ink-mute md:pt-1">{a.component}</dt>
+                      <dd className="text-[17px] leading-relaxed text-ink">{a.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+
+            {cs.engineering && cs.engineering.length > 0 && (
+              <div className="grid grid-cols-12 gap-x-4 md:gap-x-10 gap-y-5">
+                <h2 className="col-span-12 lg:col-span-3 display text-[1.75rem] text-ink">Reliability, security and release</h2>
+                <ul className="col-span-12 lg:col-span-7 lg:col-start-5 space-y-4">
+                  {cs.engineering.map((e) => (
+                    <li key={e} className="flex gap-4 text-[17px] leading-relaxed text-ink-soft">
+                      <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <div className="grid grid-cols-12 gap-x-4 md:gap-x-10 gap-y-5">
               <h2 className="col-span-12 lg:col-span-3 display text-[1.75rem] text-ink">The outcome</h2>
               <div className="col-span-12 lg:col-span-7 lg:col-start-5">
