@@ -15,14 +15,14 @@ Mocks are fast; real calls are accurate. The mix matters.
 
 Use mocks for:
 
-- Integration testing where the LLM's behaviour isn't what's being tested.
+- Integration testing where the LLM's behavior isn't what's being tested.
 - Tests that run on every PR (where speed matters).
 - Tests that exercise error handling (mock the error).
 - Tests that exercise specific output shapes.
 
 Use real calls for:
 
-- Behavioural eval.
+- Behavioral eval.
 - Drift detection.
 - Production-like testing before release.
 - Periodic verification that mocks still represent reality.
@@ -33,7 +33,7 @@ Put the model call behind one small interface in your code, then swap the implem
 
 - **Unit tests: a hand-written fake.** Return a fixed response, or raise a fixed error, to test parsing, retries, and fallbacks.
 - **Integration tests: record and replay.** Call the real model once, save the response to a fixture file, and replay it on every run. Re-record when the prompt or model changes.
-- **End-to-end tests: real calls, on a schedule.** Run against the live model nightly and before release, and check behaviour rather than exact strings.
+- **End-to-end tests: real calls, on a schedule.** Run against the live model nightly and before release, and check behavior rather than exact strings.
 
 A minimal record-replay wrapper in Python:
 
@@ -79,24 +79,24 @@ When a real-call test fails but the mocked test passes:
 A team's setup:
 
 - 200 unit/integration tests with mocks. Run on every PR. under 1 minute total.
-- 50 behavioural tests with real calls. Run nightly. ~10 minutes.
+- 50 behavioral tests with real calls. Run nightly. ~10 minutes.
 - 30 eval cases on a quarterly schedule with diverse prompts.
 
 The team catches:
 
 - Refactoring regressions: mocked tests catch them on PR.
-- Prompt regressions: behavioural tests catch them within a day.
+- Prompt regressions: behavioral tests catch them within a day.
 - Drift: nightly runs catch trends.
 
 ## Cost shape
 
 Mocked tests are essentially free. Real-call tests cost money — but the costs are bounded by cadence.
 
-Annual cost of nightly behavioural tests: a small fraction of the team's overall LLM bill. The reliability gain is worth it.
+Annual cost of nightly behavioral tests: a small fraction of the team's overall LLM bill. The reliability gain is worth it.
 
 ## What we won't ship
 
-**Mocks** that haven't been verified against real behaviour.
+**Mocks** that haven't been verified against real behavior.
 
 **Real-call tests** on every PR (too slow, too costly).
 

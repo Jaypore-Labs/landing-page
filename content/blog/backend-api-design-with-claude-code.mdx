@@ -1,5 +1,5 @@
 ---
-title: "Backend: API design + endpoint scaffolding"
+title: "Claude Code for API design and endpoint scaffolding"
 description: "The contract is human. The scaffolding is AI. The boundary is where the productivity gain lives."
 date: "2026-04-27"
 author: "Yash Shah"
@@ -138,7 +138,7 @@ A strong pattern that prevents bugs: write the tests by hand or with light AI as
 
 This works because:
 
-- Writing tests forces precision about behaviour.
+- Writing tests forces precision about behavior.
 - The AI's implementation has a definite goal: pass these tests.
 - Bugs surface fast — either the implementation is wrong (test fails) or the test is wrong (test passes for the wrong reason).
 
@@ -188,9 +188,9 @@ Six tests, written in 20 minutes, before any implementation existed. The AI then
 
 A real engineering moment: refactoring an internal API from REST to a more typed pattern (gRPC, in our case). The shape of the work with AI:
 
-- **Hour 1.** Audit the existing endpoints. Categorise by complexity. Decide migration order. Human work; the AI was useful as a thinking partner but didn't drive.
+- **Hour 1.** Audit the existing endpoints. Categorize by complexity. Decide migration order. Human work; the AI was useful as a thinking partner but didn't drive.
 - **Hour 2-3.** Hand each endpoint to the AI: existing implementation, target proto definition, the convention for the new pattern. AI produces the migration for one endpoint at a time.
-- **Hour 4.** Review each migration. Catch the cases where the AI's translation lost a behaviour. Adjust.
+- **Hour 4.** Review each migration. Catch the cases where the AI's translation lost a behavior. Adjust.
 - **Hour 5.** Update tests. AI helps; human reviews.
 - **Hour 6.** Migration shipped, end-to-end.
 
@@ -202,7 +202,7 @@ A migration that would have taken a week of grinding became a focused day. The t
 
 **AI-generated code in a security-sensitive path** without a security-aware review. Auth changes, encryption, secret-handling — these get extra scrutiny regardless of who wrote the code.
 
-**AI-generated migrations of authentication or authorisation code** without the security team's signoff. The risk of a subtle escalation bug is too high.
+**AI-generated migrations of authentication or authorization code** without the security team's signoff. The risk of a subtle escalation bug is too high.
 
 **Anything where the AI's plan and the human's intent diverge** without resolving the divergence first. If the AI's first attempt produced a different shape than expected, stop and re-read the plan together before any more code.
 
@@ -225,4 +225,4 @@ Maya now ships about three times as many endpoints per sprint as she did before.
 
 ---
 
-*We build AI-enabled software and help businesses put AI to work. If you're modernising backend workflows, we'd love to hear about it. [Get in touch.](/contact)*
+*We build AI-enabled software and help businesses put AI to work. If you're modernizing backend workflows, we'd love to hear about it. [Get in touch.](/contact)*

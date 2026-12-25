@@ -1,5 +1,5 @@
 ---
-title: "Security: code-pattern audits and CVE sweeps"
+title: "Claude Code for security code audits and CVE sweeps"
 description: "Security work that matters most is repetitive: pattern audits, CVE sweeps, dependency reviews. AI-assisted scaffolding makes the discipline maintainable."
 date: "2026-03-23"
 author: "Yash Shah"
@@ -30,7 +30,7 @@ Each pattern has a positive (what to do) and negative (what to avoid) example. T
 The AI runs sweeps on the codebase, comparing against the pattern library:
 
 - New endpoints without auth checks.
-- Routes accessing user data without authorisation.
+- Routes accessing user data without authorization.
 - Inputs reaching SQL without parameterisation.
 - Logging that includes likely-sensitive data.
 - Hardcoded secrets in code or config.

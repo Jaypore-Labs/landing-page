@@ -1,5 +1,5 @@
 ---
-title: "Your first MCP server (Node)"
+title: "Build your first MCP server in Node.js"
 description: "A minimal MCP server in Node, from boilerplate to deployment."
 date: "2026-04-29"
 author: "Yash Shah"
@@ -176,7 +176,7 @@ Restart Claude Code. The server is registered. Ask "what's the weather in Jaipur
 
 ## Beyond weather: a real internal tool
 
-The pattern generalises. The most common production MCP server we ship for clients wraps an internal API or database with a few read tools and one or two careful action tools. A simplified template:
+The pattern generalizes. The most common production MCP server we ship for clients wraps an internal API or database with a few read tools and one or two careful action tools. A simplified template:
 
 ```javascript
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
@@ -266,7 +266,7 @@ For local stdio servers used by your team, the "ship" path is:
 2. Provide a one-paragraph install README — clone, install deps, add to `claude.json`, restart.
 3. Document the tools and any required env vars.
 
-For shared MCP servers (HTTP transport, multi-user), the deployment shape is closer to a normal microservice: containerised, deployed to your infra, behind whatever auth your team uses. Most teams should start with stdio and only graduate to HTTP when there's a clear need (cross-user state, shared cache, etc.).
+For shared MCP servers (HTTP transport, multi-user), the deployment shape is closer to a normal microservice: containerized, deployed to your infra, behind whatever auth your team uses. Most teams should start with stdio and only graduate to HTTP when there's a clear need (cross-user state, shared cache, etc.).
 
 ## What we won't ship
 

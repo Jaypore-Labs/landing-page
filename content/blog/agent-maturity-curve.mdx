@@ -1,5 +1,5 @@
 ---
-title: "The agent maturity curve"
+title: "The AI agent maturity curve"
 description: "Most teams talk about 'agents in production' but mean wildly different things. Here's the curve, the rungs, and why the boring milestones matter."
 date: "2026-03-02"
 author: "Yash Shah"
@@ -7,7 +7,7 @@ category: "AI"
 tags: ["AI Agents", "Production AI", "Engineering", "AI Strategy"]
 ---
 
-I had two very different calls last Tuesday. Both were with founders. Both told me they had "an AI agent in production." One was a Slack bot in their team's workspace. It read messages, summarised them at end of day, and posted into a private channel. Two of their engineers had built it on a Sunday. The other was a system writing entries into the company's general ledger. It had a named owner, an evaluation suite, an on-call rotation, and a contract with their auditor that explicitly listed it as a control.
+I had two very different calls last Tuesday. Both were with founders. Both told me they had "an AI agent in production." One was a Slack bot in their team's workspace. It read messages, summarized them at end of day, and posted into a private channel. Two of their engineers had built it on a Sunday. The other was a system writing entries into the company's general ledger. It had a named owner, an evaluation suite, an on-call rotation, and a contract with their auditor that explicitly listed it as a control.
 
 These two things are both "agents in production." They are not on the same planet.
 
@@ -78,7 +78,7 @@ This is where things get serious. The agent has:
 - A defined scope — *what this agent does and does not do*, in writing.
 - A kill switch wired into the deploy.
 
-The output ships to users without a manual reviewer in the loop, but only inside a narrow lane. "Summarise this support ticket" is a Rung-3 task. "Send this email" is not. The eval might look something like this in pseudocode:
+The output ships to users without a manual reviewer in the loop, but only inside a narrow lane. "Summarize this support ticket" is a Rung-3 task. "Send this email" is not. The eval might look something like this in pseudocode:
 
 ```python
 # evals/support_summary.py
@@ -125,7 +125,7 @@ There aren't many Rung-4 agents in the world right now. I can think of maybe nin
 The agent is shut down. Pick your reason:
 
 - The workflow it served changed shape and the agent no longer fits.
-- The team realised the underlying need was solved by a 50-line deterministic pipeline plus a tiny model — no LLM required.
+- The team realized the underlying need was solved by a 50-line deterministic pipeline plus a tiny model — no LLM required.
 - The provider deprecated the model and the team chose not to migrate.
 - The cost-to-value math flipped.
 
@@ -135,7 +135,7 @@ This is the rung most teams never reach because they never decommission anything
 
 ## What teams plateau on
 
-Most teams sit at Rung 2 indefinitely. Three or four POCs, none of which has earned the budget for an eval suite, an owner, or an on-call. The plateau is not technical. It is organisational. Somebody has to say "we are picking one of these and giving it the resources of a real product." Usually that person is a director or VP who has read enough internal updates to be tired of the word "promising."
+Most teams sit at Rung 2 indefinitely. Three or four POCs, none of which has earned the budget for an eval suite, an owner, or an on-call. The plateau is not technical. It is organizational. Somebody has to say "we are picking one of these and giving it the resources of a real product." Usually that person is a director or VP who has read enough internal updates to be tired of the word "promising."
 
 The thing that pushes a team from Rung 3 to Rung 4 is rarer still: an outage that nobody owned, followed by the team's discipline to never let that happen again. I have watched two companies make this jump. Both did it after a Friday afternoon that nobody wants to relive.
 

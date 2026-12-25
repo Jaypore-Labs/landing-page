@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { RelatedInsights } from "@/components/sections/related-insights";
+import { industryInsights } from "@/data/related-insights";
 import { notFound } from "next/navigation";
 import { Check, Plus } from "lucide-react";
 import { getIndustry, industries } from "@/data/industries";
@@ -170,6 +172,10 @@ export default async function IndustryPage({ params }: PageProps) {
             </ul>
           </Wrap>
         </section>
+      )}
+
+      {industryInsights[ind.slug] && (
+        <RelatedInsights slugs={industryInsights[ind.slug]} title={`Insights for ${ind.name.toLowerCase()} leaders`} />
       )}
 
       {/* FAQ */}

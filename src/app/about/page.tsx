@@ -18,7 +18,7 @@ const desc =
   "Jaypore Labs is an enterprise software architecture and engineering firm, delivering platforms for global brands, healthcare and research since 2017.";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Us: Senior Enterprise Software Engineers",
   description: desc,
   keywords: [
     "software engineering firm India",
@@ -29,12 +29,12 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${siteConfig.url}/about` },
   openGraph: { ...ogDefaults,
-    title: `About · ${siteConfig.name}`,
+    title: `About Us: Senior Enterprise Software Engineers · ${siteConfig.name}`,
     description: desc,
     url: `${siteConfig.url}/about`,
   },
   twitter: { ...twitterDefaults,
-    title: `About · ${siteConfig.name}`,
+    title: `About Us: Senior Enterprise Software Engineers · ${siteConfig.name}`,
     description: desc,
   },
 };
@@ -60,7 +60,7 @@ export default function AboutPage() {
       <PersonJsonLd />
       <PageHero
         eyebrow="About us"
-        title="A senior engineering partner for enterprise systems."
+        title="A senior engineering partner for enterprise software."
         description="Jaypore Labs helps organizations design, modernize and integrate their core software, with senior architects and engineers accountable from strategy to operations."
       />
 

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { RelatedInsights } from "@/components/sections/related-insights";
+import { pageInsights } from "@/data/related-insights";
 import { PageHero } from "@/components/layout/page-hero";
 import { Solutions } from "@/components/sections/solutions";
 import { Approach } from "@/components/sections/approach";
@@ -11,7 +13,7 @@ const desc =
   "Enterprise solutions: architecture assessment, legacy modernization, systems integration, application delivery, applied AI and managed engineering.";
 
 export const metadata: Metadata = {
-  title: "Solutions",
+  title: "Enterprise Software Solutions and Programs",
   description: desc,
   keywords: [
     "enterprise software solutions",
@@ -22,8 +24,8 @@ export const metadata: Metadata = {
     "managed engineering services",
   ],
   alternates: { canonical: `${siteConfig.url}/solutions` },
-  openGraph: { ...ogDefaults, title: `Solutions · ${siteConfig.name}`, description: desc, url: `${siteConfig.url}/solutions` },
-  twitter: { ...twitterDefaults, title: `Solutions · ${siteConfig.name}`, description: desc },
+  openGraph: { ...ogDefaults, title: `Enterprise Software Solutions and Programs · ${siteConfig.name}`, description: desc, url: `${siteConfig.url}/solutions` },
+  twitter: { ...twitterDefaults, title: `Enterprise Software Solutions and Programs · ${siteConfig.name}`, description: desc },
 };
 
 export default function SolutionsPage() {
@@ -38,7 +40,7 @@ export default function SolutionsPage() {
       <SolutionsJsonLd />
       <PageHero
         eyebrow="Solutions"
-        title="Enterprise solutions with clear scope, timelines and accountability."
+        title="Enterprise software solutions with clear scope, timelines and accountability."
         description="Start with an architecture assessment, or go straight to the program you need. Every solution is delivered by a senior team that stays accountable through production."
         aside={
           <ButtonLink href="/contact" variant="accent">
@@ -48,6 +50,8 @@ export default function SolutionsPage() {
       />
       <Solutions detailed />
       <Approach />
+      <RelatedInsights slugs={pageInsights.solutions} title="Before you start a program." />
+
       <CtaBand />
     </>
   );

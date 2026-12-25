@@ -1,5 +1,5 @@
 ---
-title: "Your AI agent should plan like a kitchen brigade"
+title: "AI agent planning: the kitchen brigade model"
 description: "One model with forty tools breaks at step five. Escoffier solved this in 1880. The brigade system is the missing manual for agent design."
 date: "2026-03-23"
 author: "Yash Shah"
@@ -11,7 +11,7 @@ The first AI agent you build will want to do everything itself. One model, one l
 
 Professional kitchens figured out a better way 150 years ago.
 
-The brigade system — invented by Escoffier in the 1880s — divided a kitchen into specialised stations, each with a clear owner, a clear scope, and a shared system for coordinating. The saucier makes sauces. The garde manger does cold. The expediter runs the pass. Nobody does everything. Everyone knows who does what.
+The brigade system — invented by Escoffier in the 1880s — divided a kitchen into specialized stations, each with a clear owner, a clear scope, and a shared system for coordinating. The saucier makes sauces. The garde manger does cold. The expediter runs the pass. Nobody does everything. Everyone knows who does what.
 
 Your AI agent should have the same shape.
 
@@ -27,7 +27,7 @@ The instinct to *"just use a bigger model"* or *"just add a better system prompt
 
 Four structural features:
 
-**Specialised stations.** A brigade doesn't have one generalist doing pasta, fish, and desserts. It has a pasta station, a poissonnier, a pastry chef. Each has a tight tool set, a clear set of prompts, a scope they don't stray from. Agents designed this way — a "research" agent with web and RAG tools, a "writer" agent with composition tools, an "editor" agent with evals — produce cleaner, cheaper, more debuggable outputs. Each station has five tools, not fifty.
+**Specialized stations.** A brigade doesn't have one generalist doing pasta, fish, and desserts. It has a pasta station, a poissonnier, a pastry chef. Each has a tight tool set, a clear set of prompts, a scope they don't stray from. Agents designed this way — a "research" agent with web and RAG tools, a "writer" agent with composition tools, an "editor" agent with evals — produce cleaner, cheaper, more debuggable outputs. Each station has five tools, not fifty.
 
 **The pass is a protocol.** In a brigade, the pass is the counter where everything is coordinated. Plates leave the pass; they don't move without the expediter's signal. In an agent system, the pass is a structured handoff format — a small, typed interface between stations. It's boring. It's rigid. That's why it works. Stations don't negotiate; they conform to the interface.
 
@@ -37,17 +37,17 @@ Four structural features:
 
 ## Four design moves
 
-**Make stations, not megaprompts.** Three agents with 5 tools each outperform one agent with 15 tools nine times out of ten. The reason isn't reasoning depth — it's attention and cost. Smaller tool lists, tighter scope, cleaner behaviour.
+**Make stations, not megaprompts.** Three agents with 5 tools each outperform one agent with 15 tools nine times out of ten. The reason isn't reasoning depth — it's attention and cost. Smaller tool lists, tighter scope, cleaner behavior.
 
 **The pass is a schema.** Define the handoff format before you define the stations. Use strict types: Pydantic, Zod, JSON Schema. If a station has to parse freeform text to understand what to do, you've moved the complexity to the wrong place.
 
-**Use cheap orchestrators.** Your expediter doesn't need to write code or summarise a document — it needs to pick the next station and route. Use the smallest, fastest model you can. Burn good money on the specialists.
+**Use cheap orchestrators.** Your expediter doesn't need to write code or summarize a document — it needs to pick the next station and route. Use the smallest, fastest model you can. Burn good money on the specialists.
 
 **Measure per-station.** Evals belong at the station level, not the whole-agent level. If the sauce is off, you don't re-taste the entire menu. Test the saucier. Run station-level evals on every deploy.
 
-## Division of labour, plus protocol
+## Division of labor, plus protocol
 
-There's a reason every serious kitchen in the world uses some version of the brigade. It's not because it's old. It's because division of labour, plus a coordination protocol, scales further than any amount of genius.
+There's a reason every serious kitchen in the world uses some version of the brigade. It's not because it's old. It's because division of labor, plus a coordination protocol, scales further than any amount of genius.
 
 Agent design is still arguing with that lesson. We don't have to.
 

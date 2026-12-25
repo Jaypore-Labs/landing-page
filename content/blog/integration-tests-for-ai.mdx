@@ -1,5 +1,5 @@
 ---
-title: "Integration tests for AI features: contract or behavioural?"
+title: "Integration tests for AI features: contract or behavioral?"
 description: "Two patterns for integration testing AI features. Pick the right one for the work."
 date: "2026-04-27"
 author: "Yash Shah"
@@ -7,7 +7,7 @@ category: "Engineering"
 tags: ["Testing", "AI Engineering", "Engineering", "Testing for AI", "Integration Tests"]
 ---
 
-A team had two integration tests for the same AI feature — one that mocked the LLM with a fixed response (contract test), and one that called the real LLM and checked behaviour (behavioural test). They couldn't decide which was right. The answer is: both are right, for different things.
+A team had two integration tests for the same AI feature — one that mocked the LLM with a fixed response (contract test), and one that called the real LLM and checked behavior (behavioral test). They couldn't decide which was right. The answer is: both are right, for different things.
 
 ## Contract tests
 
@@ -20,9 +20,9 @@ Contract tests verify the integration's plumbing:
 
 These tests mock the LLM with predictable responses. They're fast, deterministic, and catch plumbing issues.
 
-## Behavioural tests
+## Behavioral tests
 
-Behavioural tests verify the LLM-powered behaviour:
+Behavioral tests verify the LLM-powered behavior:
 
 - Given a real input, does the system produce a useful output?
 - Does the agent handle edge cases correctly?
@@ -39,7 +39,7 @@ Contract tests:
 - Verify integration logic.
 - Don't catch model-quality regressions.
 
-Behavioural tests:
+Behavioral tests:
 
 - Run on schedule (nightly) or on significant changes.
 - Catch model-quality regressions.
@@ -53,7 +53,7 @@ A team needs both. Each catches what the other doesn't.
 PR reviews check both:
 
 - Were contract tests updated to reflect changes?
-- Were behavioural tests run on significant changes?
+- Were behavioral tests run on significant changes?
 - Are eval set updates needed?
 
 ## A real test set
@@ -61,36 +61,36 @@ PR reviews check both:
 A team's setup:
 
 - 80 contract tests run per PR (mocked LLM).
-- 30 behavioural tests run nightly.
-- Failures in behavioural tests trigger eval-set review.
-- Pattern: contract tests catch refactoring; behavioural tests catch quality drift.
+- 30 behavioral tests run nightly.
+- Failures in behavioral tests trigger eval-set review.
+- Pattern: contract tests catch refactoring; behavioral tests catch quality drift.
 
 ## Trade-offs
 
-- **Contract tests are cheap; behavioural tests are expensive.**
-- **Contract tests are deterministic; behavioural tests have variance.**
-- **Contract tests miss what behavioural tests catch (and vice versa).**
+- **Contract tests are cheap; behavioral tests are expensive.**
+- **Contract tests are deterministic; behavioral tests have variance.**
+- **Contract tests miss what behavioral tests catch (and vice versa).**
 
-The trade-off is investment. Most teams under-invest in behavioural; some over-invest in contract.
+The trade-off is investment. Most teams under-invest in behavioral; some over-invest in contract.
 
 ## What we won't ship
 
 **Test suites with only contract tests.** Quality regressions go unnoticed.
 
-**Test suites with only behavioural tests.** PR cycles slow to a crawl.
+**Test suites with only behavioral tests.** PR cycles slow to a crawl.
 
-**Behavioural tests with extreme variance.** Test stability matters; flake the tests, lose the signal.
+**Behavioral tests with extreme variance.** Test stability matters; flake the tests, lose the signal.
 
 **Skipping the integration layer entirely.** Unit + e2e is not enough.
 
 ## Close
 
-Integration tests for AI features come in two flavours: contract (cheap, deterministic) and behavioural (expensive, real). Both are needed. Run contract on every PR; run behavioural on a schedule. The team's coverage spans plumbing and quality.
+Integration tests for AI features come in two flavors: contract (cheap, deterministic) and behavioral (expensive, real). Both are needed. Run contract on every PR; run behavioral on a schedule. The team's coverage spans plumbing and quality.
 
 ## Related reading
 
 - [The new test pyramid](/blog/new-test-pyramid) — preceding pattern.
-- [Behavioural assertions](/blog/behavioural-assertions) — companion topic.
+- [Behavioral assertions](/blog/behavioural-assertions) — companion topic.
 - [Mock LLMs in tests](/blog/mock-llms-in-tests) — implementation depth.
 
 ---

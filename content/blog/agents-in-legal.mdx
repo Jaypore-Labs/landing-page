@@ -1,5 +1,5 @@
 ---
-title: "Agents in legal: contract review with receipts"
+title: "AI agents in legal: contract review with receipts"
 description: "What partners trust about contract-review agents — and what they refuse to. The clause-classifier is doing more work than the LLM."
 date: "2026-04-14"
 author: "Yash Shah"
@@ -13,7 +13,7 @@ Lawyers don't trust answers they can't trace. That's not a quirk; it's how the p
 
 ## The clause classifier is doing the work
 
-The interesting part of a working contract-review agent isn't the LLM. It's the clause classifier underneath it. The classifier reads the contract and labels each section — *governing law*, *indemnification*, *limitation of liability*, *change-of-control*, *audit rights*. Once a clause is labelled, you can:
+The interesting part of a working contract-review agent isn't the LLM. It's the clause classifier underneath it. The classifier reads the contract and labels each section — *governing law*, *indemnification*, *limitation of liability*, *change-of-control*, *audit rights*. Once a clause is labeled, you can:
 
 - Route it to a clause-specific reviewer prompt (which knows what to look for in *that* type of clause).
 - Compare it against the firm's playbook for *that* clause type.
@@ -35,7 +35,7 @@ That third item is where most agent pipelines crumble. The LLM gives an answer; 
 
 ## The handoff: agent ≠ associate
 
-A senior partner reading a flagged clause is not interested in the agent's "opinion." She's interested in the agent's findings, organised so she can decide. That's the handoff.
+A senior partner reading a flagged clause is not interested in the agent's "opinion." She's interested in the agent's findings, organized so she can decide. That's the handoff.
 
 Concretely: the agent produces a markup of the document with each finding tied to a clause, severity, rule, and quote. The associate (or the partner) reviews the markup, accepts or overrides each finding, and then drafts the redline. The agent is doing the discovery work that an associate would otherwise spend a Saturday on. The judgment is human.
 
@@ -49,7 +49,7 @@ Same goes for *advice* — anything that frames the agent's output as legal advi
 
 ## The four-step agent pipeline that works
 
-1. **Ingest + classify.** Document → clause classifier → labelled spans.
+1. **Ingest + classify.** Document → clause classifier → labeled spans.
 2. **Per-clause review.** Each span runs through a clause-specific review with the firm's playbook in context.
 3. **Citation-grounded findings.** Each finding includes the quoted span, the rule, the reasoning. No quote-less assertions.
 4. **Reviewable markup.** The output is a redline-ready document. The associate reviews; the partner signs.
@@ -61,6 +61,8 @@ Skip any step and you're building a demo. Include all four and you're building a
 Legal AI doesn't ship because of better LLMs. It ships because of better receipts. The teams that take the citation discipline seriously — at the cost of cleverer-looking outputs — are the ones still in deployment a year in.
 
 If you're building one, ask the partners what they need to *audit* before you ask what they want to *automate*. The answer is the design.
+
+For the matter, document and knowledge platforms these pipelines run on, see [enterprise software for legal and professional services](/industries/legal).
 
 ## Related reading
 

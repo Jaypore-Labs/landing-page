@@ -229,7 +229,7 @@ export function Layers({ title, layers, caption }: { title?: string; layers: str
   );
 }
 
-/* A spectrum between two poles with labelled positions. --------------
+/* A spectrum between two poles with labeled positions. --------------
    marks="Label::position 0-100 | ..." */
 
 export function Spectrum({

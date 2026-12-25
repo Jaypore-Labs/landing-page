@@ -17,17 +17,17 @@ The workflow:
 
 - Sample production traffic.
 - Filter to interesting cases (failures, low-confidence, escalations).
-- Sanitise (PII redaction).
+- Sanitize (PII redaction).
 - Have humans label the expected outputs.
 - Add to eval set.
 
-The mining is automated; the labelling is human.
+The mining is automated; the labeling is human.
 
 ## PII handling
 
 Mining production traffic involves PII:
 
-- Sanitisation pipeline (Microsoft Presidio, Google DLP, etc.).
+- Sanitization pipeline (Microsoft Presidio, Google DLP, etc.).
 - Reviewer audit before adding cases.
 - Documented retention period for source logs.
 
@@ -46,8 +46,8 @@ Mining cadence:
 A team's mining:
 
 - Production logs sampled at 0.5%.
-- Sanitisation runs on each sample.
-- Cases categorised: happy path, edge case, adversarial, drift.
+- Sanitization runs on each sample.
+- Cases categorized: happy path, edge case, adversarial, drift.
 - Reviewer adds 10-30 cases per week to the eval set.
 
 After 6 months: 800 cases mined from production. The eval is representative because it reflects what production actually sees.
@@ -58,7 +58,7 @@ Mined cases:
 
 - Most representative source.
 - Privacy-handling overhead.
-- Slower to add (each requires review and labelling).
+- Slower to add (each requires review and labeling).
 
 Synthetic cases:
 
@@ -70,9 +70,9 @@ Most teams use both.
 
 ## What we won't ship
 
-**Mining** without sanitisation.
+**Mining** without sanitization.
 
-**Mined cases** without human labelling.
+**Mined cases** without human labeling.
 
 **Mining at scales** that violate privacy commitments to users.
 

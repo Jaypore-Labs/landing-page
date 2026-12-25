@@ -23,7 +23,7 @@ A working integration that lets you:
 
 What we're not building:
 
-- A way to bypass your team's data-modelling discipline. The integration is for ad-hoc analysis, not for replacing dashboards.
+- A way to bypass your team's data-modeling discipline. The integration is for ad-hoc analysis, not for replacing dashboards.
 - A way to overwrite event definitions or destroy data. The MCP server we use is read-focused.
 
 ## Quick setup
@@ -97,7 +97,7 @@ Start with something you can check against the PostHog UI:
 > List the event definitions in my PostHog project.
 ```
 
-The assistant calls the server, gets back the event catalogue, summarises. You can ask things like:
+The assistant calls the server, gets back the event catalog, summarizes. You can ask things like:
 
 ```
 > What's the most-tracked event in the last 30 days?
@@ -133,7 +133,7 @@ Claude: [reads the experiment results through the PostHog MCP server]
         - Variant B is winning, statistically significant at p<0.05.
 ```
 
-The conversation is the analyst loop, compressed. You'd write each of those queries by hand in PostHog; here you ask, the assistant translates, runs, summarises. You can verify any number by clicking through to the underlying PostHog query.
+The conversation is the analyst loop, compressed. You'd write each of those queries by hand in PostHog; here you ask, the assistant translates, runs, summarizes. You can verify any number by clicking through to the underlying PostHog query.
 
 ## Step 5: event-tracking drafts
 
@@ -247,7 +247,7 @@ No. PostHog uses one URL and routes you to US or EU based on the account you log
 ## When this integration shines
 
 - Product engineers who want to validate their own hypotheses without context-switching to PostHog's UI.
-- Engineering managers who want quick read-outs of cohort behaviour during planning.
+- Engineering managers who want quick read-outs of cohort behavior during planning.
 - On-call rotations that want to surface analytics anomalies during incidents.
 - Drafting event-tracking code that follows the team's conventions on first try.
 

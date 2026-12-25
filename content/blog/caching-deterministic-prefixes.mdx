@@ -1,6 +1,6 @@
 ---
-title: "Caching deterministic prefixes"
-description: "Long, repeated prompt prefixes are the cheapest optimisation in LLM ops. Cache them."
+title: "Prompt caching with deterministic prefixes"
+description: "Long, repeated prompt prefixes are the cheapest optimization in LLM ops. Cache them."
 date: "2026-04-10"
 author: "Yash Shah"
 category: "Engineering"
@@ -9,7 +9,7 @@ tags: ["LLM", "Caching", "Engineering", "Predictable Output", "Cost"]
 
 A team's customer-support agent had a 4,000-token system prompt + tool definitions + few-shot examples. Every call paid for the same 4,000 tokens of input. With prompt caching, that prefix cost dropped to 10% of the original. Latency dropped meaningfully too.
 
-Caching deterministic prefixes is the cheapest meaningful optimisation in LLM ops. Most teams could be using it and aren't.
+Caching deterministic prefixes is the cheapest meaningful optimization in LLM ops. Most teams could be using it and aren't.
 
 ## Where caching wins
 
@@ -76,4 +76,4 @@ Caching deterministic prefixes is high-leverage, low-effort. Most teams can adop
 
 ---
 
-*We build AI-enabled software and help businesses put AI to work. If you're optimising LLM costs, we'd love to hear about it. [Get in touch.](/contact)*
+*We build AI-enabled software and help businesses put AI to work. If you're optimizing LLM costs, we'd love to hear about it. [Get in touch.](/contact)*

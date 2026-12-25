@@ -64,7 +64,7 @@ Merchandising teams track competitor pricing and marketplace listings. An agent 
 
 ### Legal
 
-Paralegals search court dockets and public registries that have no API. An agent can run the searches, download filings and summarise what changed since the last check, with a lawyer reviewing the output. See [legal](/industries/legal).
+Paralegals search court dockets and public registries that have no API. An agent can run the searches, download filings and summarize what changed since the last check, with a lawyer reviewing the output. See [legal](/industries/legal).
 
 ## Reference architecture for production
 
@@ -90,7 +90,7 @@ Paralegals search court dockets and public registries that have no API. An agent
 
 The library is MIT licensed, which is permissive and simple for commercial use. The risks are operational, not legal.
 
-**Prompt injection from web pages.** Every page the agent reads is untrusted input. A page can contain text that tells the model to go somewhere else or reveal data. Domain allowlists, no access to internal networks and approval gates are your main defences. The README is clear that domain restrictions are "a guard for an aligned model, not a sandbox."
+**Prompt injection from web pages.** Every page the agent reads is untrusted input. A page can contain text that tells the model to go somewhere else or reveal data. Domain allowlists, no access to internal networks and approval gates are your main defenses. The README is clear that domain restrictions are "a guard for an aligned model, not a sandbox."
 
 **Credential handling.** The README notes that model-written Python can read secret values, and that screenshots or a live view can expose them. Local browser modes open an unauthenticated debugging port on localhost, so other users on a shared machine could attach. Run browsers in isolated containers and use least-privilege accounts created for the agent.
 

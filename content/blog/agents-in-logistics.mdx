@@ -1,19 +1,19 @@
 ---
-title: "Agents in logistics: route planning with a human in the loop"
-description: "The optimiser is deterministic. The agent is the exception handler. Don't let the model do the math the OR people already solved."
+title: "AI agents in logistics: route planning with a human in the loop"
+description: "The optimizer is deterministic. The agent is the exception handler. Don't let the model do the math the OR people already solved."
 date: "2026-03-20"
 author: "Yash Shah"
 category: "AI"
 tags: ["AI Agents", "Logistics AI", "Supply Chain", "Production AI", "Operations Research"]
 ---
 
-A regional fleet operator told us their last attempt at AI route-planning had been "an incredible improvement on a problem that already worked." The optimiser they replaced was a vehicle-routing solver from a company that had been doing this for 25 years. The new agent produced routes that cost 8% more in fuel, took 12% longer, and used 19% more driver-hours. They reverted in a month.
+A regional fleet operator told us their last attempt at AI route-planning had been "an incredible improvement on a problem that already worked." The optimizer they replaced was a vehicle-routing solver from a company that had been doing this for 25 years. The new agent produced routes that cost 8% more in fuel, took 12% longer, and used 19% more driver-hours. They reverted in a month.
 
-LLMs are not better than vehicle-routing solvers at vehicle routing. They are vastly better at *exception handling* — the messy, contextual, narrative work that breaks the optimiser. Putting agents on the wrong side of this line is the most common logistics-AI mistake.
+LLMs are not better than vehicle-routing solvers at vehicle routing. They are vastly better at *exception handling* — the messy, contextual, narrative work that breaks the optimizer. Putting agents on the wrong side of this line is the most common logistics-AI mistake.
 
 ## The deterministic core stays deterministic
 
-Vehicle routing, bin packing, capacity planning, network optimisation — these are well-studied operations-research problems with mature solvers. The math has been refined over decades. An LLM doing the math ad-hoc is going to be worse, slower, and more expensive than calling a solver.
+Vehicle routing, bin packing, capacity planning, network optimization — these are well-studied operations-research problems with mature solvers. The math has been refined over decades. An LLM doing the math ad-hoc is going to be worse, slower, and more expensive than calling a solver.
 
 Working logistics agents call the solver. They don't replace it. The agent's job is to:
 
@@ -25,7 +25,7 @@ The solver is the load-bearing piece. The agent is the user interface and the ex
 
 ## Where the agent earns its keep
 
-**Disruption response.** A driver calls in sick at 6 AM. A working agent reads the day's routes, the affected stops, the available drivers, the customer commitments — and proposes a re-routing to the dispatcher. Re-runs the optimiser with the new constraints and surfaces the trade-offs. The dispatcher decides. Saves 30-45 minutes of phone calls and re-planning every time something disrupts the day.
+**Disruption response.** A driver calls in sick at 6 AM. A working agent reads the day's routes, the affected stops, the available drivers, the customer commitments — and proposes a re-routing to the dispatcher. Re-runs the optimizer with the new constraints and surfaces the trade-offs. The dispatcher decides. Saves 30-45 minutes of phone calls and re-planning every time something disrupts the day.
 
 **Customer communication.** Customer calls asking when their delivery will arrive. Agent reads the route's current state, the driver's progress, and the day's traffic, and gives a real ETA. Or — for the more interesting case — when the ETA slips, the agent drafts a proactive message and the dispatcher approves it. Customer satisfaction up, dispatcher time down.
 
@@ -70,7 +70,9 @@ The teams that try to do all four at once usually do none well. The teams that p
 
 ## Close
 
-Logistics agents earn their keep on the human-readable margins of a deterministic optimisation problem. The optimiser stays the optimiser. The agent handles the messy parts. Build the integration first; the agent's value comes from being where the dispatcher is.
+Logistics agents earn their keep on the human-readable margins of a deterministic optimization problem. The optimizer stays the optimizer. The agent handles the messy parts. Build the integration first; the agent's value comes from being where the dispatcher is.
+
+For the visibility layer that logistics agents read from, see [enterprise software for logistics and supply chain](/industries/logistics).
 
 ## Related reading
 

@@ -16,7 +16,7 @@ The hybrid approach usually wins.
 A typical mix:
 
 - **Synthetic baseline.** 60-80% of the test set. Generated cases covering happy path and basic edges.
-- **Sanitised real data.** 20-30% of the test set. Real production cases with PII redacted.
+- **Sanitized real data.** 20-30% of the test set. Real production cases with PII redacted.
 - **Adversarial-by-hand.** 5-10%. Specific attacks the team has authored.
 
 The synthetic gives volume. The real gives realism. The adversarial closes specific gaps.
@@ -29,7 +29,7 @@ Real data in tests requires care:
 - Sensitive content masked (medical, financial, legal).
 - Aggregation to prevent re-identification.
 
-The team needs a pipeline for sanitisation. Not "we'll be careful manually" — actual tooling.
+The team needs a pipeline for sanitization. Not "we'll be careful manually" — actual tooling.
 
 ## Reproducibility
 
@@ -46,7 +46,7 @@ A team that pulls fresh production data every test run has flaky tests and untra
 A team's test-data setup:
 
 - Synthetic generator for typical inputs (regenerated quarterly).
-- Sanitised production sample (refreshed monthly with new sanitisation pass).
+- Sanitized production sample (refreshed monthly with new sanitization pass).
 - Hand-authored adversarial cases (kept in repo).
 - Total: 800 cases across the three sources.
 
@@ -55,7 +55,7 @@ The team can re-run any test against any version of the data.
 ## Trade-offs
 
 - **Synthetic:** safe, volume, may miss real complexity.
-- **Sanitised real:** realistic, has compliance overhead.
+- **Sanitized real:** realistic, has compliance overhead.
 - **Hand-authored:** targeted, slow to grow.
 
 Each has a place.
@@ -68,11 +68,11 @@ Each has a place.
 
 **Test data** that isn't versioned.
 
-**Sanitisation** done manually without tooling.
+**Sanitization** done manually without tooling.
 
 ## Close
 
-Test data for AI is engineering. Synthetic for volume, sanitised real for realism, adversarial for specifics. Privacy by design. Versioning by default. The team that balances these three sources tests comprehensively without legal or operational debt.
+Test data for AI is engineering. Synthetic for volume, sanitized real for realism, adversarial for specifics. Privacy by design. Versioning by default. The team that balances these three sources tests comprehensively without legal or operational debt.
 
 ## Related reading
 

@@ -1,5 +1,5 @@
 ---
-title: "QA: flaky test triage at scale"
+title: "Claude Code for flaky test triage at scale"
 description: "Flake metrics tell you what's broken; AI triage tells you why. Quarantine and root-cause work compress dramatically."
 date: "2026-03-09"
 author: "Yash Shah"
@@ -17,7 +17,7 @@ The first job: measure honestly. The AI ingests test-run history and produces:
 
 - Per-test flake rate over the last 30 days.
 - Top 20 flaky tests by impact.
-- Categorisation of likely cause patterns.
+- Categorization of likely cause patterns.
 - Trend (improving, stable, worsening).
 
 Most teams don't have this number. Without it, flake conversation is anecdotal. With it, the conversation is data-driven.
@@ -37,7 +37,7 @@ Without quarantine: every flake fails everyone's build, all the time. With it: t
 
 ## Root-cause workflow
 
-For each flaky test, the AI's first-pass categorisation:
+For each flaky test, the AI's first-pass categorization:
 
 - **Timing.** Tests that pass when slower, fail when faster. (Race conditions.)
 - **Order-dependent.** Tests that pass in isolation, fail in a suite. (State pollution.)
@@ -88,11 +88,11 @@ These patterns inform team conventions. Sometimes a doc update; sometimes a lint
 ## What stays human
 
 - The quarantine threshold decision.
-- Prioritisation of which flakes to fix first.
+- Prioritization of which flakes to fix first.
 - Architectural changes to prevent flake categories.
 - The decision to delete tests that aren't worth maintaining.
 
-Senior judgment. The AI handles the categorisation.
+Senior judgment. The AI handles the categorization.
 
 ## What we won't ship
 
@@ -110,7 +110,7 @@ Measure the flake rate today. Establish the quarantine threshold. Set up the AI 
 
 ## Close
 
-Flaky test triage with Claude Code is the difference between "we have flakes" and "we have a plan for flakes." The categorisation is fast. The patterns surface. The team's prevention work has a feedback loop. CI's green rate climbs.
+Flaky test triage with Claude Code is the difference between "we have flakes" and "we have a plan for flakes." The categorization is fast. The patterns surface. The team's prevention work has a feedback loop. CI's green rate climbs.
 
 ## Related reading
 

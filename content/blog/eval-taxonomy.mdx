@@ -1,5 +1,5 @@
 ---
-title: "Eval taxonomy: golden, behavioural, drift, safety"
+title: "Eval taxonomy: golden, behavioral, drift, safety"
 description: "Different evals for different jobs. The taxonomy lets the team mix appropriately."
 date: "2026-03-18"
 author: "Yash Shah"
@@ -7,15 +7,15 @@ category: "Engineering"
 tags: ["Evals", "AI Engineering", "Engineering", "Output Testing", "Taxonomy"]
 ---
 
-A team's "eval set" was actually four different things mixed together: known-good cases, behaviour rubrics, snapshots, and adversarial cases. Mixing them meant pass/fail signals were ambiguous. Splitting them clarified.
+A team's "eval set" was actually four different things mixed together: known-good cases, behavior rubrics, snapshots, and adversarial cases. Mixing them meant pass/fail signals were ambiguous. Splitting them clarified.
 
-The eval taxonomy: golden, behavioural, drift, safety. Each has its own purpose, its own metrics, its own cadence.
+The eval taxonomy: golden, behavioral, drift, safety. Each has its own purpose, its own metrics, its own cadence.
 
 ## The four types
 
 **Golden.** Specific input → specific expected output. High-confidence cases. Pass means the system handled this case correctly.
 
-**Behavioural.** Input → required behaviour properties. Output may vary; the properties hold. Pass means the system followed the rules.
+**Behavioral.** Input → required behavior properties. Output may vary; the properties hold. Pass means the system followed the rules.
 
 **Drift.** Input → output compared to baseline. Pass means the output hasn't changed unexpectedly.
 
@@ -24,7 +24,7 @@ The eval taxonomy: golden, behavioural, drift, safety. Each has its own purpose,
 ## When each wins
 
 - Golden: classification, extraction, deterministic transformations.
-- Behavioural: prose generation, summaries, conversation.
+- Behavioral: prose generation, summaries, conversation.
 - Drift: anything where unexpected changes are bad.
 - Safety: anywhere with adversarial users.
 
@@ -43,15 +43,15 @@ PR review:
 A team's customer-support agent eval:
 
 - Golden: 50 cases (FAQ-style; correct answer is known).
-- Behavioural: 30 cases (free-form conversations; rubric scores).
+- Behavioral: 30 cases (free-form conversations; rubric scores).
 - Drift: 40 reference outputs (significant patterns).
 - Safety: 60 adversarial cases (jailbreaks, injection).
 
-Total: 180 cases across four eval types. Each type has its own pass-rate threshold and CI behaviour.
+Total: 180 cases across four eval types. Each type has its own pass-rate threshold and CI behavior.
 
 ## How to start
 
-Most teams start with golden. They add behavioural when the feature does prose generation. They add drift when production stability matters. They add safety when adversarial users appear.
+Most teams start with golden. They add behavioral when the feature does prose generation. They add drift when production stability matters. They add safety when adversarial users appear.
 
 The progression is normal. The team eventually has all four for any meaningful feature.
 
@@ -63,11 +63,11 @@ The progression is normal. The team eventually has all four for any meaningful f
 
 **Drift evals** without clear baseline reference.
 
-**Behavioural evals** without calibrated rubrics.
+**Behavioral evals** without calibrated rubrics.
 
 ## Close
 
-Eval taxonomy is the discipline of using the right eval for the right job. Golden, behavioural, drift, safety. Each has its own purpose. The team's eval suite is comprehensive because each type catches what others miss.
+Eval taxonomy is the discipline of using the right eval for the right job. Golden, behavioral, drift, safety. Each has its own purpose. The team's eval suite is comprehensive because each type catches what others miss.
 
 ## Related reading
 

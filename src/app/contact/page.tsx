@@ -8,7 +8,7 @@ const desc =
   "Speak with a senior architect about enterprise architecture, modernization, systems integration or a new platform. We respond within one business day.";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact a Senior Software Architect",
   description: desc,
   keywords: [
     "hire software development company",
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${siteConfig.url}/contact` },
   openGraph: { ...ogDefaults,
-    title: `Contact · ${siteConfig.name}`,
+    title: `Contact a Senior Software Architect · ${siteConfig.name}`,
     description: desc,
     url: `${siteConfig.url}/contact`,
   },
   twitter: { ...twitterDefaults,
-    title: `Contact · ${siteConfig.name}`,
+    title: `Contact a Senior Software Architect · ${siteConfig.name}`,
     description: desc,
   },
 };

@@ -71,7 +71,7 @@ Agent response:
 """
 ```
 
-Notice the structure. Each dimension has anchored scores at 1, 3, and 5. The judge can't drift toward "everything is a 4" because the rubric anchors at concrete behaviour. The output is JSON with specific shape, validated client-side. The overall pass/fail is derived from the dimensions, not asked of the judge directly — which means the gate is auditable in terms of the underlying scores.
+Notice the structure. Each dimension has anchored scores at 1, 3, and 5. The judge can't drift toward "everything is a 4" because the rubric anchors at concrete behavior. The output is JSON with specific shape, validated client-side. The overall pass/fail is derived from the dimensions, not asked of the judge directly — which means the gate is auditable in terms of the underlying scores.
 
 ## Calibration: the load-bearing step
 
@@ -113,7 +113,7 @@ The team I started this article with was using their judge in exactly the right 
 
 ## Where judges fail
 
-- **Domain-specific accuracy** in specialised fields (medicine, law, regulated finance). The judge is unlikely to have the depth to detect subtle factual errors. Use domain experts, with the judge as a first-pass filter.
+- **Domain-specific accuracy** in specialized fields (medicine, law, regulated finance). The judge is unlikely to have the depth to detect subtle factual errors. Use domain experts, with the judge as a first-pass filter.
 - **Cases where the judge shares the agent's biases.** Both come from similar training data. Both can be wrong in the same way and look like agreement.
 - **Truly ambiguous cases** where reasonable humans disagree. The judge can't be more right than humans.
 - **Tasks the judge doesn't have the inputs to evaluate properly.** If grading "did the agent escalate appropriately" requires knowing the customer's history and the team's escalation policy, give the judge those inputs explicitly.

@@ -1,5 +1,5 @@
 ---
-title: "What makes an eval good"
+title: "What makes a good LLM eval"
 description: "Three legs: observability, deciding power, repeatability. Without all three, the eval misleads."
 date: "2026-04-29"
 author: "Yash Shah"
@@ -9,7 +9,7 @@ tags: ["Evals", "AI Engineering", "Engineering", "Output Testing", "Quality"]
 
 Last month I was asked to look at a team's eval suite and tell them why it wasn't catching anything useful. They had 1,200 cases. The pass rate was 94%. They felt good about it. Six different production incidents in the previous quarter had not been caught by the eval.
 
-I read through the cases. About 800 of them tested behaviour that could not actually fail in any reasonable production scenario — tautologies dressed up as tests. Another 200 tested specific output strings that the model had drifted away from for entirely benign reasons (paraphrases, slight reordering). The remaining 200 were genuinely useful, but their signal was buried under the noise from the rest.
+I read through the cases. About 800 of them tested behavior that could not actually fail in any reasonable production scenario — tautologies dressed up as tests. Another 200 tested specific output strings that the model had drifted away from for entirely benign reasons (paraphrases, slight reordering). The remaining 200 were genuinely useful, but their signal was buried under the noise from the rest.
 
 A good eval has three legs. Without any one, the eval misleads. The team's suite had bits of all three but couldn't reliably distinguish meaningful failures from noise. We rebuilt their suite over six weeks. Their pass rate went down (to 87%), and their useful-failures-caught rate went up (the next two regressions in the next two months were both caught at PR time).
 
@@ -86,7 +86,7 @@ Without repeatability, the team can't trust the result. "It failed today but pas
 - Pinning the model version explicitly. Not `claude-opus-latest`. Not `claude-opus`. The exact version.
 - Pinning the prompt version. Tracked in git, not floating in a Notion doc.
 - Setting temperature to 0 for the eval (or tracking variance with N runs and reporting distribution).
-- Snapshotting external dependencies. If the eval calls a tool, the tool's behaviour at eval time should be reproducible.
+- Snapshotting external dependencies. If the eval calls a tool, the tool's behavior at eval time should be reproducible.
 
 For evals against tool-using agents we use a recorded-trace pattern:
 

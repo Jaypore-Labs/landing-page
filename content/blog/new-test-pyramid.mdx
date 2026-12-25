@@ -1,6 +1,6 @@
 ---
 title: "The new test pyramid for AI products"
-description: "The classic test pyramid still applies. New layers — evals, drift, behavioural — sit alongside it."
+description: "The classic test pyramid still applies. New layers — evals, drift, behavioral — sit alongside it."
 date: "2026-03-11"
 author: "Yash Shah"
 category: "Engineering"
@@ -37,9 +37,9 @@ Run it on every PR. Catches what humans miss.
 
 ## What shifts: integration tests
 
-Integration tests for AI products test cross-component behaviour. The components are the same as before — services, queues, databases, third-party APIs — plus a new one: the LLM call.
+Integration tests for AI products test cross-component behavior. The components are the same as before — services, queues, databases, third-party APIs — plus a new one: the LLM call.
 
-Two flavours of integration test for AI features:
+Two flavors of integration test for AI features:
 
 **Contract integration tests.** Mock the LLM with predictable responses. Test the plumbing — that tool calls fire in the right order, that responses get persisted, that errors propagate correctly. Fast and deterministic.
 
@@ -54,13 +54,13 @@ def test_classifier_persists_to_db_and_routes_to_correct_queue(monkeypatch):
     assert saved.routed_queue == "billing-tier-1"
 ```
 
-**Behavioural integration tests.** Call the actual LLM. Test that the system as a whole produces useful output for representative inputs. Slower, costs money, has variance — run nightly or pre-release, not on every PR.
+**Behavioral integration tests.** Call the actual LLM. Test that the system as a whole produces useful output for representative inputs. Slower, costs money, has variance — run nightly or pre-release, not on every PR.
 
 Both are useful. Each catches what the other misses.
 
 ## What's new: the eval layer
 
-Evals are a new layer in the pyramid, sitting alongside integration tests but doing different work. An eval set is a curated collection of input/output pairs (or input/property checks) that exercises the *LLM-powered* behaviour specifically.
+Evals are a new layer in the pyramid, sitting alongside integration tests but doing different work. An eval set is a curated collection of input/output pairs (or input/property checks) that exercises the *LLM-powered* behavior specifically.
 
 ```yaml
 # evals/support_classifier.yaml
@@ -77,11 +77,11 @@ Evals are a new layer in the pyramid, sitting alongside integration tests but do
     escalation_priority: urgent
 ```
 
-Evals run on every prompt change, every model bump, every behavioural refactor. They have their own pass rate, their own threshold, their own gating logic in CI. They don't replace integration tests; they complement them.
+Evals run on every prompt change, every model bump, every behavioral refactor. They have their own pass rate, their own threshold, their own gating logic in CI. They don't replace integration tests; they complement them.
 
 ## What's new: drift evals
 
-Drift evals are evals that run on a schedule against production-like inputs to detect *unexpected* changes in behaviour. The eval set is unchanged. The model is unchanged. The prompt is unchanged. The drift eval is asking: *do the outputs look the same as last week?*
+Drift evals are evals that run on a schedule against production-like inputs to detect *unexpected* changes in behavior. The eval set is unchanged. The model is unchanged. The prompt is unchanged. The drift eval is asking: *do the outputs look the same as last week?*
 
 Drift is sneaky. Provider models get updated. Subtle output style shifts. Length changes. Tone changes. None of it crashes anything. None of it fails strict-schema validation. It just changes, and the cumulative effect after a quarter is a feature that doesn't quite feel the way it used to.
 
@@ -102,9 +102,9 @@ def test_no_significant_drift_in_classifier_output():
 
 This runs nightly. When it triggers, the team investigates. Often it's nothing — an intentional improvement. Sometimes it's a quiet regression that schema-mode validation didn't catch.
 
-## What's new: behavioural evals
+## What's new: behavioral evals
 
-Behavioural evals test "is the agent doing what we want it to do" at a higher level than per-output checks. They're closer to acceptance tests than to unit tests.
+Behavioral evals test "is the agent doing what we want it to do" at a higher level than per-output checks. They're closer to acceptance tests than to unit tests.
 
 Examples:
 
@@ -130,15 +130,15 @@ Putting it all together, the shape we run looks like this:
                    Unit tests (40%)
 ```
 
-The percentages are rough — adjust to your domain. A regulated team weighs evals heavier. A high-throughput consumer team might weigh behavioural evals lighter.
+The percentages are rough — adjust to your domain. A regulated team weighs evals heavier. A high-throughput consumer team might weigh behavioral evals lighter.
 
 Every layer has its cadence:
 
 - Unit + schema evals: every PR.
 - Integration tests (contract): every PR.
-- Integration tests (behavioural with real LLM): nightly.
+- Integration tests (behavioral with real LLM): nightly.
 - Drift evals: nightly.
-- Behavioural evals: pre-release.
+- Behavioral evals: pre-release.
 - End-to-end: pre-release.
 
 Cadence matches cost. Cheap fast tests run often. Expensive slow tests run rarely. The whole pyramid stays solvent.
@@ -149,10 +149,10 @@ For a typical AI feature — say, a customer-support classifier — the test pla
 
 - 60-80 unit tests for the supporting code (validators, slug generators, queue routers).
 - 30-40 contract integration tests with mocked LLM responses.
-- 10-15 behavioural integration tests that hit the real LLM and run nightly.
+- 10-15 behavioral integration tests that hit the real LLM and run nightly.
 - 200-cell schema eval set, run on every prompt change, threshold at 92% pass.
 - 50-cell drift eval set, run nightly, alerting on semantic-diff above threshold.
-- 30 behavioural eval cases run pre-release with LLM-as-judge scoring.
+- 30 behavioral eval cases run pre-release with LLM-as-judge scoring.
 - 5-10 end-to-end tests run pre-release with a recorded production sample.
 
 About a third of the testing investment is in the new layers. The rest is the classical pyramid, which still earns its keep.
@@ -169,7 +169,7 @@ About a third of the testing investment is in the new layers. The rest is the cl
 
 ## Close
 
-The new test pyramid integrates evals as first-class layers alongside the classic pyramid. Unit at the base, integration in the middle, evals beside integration, behavioural and end-to-end at the top. Skip any layer and the product has a blind spot somewhere.
+The new test pyramid integrates evals as first-class layers alongside the classic pyramid. Unit at the base, integration in the middle, evals beside integration, behavioral and end-to-end at the top. Skip any layer and the product has a blind spot somewhere.
 
 The teams that get this right have AI features that survive scale. The teams that skip the new layers have AI features that survive demos. Both teams ship something. Only one of them keeps shipping.
 

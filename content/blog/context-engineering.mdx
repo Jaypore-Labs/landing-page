@@ -22,7 +22,7 @@ Every agent run has a context budget — the model's window. The budget gets spe
 - The current user input.
 - Reasoning scratchpad.
 
-A 200K-token window seems large until the team realises 80K is going to history that's been redundant for 30 turns.
+A 200K-token window seems large until the team realizes 80K is going to history that's been redundant for 30 turns.
 
 ## Lazy loading
 
@@ -30,7 +30,7 @@ The pattern that scales: don't load context until it's needed.
 
 - Tool definitions are loaded once. Tool arguments are constructed at call time.
 - RAG retrieval happens per-query, not per-session.
-- History is summarised, not preserved verbatim.
+- History is summarized, not preserved verbatim.
 - Reference data is fetched on demand, not pre-loaded.
 
 A well-engineered agent uses dramatically less context per turn than a naive one for the same work.
@@ -39,7 +39,7 @@ A well-engineered agent uses dramatically less context per turn than a naive one
 
 For long-running agents, the conversation history needs compression:
 
-- The first N turns get summarised into a paragraph.
+- The first N turns get summarized into a paragraph.
 - Critical decisions and outputs are preserved.
 - Mundane back-and-forth is dropped.
 - The summary updates as the conversation progresses.

@@ -17,14 +17,14 @@ Each MCP server:
 
 - Has a version number.
 - Documents breaking changes in release notes.
-- Provides a deprecation period for old behaviour.
+- Provides a deprecation period for old behavior.
 - Coordinates with consumers before the deprecation ends.
 
 ## Migration patterns
 
 **Add new, deprecate old.** New tool alongside old. Old tool annotated as deprecated. Removed after a deprecation period.
 
-**Add new argument, default the old.** New optional argument. Existing callers continue working with default behaviour.
+**Add new argument, default the old.** New optional argument. Existing callers continue working with default behavior.
 
 **Bump major version.** Breaking change documented. Consumers update at their own pace.
 

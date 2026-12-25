@@ -21,7 +21,7 @@ Whenever a browsing agent does something repeatedly, build a structured tool for
 
 The browsing agent figures it out the first time. The team builds the tool. From then on, the structured tool runs.
 
-This converts brittle one-off behaviour into reliable repeated behaviour. The website might still change; when it does, the team updates the tool, not every prompt.
+This converts brittle one-off behavior into reliable repeated behavior. The website might still change; when it does, the team updates the tool, not every prompt.
 
 ## Sandboxing
 
@@ -30,7 +30,7 @@ Browsing agents touch the open internet. Risks include:
 - Prompt injection from page content.
 - Unintended actions taken in third-party services.
 - Data exfiltration if the agent has read access to sensitive data.
-- Accidental compliance violations (the agent ends up in places the team didn't authorise).
+- Accidental compliance violations (the agent ends up in places the team didn't authorize).
 
 Sandboxing:
 
@@ -45,14 +45,14 @@ The agent visiting a site at agent-speed looks like a bot to the site. Rate limi
 
 - Per-site, per-second request limits.
 - Polite headers (user-agent identifying as automation).
-- Honour robots.txt.
+- Honor robots.txt.
 - Backoff on errors.
 
 Without these, the agent gets blocked on first encounter. With them, it operates within site-owner expectations.
 
 ## Eval discipline
 
-Browsing-agent evals are tricky. Live websites change. Eval cases that test specific page behaviour rot.
+Browsing-agent evals are tricky. Live websites change. Eval cases that test specific page behavior rot.
 
 The pattern:
 
@@ -85,7 +85,7 @@ The team's velocity stayed high because the architecture matched the workload.
 
 ## Close
 
-Browsing agents are brittle by nature and useful by capability. Convert browse-once into tool-call wherever possible. Sandbox the rest. Honour rate limits. Eval against snapshots. The agent's reliability comes from the architecture, not from the model's cleverness.
+Browsing agents are brittle by nature and useful by capability. Convert browse-once into tool-call wherever possible. Sandbox the rest. Honor rate limits. Eval against snapshots. The agent's reliability comes from the architecture, not from the model's cleverness.
 
 ## Related reading
 

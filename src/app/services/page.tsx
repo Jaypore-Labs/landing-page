@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { RelatedInsights } from "@/components/sections/related-insights";
+import { pageInsights } from "@/data/related-insights";
 import { PageHero } from "@/components/layout/page-hero";
 import { ServicesDetail } from "@/components/sections/services-list";
 import { Capabilities } from "@/components/sections/capabilities";
@@ -16,7 +18,7 @@ const desc =
   "Enterprise architecture, enterprise applications, modernization and integration, digital platforms and applied AI, delivered by one senior team.";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Enterprise Software Engineering Services",
   description: desc,
   keywords: [
     "solution architecture services",
@@ -30,12 +32,12 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${siteConfig.url}/services` },
   openGraph: { ...ogDefaults,
-    title: `Services · ${siteConfig.name}`,
+    title: `Enterprise Software Engineering Services · ${siteConfig.name}`,
     description: desc,
     url: `${siteConfig.url}/services`,
   },
   twitter: { ...twitterDefaults,
-    title: `Services · ${siteConfig.name}`,
+    title: `Enterprise Software Engineering Services · ${siteConfig.name}`,
     description: desc,
   },
 };
@@ -57,7 +59,7 @@ export default function ServicesPage() {
       />
       <PageHero
         eyebrow="Services"
-        title="Enterprise solutions, from architecture to operations."
+        title="Enterprise software engineering services, from architecture to operations."
         description="We help organizations decide what to build, modernize or integrate, then deliver and operate it, with the same senior team throughout."
         aside={
           <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -118,6 +120,8 @@ export default function ServicesPage() {
           </dl>
         </Wrap>
       </section>
+
+      <RelatedInsights slugs={pageInsights.services} title="Thinking behind the work." />
 
       <CtaBand />
     </>

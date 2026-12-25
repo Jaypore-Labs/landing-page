@@ -7,7 +7,7 @@ category: "Engineering"
 tags: ["LLM", "Post-processing", "Engineering", "Predictable Output", "Transparency"]
 ---
 
-A team had a post-processor that "cleaned" model outputs. It stripped boilerplate, normalised whitespace, and corrected common issues. It also silently dropped fields the model occasionally produced incorrectly. The team thought their model accuracy was 98%. It was 91%; the post-processor was hiding the difference.
+A team had a post-processor that "cleaned" model outputs. It stripped boilerplate, normalized whitespace, and corrected common issues. It also silently dropped fields the model occasionally produced incorrectly. The team thought their model accuracy was 98%. It was 91%; the post-processor was hiding the difference.
 
 Post-processors are useful. Done badly, they hide failures. The discipline is making failures visible while still cleaning up legitimate variance.
 
@@ -15,8 +15,8 @@ Post-processors are useful. Done badly, they hide failures. The discipline is ma
 
 The rule: post-processors transform; they don't hide.
 
-- Whitespace normalisation: yes.
-- Case normalisation where appropriate: yes.
+- Whitespace normalization: yes.
+- Case normalization where appropriate: yes.
 - Removing fields that fail validation: log the failure, don't silently drop.
 - Replacing wrong values with defaults: log it, surface it as a metric.
 

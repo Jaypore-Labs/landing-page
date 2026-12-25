@@ -60,7 +60,7 @@
 - [ChatGPT Skydive: what it is and use cases](https://jayporelabs.com/blog/chatgpt-skydive-use-cases): OpenAI's real-time Mac computer control, limits, privacy, enterprise use cases
 
 ## Essays: AI and software engineering in 2027
-- [Outsourced thinking](https://jayporelabs.com/blog/outsourced-thinking-developers): what developers lose when the model makes the decisions, and how to keep judgement
+- [Outsourced thinking](https://jayporelabs.com/blog/outsourced-thinking-developers): what developers lose when the model makes the decisions, and how to keep judgment
 - [AI inference explained](https://jayporelabs.com/blog/ai-inference-explained): why tokens got cheap and AI bills didn't
 - [Big AI trends for 2027](https://jayporelabs.com/blog/big-ai-trends-2027): seven trends for enterprises
 - [Changes to expect in software engineering in 2027](https://jayporelabs.com/blog/software-engineering-changes-2027)

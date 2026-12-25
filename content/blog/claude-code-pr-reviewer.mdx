@@ -1,5 +1,5 @@
 ---
-title: "EM: PR reviewer that flags scope creep"
+title: "Claude Code PR reviewer that flags scope creep"
 description: "An AI employee that reads every PR for scope creep, breaks-with-spec, and reviewer-respect issues. The senior reviewer's time goes to the actual code."
 date: "2026-04-08"
 author: "Yash Shah"
@@ -33,7 +33,7 @@ The agent runs four checks on every opened PR:
 
 **Check 2 — Scope creep.** Does the diff include changes outside the stated scope? The agent reads the linked ticket or PRD and compares to the diff. "This PR is for the export feature, but it also touches the auth middleware. Was that intentional?"
 
-**Check 3 — Test coverage.** Does the change have corresponding tests? Are the tests asserting the right behaviour, or are they coverage-padding? Are existing tests being deleted without replacement?
+**Check 3 — Test coverage.** Does the change have corresponding tests? Are the tests asserting the right behavior, or are they coverage-padding? Are existing tests being deleted without replacement?
 
 **Check 4 — Reviewer respect.** Is the PR sized for reviewability (typically under 400 lines of meaningful change)? Are commits structured? Is the PR description complete enough that a reviewer doesn't have to reverse-engineer the intent?
 

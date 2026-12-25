@@ -1,5 +1,5 @@
 ---
-title: "Agents on the factory floor"
+title: "AI agents in manufacturing: the factory floor"
 description: "Maintenance agents earn their keep when they read PLC data and write work orders — not when they 'predict failure' in a slide."
 date: "2026-04-14"
 author: "Yash Shah"
@@ -28,7 +28,7 @@ The model is pasted into the middle of all of this. It reads context, drafts a w
 
 ## Where the agent earns its keep
 
-**Alarm summarisation.** A line that goes down at 2 AM has 200 alarms. The agent reads the alarm sequence, the recent run-state, and the maintenance history, and produces a one-paragraph summary the night-shift tech can act on. Mean-time-to-repair drops because the tech isn't decoding alarm storms.
+**Alarm summarization.** A line that goes down at 2 AM has 200 alarms. The agent reads the alarm sequence, the recent run-state, and the maintenance history, and produces a one-paragraph summary the night-shift tech can act on. Mean-time-to-repair drops because the tech isn't decoding alarm storms.
 
 **Work-order drafting.** Sensor anomaly detected → agent drafts a work order with suggested action, parts to bring, estimated duration, urgency. Maintenance dispatcher reviews and assigns. Saves the dispatcher 5-10 minutes per alert; on a busy line, that's hours per shift.
 
@@ -65,11 +65,13 @@ Each of these has a dollar number attached and a baseline he's measured for year
 
 ## How to start
 
-Pick one cell, one line, one machine type. Wire the integration. Build the agent for *one* workflow — alarm summarisation, work-order drafting, maintenance-history retrieval. Run it for a quarter with the maintenance team. Measure the four metrics. Expand to a second workflow only after the first one is generating real numbers.
+Pick one cell, one line, one machine type. Wire the integration. Build the agent for *one* workflow — alarm summarization, work-order drafting, maintenance-history retrieval. Run it for a quarter with the maintenance team. Measure the four metrics. Expand to a second workflow only after the first one is generating real numbers.
 
 ## Close
 
 Factory-floor agents are integration projects with a model in the middle. The integration is most of the work. The model is the easy part. The teams that get this right ship something the plant manager actually uses. The teams that try to lead with the model produce a presentation.
+
+Agents on the shop floor need ERP, MES and quality systems that agree with each other. That's the work behind our [manufacturing software practice](/industries/manufacturing).
 
 ## Related reading
 
