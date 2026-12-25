@@ -1,31 +1,39 @@
 ---
 title: "Top 10 open-source AI GitHub repos for enterprise (2027)"
-description: "The 10 open-source AI repositories enterprise teams evaluate most, what each is good for, licensing traps, and use cases by industry. Updated November 2026."
+description: "The 10 open-source AI repositories enterprise teams evaluate most, what each is good for, licensing traps, and use cases by industry. Updated December 2026."
 date: "2026-11-25"
+updated: "2026-12-26"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["Open Source", "GitHub", "Enterprise AI", "AI Agents", "Private LLM"]
+takeaways:
+  - "The ten repos enterprise teams evaluate most are n8n, Ollama, Dify, Open WebUI, browser-use, Supabase, vLLM, RAGFlow, the MCP reference servers and LangGraph."
+  - "Seven use permissive MIT or Apache 2.0 terms. n8n, Dify and Open WebUI add conditions that matter if you embed, resell or white-label them."
+  - "Ollama and the MCP reference servers are starting points, not production layers. Add a gateway, authentication and audit logging before real traffic."
+  - "Stars measure popularity, not readiness. Check license, access control, data path, release health and exit cost before a repo enters a production plan."
 ---
 
-Every few weeks a new open-source AI project crosses 50,000 GitHub stars and lands in a steering-committee deck. Stars tell you a project is popular. They don't tell you whether it will survive a security review, scale past a pilot, or come with a license your legal team can sign off on.
+The top open-source AI GitHub repositories for enterprise teams are n8n, Ollama, Dify, Open WebUI, browser-use, Supabase, vLLM, RAGFlow, the MCP reference servers and LangGraph. Seven of them ship under permissive MIT or Apache 2.0 terms, while n8n, Dify and Open WebUI add license conditions your legal team needs to read before you embed, resell or white-label them.
 
-This guide covers the ten repositories we see most often in enterprise evaluations. For each one: what it does, where it fits, what to watch for, and a link to a full deep-dive with use cases by industry and a reference architecture.
+Those ten are the repositories we see most often in enterprise evaluations. Stars tell you a project is popular. They don't tell you whether it will survive a security review, scale past a pilot, or come with a license your legal team can sign off on.
 
-Star counts are from GitHub as of November 2026, rounded down.
+For each one, this guide covers what it does, where it fits, what to watch for, and a link to a full deep-dive with use cases by industry and a reference architecture.
 
-## The list at a glance
+Star counts are from the GitHub API on December 26, 2026, rounded down. License notes come from each project's own LICENSE file, linked below.
+
+## Top 10 open-source AI repos at a glance
 
 | # | Repository | What it is | Stars | License | Best for |
 |---|---|---|---|---|---|
-| 1 | n8n | Workflow automation with AI steps | 210k+ | Sustainable Use (fair-code) | Back-office automation, integrations |
-| 2 | Ollama | Run open models locally | 185k+ | MIT | Private prototyping, small on-prem workloads |
+| 1 | n8n | Workflow automation with AI steps | 215k+ | Sustainable Use (fair-code) | Back-office automation, integrations |
+| 2 | Ollama | Run open models locally | 190k+ | MIT | Private prototyping, small on-prem workloads |
 | 3 | Dify | Visual builder for RAG and agent apps | 160k+ | Modified Apache 2.0 | Internal AI apps with a UI |
-| 4 | Open WebUI | Chat interface for any model | 155k+ | Custom (branding clause) | Private internal ChatGPT |
+| 4 | Open WebUI | Chat interface for any model | 160k+ | Custom (branding clause) | Private internal ChatGPT |
 | 5 | browser-use | AI agents that operate a browser | 120k+ | MIT | Web tasks with no API |
 | 6 | Supabase | Postgres platform with auth and vectors | 115k+ | Apache 2.0 | App backends with AI features |
 | 7 | vLLM | High-throughput LLM serving | 95k+ | Apache 2.0 | Production self-hosted inference |
-| 8 | RAGFlow | RAG engine with deep document parsing | 90k+ | Apache 2.0 | Search over messy documents |
-| 9 | MCP reference servers | Connectors between AI and your systems | 90k+ | Mixed per server | Giving assistants safe tool access |
+| 8 | RAGFlow | RAG engine with deep document parsing | 95k+ | Apache 2.0 | Search over messy documents |
+| 9 | MCP reference servers | Connectors between AI and your systems | 90k+ | Apache 2.0, moving from MIT | Giving assistants safe tool access |
 | 10 | LangGraph | Framework for stateful agents | 45k+ | MIT | Agents that need control and audit |
 
 LangGraph has fewer stars than projects that didn't make the list. It's here because it's what we actually see in production agent systems, which is the point of this guide.
@@ -34,7 +42,7 @@ LangGraph has fewer stars than projects that didn't make the list. It's here bec
 
 n8n connects SaaS tools, databases and APIs in visual workflows, and lets you drop LLM steps into the middle. It's the fastest way to automate a back-office process that touches five systems.
 
-Watch the license. n8n is "fair-code", not OSI open source. Internal use is fine; embedding it in a product you sell needs a commercial agreement.
+Watch the license. n8n is "fair-code", not OSI open source. Its [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) lets you use or modify the software "only for your own internal business purposes or for non-commercial or personal use," and files marked `.ee` need a separate enterprise license. Internal use is fine; embedding it in a product you sell needs a commercial agreement.
 
 [Read: n8n for enterprise](/blog/n8n-for-enterprise)
 
@@ -42,7 +50,7 @@ Watch the license. n8n is "fair-code", not OSI open source. Internal use is fine
 
 Ollama makes running an open model as easy as one command. It's the right starting point for teams that can't send data to a hosted API, and for developers who want a local model while they build.
 
-It's not a production serving layer for heavy traffic, and it ships without authentication. Put it behind a gateway or graduate to vLLM.
+It's not a production serving layer for heavy traffic, and it ships without authentication. The [Ollama FAQ](https://docs.ollama.com/faq) says it binds to 127.0.0.1 on port 11434 by default, and the `OLLAMA_HOST` variable changes that. The FAQ's origin settings control which browsers can call it, which is not the same as authentication. The moment you expose it on a network, put it behind a gateway that handles sign-in and logging, or graduate to vLLM.
 
 [Read: Ollama for enterprise](/blog/ollama-for-enterprise)
 
@@ -50,7 +58,7 @@ It's not a production serving layer for heavy traffic, and it ships without auth
 
 Dify gives product and operations teams a UI to assemble retrieval, prompts, tools and agents into an app, with logs and model switching included. Good for internal tools that need to exist next month, not next quarter.
 
-The license adds conditions on top of Apache 2.0, including limits on multi-tenant use. Read it before you build a customer-facing product on it.
+The license adds conditions on top of Apache 2.0. [Dify's LICENSE](https://github.com/langgenius/dify/blob/main/LICENSE) says you may not use the source to operate a multi-tenant environment (one tenant equals one workspace) without written authorization, and you may not remove the logo or copyright information from the Dify console or apps. Read it before you build a customer-facing product on it.
 
 [Read: Dify for enterprise](/blog/dify-for-enterprise)
 
@@ -58,7 +66,7 @@ The license adds conditions on top of Apache 2.0, including limits on multi-tena
 
 Open WebUI is the chat front end most companies put in front of Ollama, vLLM or a hosted API. It handles users, roles, document upload and model selection.
 
-Its license requires keeping Open WebUI branding in many deployments. If you need a white-labeled interface, plan for that early.
+Its license requires keeping Open WebUI branding in most deployments. The [Open WebUI license](https://github.com/open-webui/open-webui/blob/main/LICENSE) prohibits removing or replacing the branding unless the deployment has 50 or fewer end users in any rolling 30-day period, or you have written permission or an enterprise license. Most enterprise rollouts pass 50 users quickly, so if you need a white-labeled interface, plan for that license early.
 
 [Read: Open WebUI for enterprise](/blog/open-webui-for-enterprise)
 
@@ -78,7 +86,7 @@ Supabase bundles Postgres, auth, storage, row-level security and pgvector. For m
 
 ## 7. vLLM: serving open models at production scale
 
-When self-hosted inference moves past a pilot, vLLM is the default choice. It batches requests and manages GPU memory so the same hardware serves far more users.
+When self-hosted inference moves past a pilot, vLLM is the default choice. It batches requests and manages GPU memory so the same hardware serves far more users. The [vLLM README](https://github.com/vllm-project/vllm) lists the two mechanisms behind that: PagedAttention for managing attention key and value memory, and continuous batching of incoming requests, alongside chunked prefill and prefix caching.
 
 [Read: vLLM for enterprise](/blog/vllm-for-enterprise)
 
@@ -91,6 +99,8 @@ Most RAG projects fail at parsing, not at the model. RAGFlow focuses on the hard
 ## 9. MCP reference servers: connecting AI to your systems
 
 The Model Context Protocol is the standard way to give an assistant access to files, databases, tickets and internal APIs. The official servers repo is where most teams start, and where most security mistakes start too.
+
+Read the README before you deploy anything from it. The [servers repository](https://github.com/modelcontextprotocol/servers) now holds a small set of reference servers (Everything, Fetch, Filesystem, Git, Memory, Sequential Thinking and Time) and says they are "meant to serve as educational examples," not "production-ready solutions." Older servers such as GitHub, PostgreSQL, Slack and Puppeteer have moved to an archive. To find maintained servers, the README points to the [MCP Registry](https://registry.modelcontextprotocol.io/), and vendors such as Brave now publish their own official servers.
 
 [Read: MCP servers for enterprise](/blog/mcp-servers-for-enterprise) · [MCP fundamentals](/blog/mcp-fundamentals-tutorial)
 
@@ -129,10 +139,10 @@ For regulated work, also read [HIPAA and AI](/blog/hipaa-and-ai) and [what the E
 ## FAQ
 
 ### What is the most popular open-source AI repository on GitHub?
-Among the projects in this list, n8n and Ollama have the most stars as of November 2026. Popularity doesn't equal enterprise readiness; licensing and security matter more.
+Among the projects in this list, n8n and Ollama have the most stars as of December 2026. Popularity doesn't equal enterprise readiness; licensing and security matter more.
 
 ### Are these repositories free for commercial use?
-Ollama, vLLM, RAGFlow, Supabase, browser-use and LangGraph use permissive licenses (MIT or Apache 2.0). n8n, Dify and Open WebUI add conditions, so check them before embedding or reselling.
+Ollama, vLLM, RAGFlow, Supabase, browser-use and LangGraph use permissive licenses (MIT or Apache 2.0). The MCP servers repo is moving from MIT to Apache 2.0, both permissive. n8n, Dify and Open WebUI add conditions, so check them before embedding or reselling.
 
 ### Can we run these on-premises?
 Yes. All ten can be self-hosted. The work is in adding authentication, monitoring, backups and access controls that match your security standards.
@@ -143,6 +153,6 @@ Open source wins when you need data control, customization or cost predictabilit
 ### Which repo should we start with for a first AI project?
 Start from the business process, not the repository. If it's document search, look at RAGFlow. If it's automation across systems, n8n. If it's a private assistant, Open WebUI with Ollama or vLLM.
 
-## Need help choosing?
+## Getting help choosing an open-source AI stack
 
 We help enterprise teams pick, harden and integrate these tools into the systems they already run, and we'll tell you when a custom build is the better path. If you're evaluating any of these repositories, [talk to a senior architect](/contact) or see [our solutions](/solutions).

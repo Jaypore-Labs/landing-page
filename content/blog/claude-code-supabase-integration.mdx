@@ -2,17 +2,24 @@
 title: "Supabase MCP for Claude Code: setup, read-only, and RLS"
 description: "Add the Supabase MCP server to Claude Code with one command, sign in with OAuth, scope it to one project in read-only mode, then verify and troubleshoot."
 date: "2026-05-12"
-updated: "2026-11-25"
+updated: "2026-12-26"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["Claude Code", "Supabase", "MCP", "Tutorial", "Integration"]
+takeaways:
+  - "Add Supabase's hosted MCP server with claude mcp add --scope project --transport http supabase, then sign in through /mcp with OAuth. No access token needed."
+  - "Put project_ref, read_only=true and a narrow features list in the URL. Those parameters, not your RLS policies, limit what the assistant can do."
+  - "Let the assistant draft migrations against a development project, and have a person apply them with the Supabase CLI or the normal pipeline."
+  - "For CI, pass a personal access token from an environment variable. Non-interactive runs skip the project server approval prompt, so keep read-only on."
 ---
 
-This is part 7 of the AI-tools-for-engineers series. Parts 5 and 6 covered MCP fundamentals and patterns. This article is the full setup guide for connecting Claude Code to Supabase through Supabase's official MCP server: the exact commands, the config file, how to lock it down, how to check it works, and what to do when it doesn't.
+To connect Supabase to Claude Code, add Supabase's hosted MCP server with `claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"`, then run `/mcp` inside Claude Code and sign in to Supabase in the browser. For any project with real data, add `project_ref` and `read_only=true` to that URL so the assistant can reach one project and run only read-only SQL.
 
-By the end you'll have Claude Code (the same server works with Codex) querying a Supabase project in read-only mode, with a clear path to allowing writes on a development project when you're ready.
+This is the full setup guide for Supabase's official MCP server: the exact commands, the config file, how to lock it down, how to check it works, and what to do when it doesn't. By the end you'll have Claude Code (the same server works with Codex) querying a Supabase project in read-only mode, with a clear path to allowing writes on a development project when you're ready.
 
-## Quick setup
+It's part 7 of the AI-tools-for-engineers series. Parts 5 and 6 covered [MCP fundamentals](/blog/mcp-fundamentals-tutorial) and [patterns](/blog/effective-mcp-patterns).
+
+## Supabase MCP quick setup for Claude Code
 
 The short version, verified against [Supabase's MCP docs](https://supabase.com/docs/guides/getting-started/mcp) and [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp):
 
@@ -37,7 +44,7 @@ claude mcp add --scope project --transport http supabase \
 
 Replace `YOUR_PROJECT_REF` with the reference ID from your project's URL in the Supabase dashboard. Quote the URL, because the `&` will otherwise be read by your shell.
 
-## What you'll have at the end
+## What the finished Supabase MCP setup includes
 
 - Claude Code connected to the official Supabase MCP server over HTTP.
 - OAuth sign-in, so there's no access token sitting in a config file.
@@ -45,7 +52,7 @@ Replace `YOUR_PROJECT_REF` with the reference ID from your project's URL in the 
 - A `.mcp.json` the rest of the team can use.
 - A tested path for migrations that keeps a human on the final command.
 
-## Prerequisites
+## Prerequisites for connecting Supabase to Claude Code
 
 - A Supabase project. Use a development or staging project for the first weeks, not production.
 - Claude Code installed and logged in. If you haven't done that, start with [how to install Claude Code](/blog/how-to-install-claude-code).
@@ -79,7 +86,7 @@ The resulting `.mcp.json` looks like this:
 }
 ```
 
-You can also write that file by hand instead of running the command. Claude Code asks each person to approve project-scoped servers from `.mcp.json` the first time they load.
+You can also write that file by hand instead of running the command. Per [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp), interactive sessions ask each person to approve project-scoped servers from `.mcp.json` before using them. Local and user scopes are stored in `~/.claude.json` instead, so they stay private to you.
 
 ## Step 2: scope it with URL parameters
 
@@ -99,15 +106,17 @@ Our default for a new team is all three:
 https://mcp.supabase.com/mcp?project_ref=YOUR_PROJECT_REF&read_only=true&features=database,docs
 ```
 
-Supabase groups its tools into areas such as database, debugging, development, Edge Functions, account management, docs, branching, and storage (storage is off by default). Check the docs for the exact identifiers before you widen the `features` list.
+Supabase groups its tools into areas such as database, debugging, development, Edge Functions, account management, docs, branching (experimental, paid plans), feedback, notebooks, and storage. Per [Supabase's MCP docs](https://supabase.com/docs/guides/getting-started/mcp), storage is the one group that's off by default, and account management tools are disabled when you set `project_ref`. Check the docs for the exact identifiers before you widen the `features` list.
 
-## Step 3: authenticate
+A fourth parameter, `skip_elicitations`, skips the confirmation forms for the tools you name, such as `execute_sql` or `apply_migration`. Supabase notes that skipping doesn't bypass authentication, permissions or read-only restrictions. We leave it unset, because those confirmations are a cheap second look before a change.
+
+## Step 3: sign in to Supabase with OAuth
 
 Start Claude Code in the repo and run `/mcp`. Select `supabase` and follow the browser prompts to sign in and pick the organization. Supabase uses OAuth with dynamic client registration, so you don't need a personal access token for this.
 
 To sign in from your shell instead, run `claude mcp login supabase`. To sign out, use "Clear authentication" in `/mcp` or run `claude mcp logout supabase`.
 
-## Step 4: verify the connection
+## Step 4: verify the connection and read-only mode
 
 From your shell:
 
@@ -130,7 +139,7 @@ Then test the read-only setting on purpose:
 
 With `read_only=true`, that should fail. If it succeeds, your URL is missing the parameter. Fix it before going further, and drop the test table.
 
-## Step 5: useful read patterns
+## Step 5: read patterns that work well on Supabase
 
 This article uses a simple `tasks` table to keep examples concrete:
 
@@ -179,9 +188,11 @@ CREATE POLICY "users insert own tasks"
   WITH CHECK (user_id = auth.uid());
 ```
 
-Be clear about what it doesn't do. The MCP server acts on your project through your Supabase account, not as one of your app's signed-in users, so don't count on your RLS policies to limit what the assistant can read. The controls that limit the MCP server are the ones in Step 2: one project, read-only SQL, a narrow feature list, and a non-production project.
+[Supabase's RLS guide](https://supabase.com/docs/guides/database/postgres/row-level-security) is blunt about why: "A table in an exposed schema without RLS is readable and writable by any role with a grant on it." In the policies above, `auth.uid()` returns the ID of the user making the request.
 
-## Step 7: writes and migrations
+Be clear about what it doesn't do. The same guide notes that the `postgres` role and the `service_role` behind secret keys both carry the `bypassrls` attribute, so RLS limits your app's users, not administrative access. The MCP server acts on your project through your Supabase account, not as one of your app's signed-in users, so don't count on your RLS policies to limit what the assistant can read. The controls that limit the MCP server are the ones in Step 2: one project, read-only SQL, a narrow feature list, and a non-production project.
+
+## Step 7: writes and migrations on a development project
 
 When you need writes, do them on a development project or a branch, never by flipping production to read-write.
 
@@ -192,7 +203,7 @@ When you need writes, do them on a development project or a branch, never by fli
 
 The assistant drafts; a person runs the command that changes the data. Claude Code also asks before every tool call, so read each one before you approve it.
 
-## CI and headless setups
+## Supabase MCP in CI and headless setups
 
 OAuth needs a browser. For CI, Supabase documents passing a personal access token as a header instead. In `.mcp.json` that looks like:
 
@@ -210,9 +221,11 @@ OAuth needs a browser. For CI, Supabase documents passing a personal access toke
 }
 ```
 
-Claude Code expands the variables from the environment. Set `SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_REF` as CI secrets, never in the file. Grant the token only what the enabled tools need.
+Claude Code expands environment variables written in that dollar-and-braces form, with an optional default after `:-`, inside a server's `url` and `headers`, per its [MCP docs](https://code.claude.com/docs/en/mcp). Set `SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_REF` as CI secrets, never in the file. Grant the token only what the enabled tools need.
 
-## Local development
+One CI detail is easy to miss. The same docs say `claude -p` runs, Agent SDK sessions and cloud sessions can't show the approval prompt, so they load project-scoped servers from `.mcp.json` without asking. In CI, the URL parameters are your guardrail, which is one more reason to keep `read_only=true` in the committed file.
+
+## Supabase MCP with the local CLI stack
 
 If you run Supabase locally with the CLI, the local stack serves an MCP endpoint at `http://localhost:54321/mcp`:
 
@@ -220,9 +233,9 @@ If you run Supabase locally with the CLI, the local stack serves an MCP endpoint
 claude mcp add --transport http supabase-local http://localhost:54321/mcp
 ```
 
-It's a good place to let the assistant experiment, because nothing there is real data.
+It's a good place to let the assistant experiment, because nothing there is real data. If you've turned on the CLI's experimental stack setting, Supabase's docs say to read the endpoint URL from `supabase status` instead.
 
-## Troubleshooting
+## Troubleshooting the Supabase MCP server
 
 - **`supabase` shows as failed or needing authentication.** Run `/mcp`, select it, and authenticate again. If the browser step loops, run `claude mcp logout supabase` and then `claude mcp login supabase`.
 - **The command fails or the URL gets cut off.** You probably didn't quote the URL, so the shell split it at `&`. Wrap it in double quotes.
@@ -231,16 +244,18 @@ It's a good place to let the assistant experiment, because nothing there is real
 - **Tools you expected are missing.** Your `features` list is excluding them. Add the group, or remove the parameter to see the full set.
 - **The project-scoped server never loads.** You may have declined it at the approval prompt. Run `claude mcp reset-project-choices` and start Claude Code again.
 - **You still have an old local config.** Earlier guides, including a previous version of this one, used an npm package with keys in environment variables. Remove that entry with `claude mcp remove` and use the hosted server.
+- **You removed the server but want access revoked.** Claude Code's docs note that `claude mcp remove` deletes stored tokens without revoking them. Run `claude mcp logout supabase` first, then remove it.
 
-## Security notes
+## Supabase MCP security: prompt injection and scoping
 
-Supabase's docs are direct about the main risk: prompt injection. Data in your tables could contain text that tries to steer the assistant. Their guidance, which we follow:
+[Supabase's docs](https://supabase.com/docs/guides/getting-started/mcp) are direct about the main risk: prompt injection. Data in your tables, such as a support ticket, could contain text that tries to steer the assistant into running harmful queries. Their guidance, which we follow:
 
 - Use read-only mode for anything unattended.
 - Scope the server to a single project.
 - Enable only the feature groups you need.
 - Connect a production project only when the task needs production evidence.
-- Review tool calls and their output before acting on them.
+- Keep manual approval of tool calls on, and review tool calls and their output before acting on them.
+- Prefer a scoped personal access token or scoped OAuth access, so limits hold at the credential level too.
 
 ## FAQ
 
@@ -266,9 +281,9 @@ Don't rely on it. The server acts through your Supabase account, not as an app u
 
 ### Does the same setup work with Codex?
 
-Yes, the server is a standard remote MCP server. The config syntax differs per client; Supabase's docs list them.
+Yes, the server is a standard remote MCP server. The config syntax differs per client. Supabase's docs list Codex alongside Claude Code, Cursor, VS Code and others, with `codex mcp add supabase --url "https://mcp.supabase.com/mcp"` as the Codex command.
 
-## What's next
+## Next in the series: Sentry, PostHog, and the full stack
 
 Part 8 covers Sentry: connecting Claude Code to your error tracker so incident debugging happens in one place. Part 9 covers PostHog. Part 10 puts the whole stack together.
 

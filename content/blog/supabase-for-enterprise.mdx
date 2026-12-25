@@ -1,19 +1,59 @@
 ---
-title: "Supabase for enterprise: Postgres, RLS, pgvector and hosting"
-description: "Is Supabase ready for enterprise apps? How its Postgres, auth, RLS and pgvector fit, self-hosted vs cloud, and how it compares with Firebase, Neon and RDS."
+title: "Supabase enterprise: pricing, RLS, pgvector and hosting"
+description: "Supabase Enterprise has custom pricing; Pro is from $25 and Team from $599 a month. What each plan adds, the real limits, SOC 2, HIPAA and self-hosting."
 date: "2026-11-25"
+updated: "2026-12-26"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["Open Source", "GitHub", "Supabase", "Postgres", "Enterprise AI"]
+takeaways:
+  - "Supabase Enterprise has no published price. Pro starts at $25 a month and Team at $599 a month, plus usage."
+  - "Enterprise adds an uptime SLA, 24/7 dedicated support and 90-day logs; SOC 2, ISO 27001 reports and PrivateLink start on Team."
+  - "HIPAA needs a signed BAA, a paid add-on and High Compliance project settings. A SOC 2 report does not cover PHI."
+  - "Self-hosting is Apache-2.0 and free, but loses managed backups, PITR and branching, and you run every service."
 ---
 
-Supabase is an open-source platform built around a dedicated Postgres database, with authentication, auto-generated APIs, storage, realtime and edge functions added on top. It is for teams that want the speed of a backend platform without giving up a standard relational database.
+Supabase's Enterprise plan is a custom-priced tier of its hosted Postgres platform that adds an uptime SLA, 24/7 dedicated support, longer log retention and custom security reviews on top of the Team plan. The published plans are Free, Pro (from $25 a month) and Team (from $599 a month), each plus usage; Supabase lists Enterprise as "custom pricing", so you get a quote from its sales team.
 
-The short verdict: Supabase is a sensible foundation for many enterprise applications and AI features, because underneath it is Postgres. You can take your data and your SQL with you. The questions to settle early are hosting model, how you use row level security, and which parts of the platform you actually need.
+Underneath every plan is the same thing: an open-source platform built around a dedicated Postgres database, with authentication, auto-generated APIs, storage, realtime and edge functions added on top. It is for teams that want the speed of a backend platform without giving up a standard relational database.
+
+The short verdict: Supabase is a sensible foundation for many enterprise applications and AI features, because underneath it is Postgres. You can take your data and your SQL with you. The questions to settle early are plan and hosting model, how you use row level security, and which parts of the platform you actually need.
+
+## Supabase enterprise plan: what it includes, limits and pricing
+
+Figures below are from the [Supabase pricing page](https://supabase.com/pricing) as of December 2026. Check it before you budget, because usage rates change.
+
+| | Free | Pro | Team | Enterprise |
+|---|---|---|---|---|
+| Base price | $0 | From $25/month | From $599/month | Custom pricing |
+| Included compute | Shared Nano | $10/month credit (one Micro) | $10/month credit (one Micro) | Custom |
+| Database size | 500 MB | 8 GB per project, then $0.125/GB | 8 GB per project, then $0.125/GB | Custom |
+| Monthly active users | 50,000 | 100,000, then $0.00325/MAU | 100,000, then $0.00325/MAU | Custom |
+| Egress | 5 GB | 250 GB, then $0.09/GB | 250 GB, then $0.09/GB | Custom |
+| File storage | 1 GB | 100 GB, then $0.0213/GB | 100 GB, then $0.0213/GB | Custom |
+| Backups | None | Daily, kept 7 days | Daily, kept 14 days | Custom |
+| Log retention | 1 day | 7 days | 28 days | 90 days |
+| SOC 2 and ISO 27001 reports | No | No | Yes | Yes |
+| HIPAA | No | No | Paid add-on | Paid add-on |
+| AWS PrivateLink | No | No | Yes | Yes |
+| Uptime SLA | No | No | No | Yes |
+| Support | Community | Email | Priority email | 24/7 premium, dedicated support, private Slack channel |
+
+**How the pricing works.** The base fee is per organization, and usage beyond the included quotas is billed on top. Compute is billed hourly per project: a Micro instance is about $10 a month and a Large instance with 2 dedicated vCPUs is about $110 a month, according to the [compute and disk docs](https://supabase.com/docs/guides/platform/compute-and-disk). Point-in-time recovery (PITR) is an add-on at $100 a month per 7 days of retention on Pro, Team and Enterprise; Enterprise can keep more than 28 days. SAML sign-in for your app's end users is available from Pro, with 50 SAML users included and $0.015 per MAU after that. Single sign-on to the Supabase dashboard itself is a contact-sales item on Team and Enterprise.
+
+**What Enterprise adds over Team.** An uptime SLA, 24/7 premium support, a technical account manager, a private Slack channel, custom security questionnaires, 90-day log retention, longer PITR windows and custom quotas. Team already includes the SOC 2 Type 2 and ISO 27001 reports, PrivateLink and access to the HIPAA add-on, so many regulated teams start there and move to Enterprise when they need a contractual SLA.
+
+**The real limits.**
+
+- **No published Enterprise price.** You cannot budget Enterprise from the website. Model your costs on Team plus usage, then get a quote.
+- **No uptime SLA below Enterprise.** Team has a support response SLA, not an uptime SLA. If your contract with your own customers promises uptime, this matters.
+- **SOC 2 is a report, not a HIPAA control.** The [SOC 2 compliance docs](https://supabase.com/docs/guides/security/soc-2-compliance) say the report is only available to Team and Enterprise customers and that SOC 2 does not cover HIPAA.
+- **HIPAA has setup requirements.** The [HIPAA projects guide](https://supabase.com/docs/guides/platform/hipaa-projects) requires a signed BAA and the HIPAA add-on, and each project handling PHI must be set to High Compliance with PITR, SSL enforcement and network restrictions turned on.
+- **Self-hosting is not the Enterprise plan for free.** The [self-hosting docs](https://supabase.com/docs/guides/self-hosting) list features you lose: branching, managed backups and PITR, advanced metrics and more, and self-hosted Studio runs a single project.
 
 ## What is Supabase?
 
-[Supabase](https://github.com/supabase/supabase) is developed by Supabase Inc and released under the Apache-2.0 license. It had 115k+ GitHub stars as of November 2026. The README describes it as "the Postgres development platform" and says it aims to give a Firebase-like developer experience using open-source tools.
+[Supabase](https://github.com/supabase/supabase) is developed by Supabase Inc and released under the Apache-2.0 license. It had 116k+ GitHub stars as of December 2026. The README describes it as "the Postgres development platform" and says it aims to give a Firebase-like developer experience using open-source tools.
 
 It is a combination of open-source components:
 
@@ -29,7 +69,7 @@ It is a combination of open-source components:
 
 It is offered as a hosted platform, and the project documents self-hosting and local development. For how it fits next to other projects, see our [guide to open-source AI repos for enterprise](/blog/top-open-source-ai-github-repos-enterprise).
 
-## Enterprise use cases
+## Supabase enterprise use cases
 
 1. **Internal tools and portals.** Admin consoles, partner portals and operational dashboards where the generated APIs save weeks.
 2. **Customer-facing apps with per-tenant data.** Row level security (RLS) policies in Postgres keep each tenant's rows separate at the database layer.
@@ -38,7 +78,7 @@ It is offered as a hosted platform, and the project documents self-hosting and l
 5. **Document and file workflows.** Storage with access rules tied to database permissions.
 6. **Fast prototypes that can grow.** Start on the platform, keep standard Postgres, and move to another host later if needed.
 
-## Use cases by industry
+## Supabase use cases by industry
 
 ### Healthcare
 
@@ -64,7 +104,7 @@ Product catalogs with semantic search can keep product data and embeddings in on
 
 Research platforms can store datasets, participant records and files with RLS enforcing study-level access, and use pgvector to search literature or notes. See [education and research](/industries/education-research).
 
-## Reference architecture for production
+## Production reference architecture for Supabase
 
 ```text
  [ Web / mobile apps ] --(JWT)--> [ API gateway / WAF ]
@@ -76,7 +116,7 @@ Research platforms can store datasets, participant records and files with RLS en
  [ Backend services (service role, private network) ]   [ Backups, PITR, audit logs ]
 ```
 
-- **Auth and SSO.** Use Supabase Auth for end users, and connect enterprise SSO through SAML where your plan or deployment supports it. Map identity claims into RLS policies.
+- **Auth and SSO.** Use Supabase Auth for end users, and connect enterprise SSO through SAML, which the hosted platform offers from the Pro plan. Map identity claims into RLS policies.
 - **Secrets.** The service role key bypasses RLS. Keep it only on backend services, in a vault, never in a browser or mobile app.
 - **Network boundaries.** Put internal tools behind your gateway. Restrict direct database connections to known networks.
 - **Human in the loop.** For AI features that write data, write to a staging table and have a person or rule approve the change.
@@ -84,19 +124,19 @@ Research platforms can store datasets, participant records and files with RLS en
 - **Scaling.** Use connection pooling, read replicas for heavy reads, and move analytics to a warehouse. Index vector columns once data grows.
 - **Observability.** Track slow queries, RLS policy performance and auth errors. Export logs to your existing stack.
 
-## Security, compliance and licensing
+## Supabase security, compliance and licensing
 
 Supabase is Apache-2.0 licensed, which allows commercial use and self-hosting. The components it bundles carry their own open licenses.
 
 Row level security is the core control, and also the most common mistake. Tables exposed through the API without RLS enabled, or with loose policies, can leak data. Enable RLS on every exposed table, test policies with real user roles, and review them in code review.
 
-For HIPAA, SOC 2 and GDPR, do not assume coverage. What the hosted platform covers can depend on your plan and agreements. Check the vendor's current compliance page and agreements before storing regulated data. If you self-host, the certifications do not transfer; your own controls, hosting and processes are what auditors review.
+For HIPAA, SOC 2 and GDPR, do not assume coverage. What the hosted platform covers depends on your plan and agreements: the SOC 2 Type 2 report is available to Team and Enterprise customers, and PHI needs a signed BAA plus the HIPAA add-on, as described in the plan section above. Check the vendor's current compliance page and agreements before storing regulated data. If you self-host, the certifications do not transfer; your own controls, hosting and processes are what auditors review.
 
 What you must add yourself: RLS policy tests, backup and restore drills, key rotation, audit logging for sensitive tables, and a review process for database migrations.
 
-## Self-hosted vs cloud
+## Self-hosted Supabase vs Supabase Cloud
 
-Supabase Cloud handles upgrades, backups and operations for you. Self-hosting gives full control over network, region and data, but you run several services, not just Postgres, and you take on patching and uptime. A practical rule: start on the hosted platform unless policy forbids it, and self-host when data control requirements are firm and you have a platform team to run it.
+Supabase Cloud handles upgrades, backups and operations for you. Self-hosting gives full control over network, region and data, but you run several services, not just Postgres, and you take on patching and uptime. Supabase recommends Docker Compose for self-hosting, and its docs put server provisioning, security hardening, high availability, backups, disaster recovery and monitoring on you. A practical rule: start on the hosted platform unless policy forbids it, and self-host when data control requirements are firm and you have a platform team to run it.
 
 If your team uses AI coding tools, see our post on [Claude Code and Supabase integration](/blog/claude-code-supabase-integration).
 
@@ -109,7 +149,7 @@ If your team uses AI coding tools, see our post on [Claude Code and Supabase int
 | Neon | Serverless Postgres with branching | Postgres with dev branching and scale-to-zero | Database only; you add auth and APIs |
 | Amazon RDS | Managed Postgres, MySQL and others | Teams standardized on AWS controls | Database only; more build work for app features |
 
-## When not to use it
+## When not to use Supabase
 
 - **When you only need a database.** RDS, Cloud SQL or Neon may be simpler.
 - **When you cannot invest in RLS discipline.** Exposing tables to clients requires careful policies.
@@ -117,23 +157,27 @@ If your team uses AI coding tools, see our post on [Claude Code and Supabase int
 - **When strict policy requires self-hosting and you lack a platform team.** Running the full stack is real work.
 - **When your stack is built around another database.** Do not migrate just for the platform features.
 
-## How we help
+## How Jaypore Labs helps with Supabase
 
 Jaypore Labs designs, hardens and integrates Supabase into enterprise systems: schema and RLS design, SSO, pgvector retrieval, migration from legacy databases, and self-hosted deployments in your cloud. Where Supabase is not the right fit, we build on plain Postgres or your existing platform. To review an architecture, [talk to a senior architect](/contact) or see our [solutions](/solutions).
 
-## FAQ
+## Supabase enterprise FAQ
 
 ### Is Supabase production ready for enterprise?
 
 Yes, for many workloads, because the core is Postgres and the platform is widely used. Readiness depends on your RLS design, hosting model, backups and compliance needs, which you must verify for your own case.
 
+### How much does Supabase Enterprise cost?
+
+Supabase does not publish an Enterprise price; its pricing page lists it as custom. For reference, Pro starts at $25 a month and Team at $599 a month, with compute, storage, egress and active users billed on top beyond the included quotas.
+
 ### Can Supabase be self-hosted?
 
-Yes. The project is Apache-2.0 licensed and documents self-hosting. You become responsible for running, patching and backing up all the services, not just the database.
+Yes. The project is Apache-2.0 licensed and documents self-hosting with Docker. You become responsible for running, patching and backing up all the services, not just the database, and some managed features such as branching and PITR are not available.
 
 ### Is Supabase HIPAA compliant?
 
-Do not assume it. Check Supabase's current compliance page and agreements for the plan you would use. If you self-host, compliance depends on your own environment and controls.
+Supabase can be used for PHI, but not by default. You need a signed BAA, the paid HIPAA add-on (offered on Team and Enterprise) and projects set to High Compliance. Check Supabase's current compliance page and agreements for the plan you would use. If you self-host, compliance depends on your own environment and controls.
 
 ### Can Supabase be used as a vector database?
 

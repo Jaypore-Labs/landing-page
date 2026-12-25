@@ -1,11 +1,19 @@
 ---
-title: "Open WebUI for enterprise: use cases, security, and licensing"
-description: "Open WebUI for enterprise: when a self-hosted AI chat portal makes sense, use cases by industry, a production architecture, and its branding-clause license."
+title: "Open WebUI enterprise: license, SSO and setup guide"
+description: "Open WebUI is free for enterprise use if you keep its branding. When you need an enterprise license, how SSO and SCIM work, and a production setup."
 date: "2026-11-25"
+updated: "2026-12-26"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["Open Source", "GitHub", "Open WebUI", "Self-Hosted AI", "Enterprise AI"]
+takeaways:
+  - "Open WebUI is free to run internally at any size if the Open WebUI branding stays intact."
+  - "Rebranding for more than 50 end users in a rolling 30-day period needs an enterprise license or written permission."
+  - "SSO, LDAP and SCIM provisioning work in the free edition; use Postgres, Redis and an external vector store for production."
+  - "It is an internal chat portal, not an application platform. Build customer-facing AI features in your own product."
 ---
+
+Open WebUI can run as your enterprise AI portal at no license cost, at any number of users, as long as you keep its branding; white-labeling it for more than 50 end users in a rolling 30-day period requires an enterprise license or written permission from Open WebUI Inc. The paid enterprise offering adds that rebranding right, support and enterprise-only tools, and its price is quoted by sales rather than published.
 
 Open WebUI is a self-hosted web interface for AI models. It looks and feels like a familiar chat assistant, but it runs on your infrastructure and connects to local models through Ollama or to any OpenAI-compatible API, cloud or on-premises. It is for organizations that want to give employees a sanctioned AI assistant without sending every prompt to a consumer product, and for platform teams that want one front door to several models. The short verdict: Open WebUI is a fast way to stand up an internal AI portal with SSO and access control, but it is a user interface, not an application platform, and its license restricts rebranding for deployments above 50 users.
 
@@ -13,17 +21,17 @@ This article is part of our series on [open-source AI repos worth evaluating for
 
 ## What is Open WebUI?
 
-Open WebUI is maintained by Open WebUI Inc. and was created by Timothy Jaeryang Baek. The frontend is built with Svelte and the backend is Python. It installs with pip or as a Docker image, with variants for CUDA acceleration and a bundled Ollama. The [Open WebUI GitHub repository](https://github.com/open-webui/open-webui) has 159k+ stars as of November 2026.
+Open WebUI is maintained by Open WebUI Inc. and was created by Timothy Jaeryang Baek. The frontend is built with Svelte and the backend is Python. It installs with pip or as a Docker image, with variants for CUDA acceleration and a bundled Ollama. The [Open WebUI GitHub repository](https://github.com/open-webui/open-webui) has 162k+ stars as of December 2026.
 
 Key capabilities, based on the project documentation and its configuration options:
 
 - **Model access.** Connect Ollama for local models and any OpenAI-compatible endpoint for cloud or self-hosted models, and let users switch between them.
-- **Identity and access.** OAuth and OIDC sign-in (including Microsoft), LDAP, SCIM provisioning, user groups and role-based permissions over models, knowledge and tools.
-- **Knowledge and RAG.** Upload documents into knowledge bases and chat over them. The vector store is configurable: Chroma by default, with pgvector, Qdrant, Milvus, OpenSearch, Elasticsearch, Pinecone, Weaviate and others supported.
+- **Identity and access.** OAuth and OIDC sign-in (including Microsoft), LDAP, SCIM 2.0 provisioning, user groups and role-based permissions over models, knowledge and tools. The [environment variable reference](https://docs.openwebui.com/reference/env-configuration) states that SCIM is included in the free edition with no license key and no user limit.
+- **Knowledge and RAG.** Upload documents into knowledge bases and chat over them. The vector store is configurable: Chroma by default, with pgvector, Qdrant, Milvus, OpenSearch, Elasticsearch, Pinecone, Weaviate and others supported. Only pgvector and ChromaDB are maintained by the core team; the other connectors are maintained outside it, which is worth weighing for a production choice.
 - **Extensibility.** Tools, Functions and Pipelines let you add Python logic, call internal APIs or filter requests and responses.
 - **Web search and code execution.** Optional web search and a code interpreter, both of which you can turn off.
 - **Operations.** Postgres via a database URL, Redis for multi-instance deployments, S3-compatible file storage and OpenTelemetry export.
-- **Offline operation.** It is designed to run without internet access when paired with local models.
+- **Offline operation.** It is designed to run without internet access when paired with local models. An `OFFLINE_MODE` setting turns off update checks and automatic model downloads.
 
 ## Enterprise use cases for Open WebUI
 
@@ -88,11 +96,13 @@ A campus or lab AI portal: give students and researchers access to several model
 - **Observability.** Export traces with OpenTelemetry and track usage by group and model through the gateway. Our [agent observability](/blog/agent-observability) post covers what to capture.
 - **Backups.** Back up Postgres, file storage and the vector store, and set a retention policy for chat history.
 
-## Security, compliance and licensing
+## Open WebUI security, compliance and licensing
 
-**License reality.** Open WebUI is under the Open WebUI License. It is based on BSD-3-Clause terms with an added clause: you may not alter, remove, obscure or replace any "Open WebUI" branding in any deployment or distribution. There are three exceptions: deployments with 50 or fewer end users in any rolling 30-day period, specific written permission from the copyright holder, or an enterprise license that permits it. Code created before a specific commit stays under its earlier BSD-3-Clause license, as listed in the LICENSE_HISTORY file. Because of the branding clause, this is not an OSI-approved license.
+**License reality.** Open WebUI is under the Open WebUI License. Its terms follow the BSD-3-Clause structure with an added clause: you may not alter, remove, obscure or replace any "Open WebUI" branding in any deployment or distribution. There are three exceptions: deployments with 50 or fewer end users in any rolling 30-day period, specific written permission from the copyright holder, or an enterprise license that permits it. Code created before specific commits stays under its earlier MIT or BSD-3-Clause-style terms, as listed in the [LICENSE_HISTORY file](https://github.com/open-webui/open-webui/blob/main/LICENSE_HISTORY). Because of the branding clause, this is not an OSI-approved license.
 
 In practice: running Open WebUI internally with its branding intact is allowed at any size. White-labeling it as "Acme AI" for 2,000 employees, or for customers, requires an enterprise license or permission. This is a plain-language summary, not legal advice. Read the [license](https://github.com/open-webui/open-webui/blob/main/LICENSE) with counsel.
+
+**What the Open WebUI enterprise license adds.** According to the [Open WebUI enterprise page](https://docs.openwebui.com/enterprise/), the enterprise license covers white-labeling, rebranding and changes to the original branding, production use of enterprise-only tools such as Terminals and Tether, and dedicated support options. No price is published: you contact enterprise sales with your expected number of end users. If you keep the branding and do not need those tools, you do not need it.
 
 **Compliance.** Open WebUI stores conversations, which may contain personal data, health information or client confidences. HIPAA, SOC 2 and GDPR controls fall on your deployment: encryption, access control, audit logging, retention and deletion, data subject requests, and agreements with every model provider in the list. Under the [EU AI Act](/blog/eu-ai-act-engineering-impact), a general-purpose internal assistant is usually lower risk, but specific uses built on it may not be.
 
@@ -119,13 +129,13 @@ If you want a permissive license so you can rebrand freely, LibreChat or Anythin
 - **When retrieval quality is critical.** Built-in knowledge bases are fine for convenience. For regulated answers you need tuned retrieval and [evals for retrieval](/blog/evals-for-retrieval).
 - **When nobody owns model governance.** A portal with many models and open Tools, and no owner, is a shadow AI problem with a nicer interface.
 
-## How we help
+## How Jaypore Labs helps with Open WebUI
 
 Jaypore Labs designs, hardens and integrates Open WebUI as an enterprise AI portal: SSO and SCIM, group-based model access, a model gateway, self-hosted model serving, and Tools connected to ERP, CRM and EHR systems with appropriate controls. When a chat portal is the wrong interface, we build task-specific AI-enabled software instead. To plan a rollout, [talk to a senior architect](/contact) or review our [enterprise solutions](/solutions).
 
 Have an Open WebUI use case in mind? [Get in touch](/contact) and tell us about it.
 
-## FAQ
+## Open WebUI enterprise FAQ
 
 ### Is Open WebUI production ready?
 
@@ -135,13 +145,17 @@ Yes, for internal use, if you deploy it properly. Use Postgres and Redis instead
 
 Yes, you can use it commercially. The license adds one key condition: you may not remove or change the Open WebUI branding unless you have 50 or fewer end users in a rolling 30-day period, written permission, or an enterprise license.
 
+### How much does an Open WebUI enterprise license cost?
+
+Open WebUI does not publish enterprise pricing. Its enterprise page asks for a work email and your expected number of end users, and sales quotes from there. You only need the license to rebrand above 50 users, to use enterprise-only tools in production, or for dedicated support.
+
 ### Is Open WebUI open source?
 
-The source is public and the license is based on BSD-3-Clause, but the branding-preservation clause means it is not an OSI-approved open source license. Older code remains under its original BSD-3-Clause terms.
+The source is public and the license is based on BSD-3-Clause, but the branding-preservation clause means it is not an OSI-approved open source license. Older code remains under its original MIT or BSD-3-Clause-style terms.
 
 ### Can Open WebUI run fully offline?
 
-Yes. It is designed to run without internet access when connected to local models through Ollama or another self-hosted, OpenAI-compatible server. You also need to disable features that reach outside, such as web search and model downloads.
+Yes. It is designed to run without internet access when connected to local models through Ollama or another self-hosted, OpenAI-compatible server. Set `OFFLINE_MODE` to stop update checks and model downloads, download the embedding model first, and disable features that still reach outside, such as web search.
 
 ### Open WebUI vs LibreChat: which is better for enterprise?
 

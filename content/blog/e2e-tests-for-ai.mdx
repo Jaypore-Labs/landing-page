@@ -2,78 +2,135 @@
 title: "AI end-to-end testing: scope, flaky tests, and survival"
 description: "How to run end-to-end tests for AI workflows without a flaky suite: thin slices, outcome-based assertions, and fast triage when a test fails."
 date: "2026-04-23"
-updated: "2026-11-27"
+updated: "2026-12-26"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["Testing", "AI Engineering", "Engineering", "Testing for AI", "E2E"]
+takeaways:
+  - "AI end-to-end testing runs a whole user flow, real model calls included, and checks the final state of the system rather than the exact wording."
+  - "Unit evals score one model call on a dataset. End-to-end tests prove the wired-up product works: UI, database, queue, tools and model together."
+  - "Keep the suite thin, assert on outcomes, run several trials for agent steps, and quarantine flaky tests quickly instead of retrying them into silence."
+  - "Pin model versions and record traces. Temperature 0 won't make output deterministic, and newer Claude models reject non-default temperature values."
 ---
 
-A team's e2e test suite for an AI workflow grew to 80 tests. It took 45 minutes to run. Half the tests flaked occasionally. The team stopped trusting the suite. Then the suite stopped catching anything because failures were assumed to be flake.
+AI end-to-end testing means running a complete user flow through the real product, model calls included, and checking the outcome a user cares about: the record that got created, the email that got queued, the action the agent took. It differs from unit evals, which score a single model call against a dataset in isolation, because an end-to-end test checks that the UI, database, queue, tools and model work together, and it asserts on final state rather than exact wording.
 
-E2E tests for AI are expensive and brittle. The discipline is using them sparingly and designing them for survival.
+That makes end-to-end tests the most expensive and most brittle layer you have. The common failure mode is a suite that grows one test per feature until it's slow, a share of runs flake, the team stops trusting red builds, and real failures get dismissed as noise. The discipline is to use them sparingly and design them to survive.
 
-## The thin-slice pattern
+## AI end-to-end tests vs unit evals
 
-E2E coverage is the smallest possible:
+The two get confused because both run the model. They answer different questions.
 
-- One test per critical user-flow.
-- 10-20 e2e tests for most products.
-- Each one tests the entire flow end-to-end.
+| | Unit evals | AI end-to-end tests |
+| --- | --- | --- |
+| What runs | One prompt or model call, often with fixed inputs | The full flow: UI or API, database, queue, tools, model |
+| What it checks | Output quality on a dataset, scored by code, a model or a person | That the user's goal was met in the real system |
+| How often | On every prompt or model change | Nightly and before release |
+| Typical size | A dataset of many cases | A handful per critical user flow |
+| What a failure means | The model or prompt regressed | Something in the wiring, data or model broke the flow |
 
-Most coverage lives in lower layers (unit, integration, eval). E2E catches what the layered tests can't.
+Anthropic's engineering guide to [evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) draws the distinction that matters most here. It separates the transcript, "the complete record of a trial, including outputs, tool calls, reasoning, intermediate results," from the outcome, "the final state in the environment at the end of the trial." In its flight-booking example, the agent saying the flight is booked is not the test. The test is whether a reservation exists in the database. End-to-end tests should grade outcomes the same way.
 
-## Reviewer ritual
+For the dataset side, see [building your first eval set](/blog/building-your-first-eval-set) and [evals for agents](/blog/evals-for-agents).
 
-PR review:
+## Keep AI end-to-end suites thin: one test per critical flow
 
-- E2E flake rate is acceptable.
-- New e2e tests justified (most testing belongs lower).
-- Failed e2e tests investigated, not retried.
+End-to-end coverage should be the smallest set that protects the flows you can't afford to break:
 
-## A real test
+- One test per critical user flow.
+- Our rule of thumb: 10 to 20 end-to-end tests covers most products.
+- Each one exercises the entire flow, from the user's action to the final stored state.
 
-A team's e2e test for a customer-onboarding agent:
+Most coverage lives in lower layers (unit, integration, eval). End-to-end tests catch what the layered tests can't: a schema change that breaks the agent's tool call, a queue that drops a message, a model upgrade that changes the shape of a response. [The new test pyramid](/blog/new-test-pyramid) covers how the layers fit together.
 
-- Real user account created.
-- Real document upload.
-- Real LLM agent run.
-- Assertions on final state.
-- Cleanup at end.
+## Assert on outcomes, not wording
 
-Run nightly + pre-release. Not on every PR (too slow, too costly).
+Model output varies between runs, so exact-text assertions are the fastest route to a flaky suite. Assert on things that should hold every time:
 
-## Coverage
+- **Final state.** The row exists, the status changed, the ticket was assigned to the right queue.
+- **Structure.** The response parses as JSON and has the required fields.
+- **Required facts.** The summary contains the account number and the refund amount.
+- **Actions taken.** The agent called the right tool with the right arguments, and didn't call the ones it shouldn't.
 
-What e2e covers:
+Tools already support this. [promptfoo's assertion types](https://www.promptfoo.dev/docs/configuration/expected-outputs/) include deterministic checks such as `is-json`, `contains-json` and `javascript`, trajectory checks such as `trajectory:tool-used` and `trajectory:tool-sequence`, and model-graded checks such as `llm-rubric`. Use code-based checks wherever you can. The Anthropic guide describes them as fast, cheap and reproducible, while model-based graders are non-deterministic and need calibration against human judgment. When you do need a model grader, [calibrate your judge](/blog/calibrating-your-judge) first.
 
-- Critical user-flows.
-- Cross-system integration (DB, queue, LLM, frontend).
+## Handling nondeterminism and flaky AI tests
+
+Three sources of flake are specific to AI flows: the model's own variability, provider-side changes, and state left over between runs.
+
+**Don't expect temperature 0 to save you.** Anthropic's [glossary](https://platform.claude.com/docs/en/about-claude/glossary) states that "even with temperature set to 0, the results will not be fully deterministic." Its [deprecations page](https://platform.claude.com/docs/en/about-claude/model-deprecations) also lists `temperature`, `top_p` and `top_k` as removed in API version 2026-10-21, and says earlier API versions reject non-default values on Claude 4.7 and later models. Pin the model version, and write assertions that tolerate variation.
+
+**Run more than one trial for agent steps.** The Anthropic guide defines pass@k (at least one of k attempts succeeds) and pass^k (all k succeed). For a flow a customer depends on, pass^k is the honest number: its own example shows a 75% per-trial success rate falling to roughly 42% when all three trials must pass.
+
+**Isolate every run.** The same guide recommends starting each trial from a clean environment, because shared leftovers "cause correlated failures due to infrastructure flakiness rather than agent performance." Create the test account, run the flow, and clean up, every time.
+
+**Label flakes, then quarantine them.** [Playwright's retries](https://playwright.dev/docs/test-retries) classify a test as flaky when it "failed on the first run, but passed when retried," which turns flake into a number you can track instead of a feeling. Martin Fowler's essay on [non-deterministic tests](https://martinfowler.com/articles/nonDeterminism.html) calls them "a virulent infection that can completely ruin your entire test suite" and recommends moving them to a quarantined suite, with a limit on how long they stay there.
+
+**Capture the evidence on failure.** Playwright's [trace viewer](https://playwright.dev/docs/trace-viewer) recommends recording traces on the first retry of a failed test in CI. Do the same for the AI side: log the prompt, the model version, the response and the tool calls for every failing run, so triage takes minutes instead of reruns. Our guide to [flaky test triage](/blog/qa-flaky-test-triage) goes deeper.
+
+## Anatomy of an AI end-to-end test
+
+An example end-to-end test for a customer-onboarding agent:
+
+- Create a real test user account.
+- Upload a real, sanitized document.
+- Let the real LLM agent run against it.
+- Assert on final state: the extracted fields are stored, the account status moved to "onboarded", the welcome email is queued.
+- Clean up the account and its data at the end.
+
+Run it nightly and before each release. Not on every PR: it's too slow and too costly for that.
+
+## Tools for AI end-to-end testing
+
+You don't need a special platform. Most teams combine three kinds of tool:
+
+- **A browser or API driver** for the user's side of the flow. Playwright is the common choice, and its retries and traces cover the flake-tracking practices above.
+- **An assertion and eval runner** for the model's side. promptfoo handles structured, trajectory and model-graded assertions in one config.
+- **Tracing** of every model and tool call, so a failed run can be read end to end without rerunning it.
+
+Lower layers should mostly use recorded or mocked model responses; see [mocking LLMs in tests](/blog/mock-llms-in-tests). Keep live model calls for the end-to-end layer, where catching provider and model drift is the point.
+
+## Reviewing AI end-to-end tests in pull requests
+
+In PR review, check that:
+
+- The end-to-end flake rate is within the team's agreed limit.
+- Any new end-to-end test is justified, since most testing belongs lower.
+- Failed end-to-end tests were investigated, not retried until green.
+
+## What AI end-to-end tests should and shouldn't cover
+
+What end-to-end tests cover:
+
+- Critical user flows.
+- Cross-system integration (database, queue, LLM, frontend).
 - Real-data scenarios (sanitized production samples).
 
-What e2e doesn't cover:
+What end-to-end tests don't cover:
 
 - Most behaviors (lower layers).
-- Edge cases (use unit/integration).
-- Performance regressions (use perf tests).
+- Edge cases (use unit and integration tests).
+- Performance regressions (use performance tests).
 
-## Maintenance
+## Maintaining an AI end-to-end suite
 
-E2E maintenance:
+- Review the suite quarterly.
+- Retire stale tests.
+- Investigate and fix flaky tests, or retire them.
+- Add a new test when an incident exposes a user-flow gap.
+- Re-run the full suite when you change model versions, and expect to update assertions that were tied to the old model's behavior.
 
-- Quarterly review.
-- Stale tests retire.
-- Flaky tests investigate-and-fix or retire.
-- New tests added when a user-flow gap is exposed by an incident.
+## AI end-to-end testing anti-patterns we avoid
 
-## What we won't ship
+**Broad end-to-end coverage.** Lower layers are cheaper and more reliable.
 
-**Broad e2e coverage.** Lower layers are cheaper and more reliable.
+**End-to-end tests without flake-rate metrics.** If you can't see the flake rate, you can't tell flake from a real regression.
 
-**E2E tests** without flake-rate metrics.
+**Skipping investigation** of end-to-end failures.
 
-**Skipping investigation** of e2e failures.
+**Exact-text assertions** on model output.
 
-**E2E tests** that test the same thing as integration tests.
+**End-to-end tests** that test the same thing as integration tests.
 
 ## FAQ
 
@@ -81,9 +138,13 @@ E2E maintenance:
 
 It means running the whole user flow, model calls included, the way a real user would, and checking the outcome instead of the exact wording. Because model output varies, assertions check structure, required facts and the actions taken, not exact text.
 
+### How is AI end-to-end testing different from unit evals?
+
+A unit eval scores one model call or prompt against a dataset. An end-to-end test runs the full product, including the database, tools and UI, and checks that the user's goal was met in the real system.
+
 ### How do you reduce flaky test triage in AI end-to-end tests?
 
-Keep the suite thin: a few critical user flows, not one test per feature. Pin model versions and set temperature to 0 where you can. Assert on structure and outcomes rather than exact wording. Record each failure's prompt, response and trace so triage takes minutes instead of reruns. Quarantine a flaky test straight away instead of letting the team learn to ignore red builds.
+Keep the suite thin: a few critical user flows, not one test per feature. Pin model versions, and don't rely on temperature 0 for determinism. Assert on structure and outcomes rather than exact wording. Record each failure's prompt, response and trace so triage takes minutes instead of reruns. Quarantine a flaky test straight away instead of letting the team learn to ignore red builds.
 
 ### Should AI end-to-end tests call the real model?
 
@@ -93,14 +154,14 @@ A few should, so you catch drift and provider changes. Most layers below them sh
 
 Usually a handful per critical user flow. If the suite takes long enough that people stop waiting for it, it's too big.
 
-## Close
+## When AI end-to-end tests earn their cost
 
-E2E tests for AI workflows are expensive and brittle. Use them sparingly. Design them for the user-flow that matters. Maintain them ruthlessly. The team's confidence comes from the layered tests; e2e is the final check.
+End-to-end tests for AI workflows are expensive and brittle. Use them sparingly. Design them for the user flows that matter, grade the outcome rather than the wording, and maintain them ruthlessly. The team's confidence comes from the layered tests; end-to-end is the final check.
 
 ## Related reading
 
-- [Integration tests for AI features](/blog/integration-tests-for-ai) — companion layer.
-- [The new test pyramid](/blog/new-test-pyramid) — surrounding pattern.
+- [Integration tests for AI features](/blog/integration-tests-for-ai): the companion layer.
+- [The new test pyramid](/blog/new-test-pyramid): the surrounding pattern.
 
 ---
 
