@@ -5,6 +5,7 @@ date: "2026-04-28"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["LLM", "Engineering", "Predictable Output", "Contracts"]
+index: false
 ---
 
 A team I spent two days helping last year had shipped an LLM-powered feature that worked 92% of the time and broke production code the other 8%. The 8% wasn't random failure; it was the model occasionally returning JSON with a trailing comma, or an extra field, or a value type that didn't match what the downstream code expected. The team's downstream code didn't tolerate any variance. Each variance was a paged incident.

@@ -5,6 +5,7 @@ date: "2026-04-28"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["LLM", "Structured Output", "Engineering", "Predictable Output", "Schemas"]
+index: false
 ---
 
 A team I spent two days helping last quarter shipped a feature using "JSON mode" and assumed it gave them structured output. The model dutifully returned JSON. The JSON's *structure* varied wildly: sometimes an array of objects, sometimes a single object, sometimes a nested wrapper with a `result` key, occasionally an object with a `data` key whose value was a stringified JSON they had to parse twice. The downstream code broke on every variant.

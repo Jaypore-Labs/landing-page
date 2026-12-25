@@ -5,6 +5,7 @@ date: "2026-04-28"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["LLM", "Idempotency", "Engineering", "Predictable Output", "Reliability"]
+index: false
 ---
 
 A team's customer-email-generation feature shipped with retry-on-network-failure. The first incident was an unrelated timeout that didn't actually fail upstream. The retry succeeded; the original call had also succeeded. The customer received two emails.
