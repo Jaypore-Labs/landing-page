@@ -1,0 +1,140 @@
+---
+title: "Best AI model for coding in December 2026: pick by job, not rank"
+description: "The best AI model for coding in late December 2026, job by job: agentic work, code review, quick edits and bulk changes, with prices and cost per solved task."
+date: "2026-12-25"
+author: "Yash Shah"
+category: "Engineering"
+tags: ["AI Engineering", "Coding Agents", "Benchmarks", "LLM", "Cost Optimization"]
+---
+
+Two credible sources ran the same coding benchmark this month and named different winners. On Terminal-Bench 4.1, [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1) puts GPT-6.3 Astra first with 71.7% and Claude Opus 5.6 second with 67.2%. [Anthropic's system card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) has Opus 5.6 at 73.0% and quotes OpenAI's own figure of 67.3% for Astra.
+
+Both can be right. They used different setups, and the setup moves the score as much as the model does.
+
+So here is the short answer, as of 25 December 2026. For multi-file agent work, start with **Claude Opus 5.6** and test **GPT-6.3 Astra** against it. For everyday coding on a budget, use **Claude Sonnet 5.6** or **GPT-6.2 Sol**. For code review, trial **GPT-6.3 Astra** first. For cheap bulk changes, look at **DeepSeek V4.1 Flash** if your data rules allow it. The rest of this piece explains why, and how to check it on your own code.
+
+## The current models, with dates and prices
+
+Five of these nine models or updates shipped in December. Any comparison older than a few weeks is describing a different market.
+
+| Model | Released | Input / output per 1M tokens |
+| --- | --- | --- |
+| GPT-6.3 Astra | 11 Dec 2026 | $8 / $40 |
+| Claude Opus 5.6 | 21 Dec 2026 | $4 / $20 |
+| Claude Fable 5.2 | 9 Nov 2026 | $8 / $40 |
+| Gemini 4 Neon | 18 Nov 2026 | $3 / $15 |
+| Claude Sonnet 5.6 | 21 Dec 2026 | $2 / $10 |
+| GPT-6.2 Sol | 17 Nov 2026 | $2 / $10 |
+| Gemini Helium | 18 Dec 2026 | $1.50 / $7.50 |
+| DeepSeek V4.1 Flash (1214) | 14 Dec 2026 | $0.30 / $1.20, half off-peak |
+| Claude Haiku 5.5 | 7 Oct 2026 | $0.10 / $0.50, more above 100K-token prompts |
+
+These are list prices from [OpenAI](https://developers.openai.com/api/docs/pricing), [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), [Google](https://aistudio.google.com/docs/pricing) and [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), read on 25 December. OpenAI also charges more once a prompt passes 272,000 tokens, which long agent sessions can reach.
+
+## What the coding benchmarks say today
+
+Vals runs every model through the same minimal agent, on 66 tasks, three times each. That makes it the fairest like-for-like comparison we found.
+
+<BarChart
+  title="Terminal-Bench 4.1, same agent for every model"
+  data="GPT-6.3 Astra*::71.7 | Claude Opus 5.6*::67.2 | Claude Fable 5.2::66.2 | Gemini 4 Neon::63.6 | Claude Sonnet 5.6::62.6 | GPT-6.2 Sol::58.1 | Gemini Helium::47 | DeepSeek V4.1 Flash::45 | Claude Haiku 5.5::35.9"
+  format="pct"
+  caption="Share of tasks solved, mean of three runs. Selected models; the full table has 50 rows."
+  source="Vals AI, updated 22 December 2026"
+/>
+
+Astra's lead over Opus 5.6 is 4.5 points. Across 198 attempts each, that is a difference of nine. It's too thin a margin to base a company standard on.
+
+The other benchmark worth reading is FrontierCode 2.0, built by Cognition from real pull requests. It asks whether a patch is ready to merge, so it checks scope, tests and style as well as function. In the table Anthropic published, Opus 5.6 scores 57.6%, Sonnet 5.6 scores 52.1%, Gemini 4 Neon 46.2% and GPT-6.3 Astra 44.1%. Treat that as a vendor's table: Anthropic says other developers' scores come from the developer or the benchmark's operator, and setups may differ.
+
+OpenAI has its own favourable evidence. Its [Astra launch post](https://openai.com/index/introducing-gpt-6-3-astra/) reports 89.6% on a code migration benchmark, ahead of Claude Fable 5.2 at 85.8%. Opus 5.6 hadn't shipped yet, so it isn't in that comparison.
+
+## Why SWE-bench no longer settles the argument
+
+Most "AI model coding benchmark" pages still lead with SWE-bench. The idea is sound: give a model a real repository and a real issue, then run hidden tests on its patch. The problem is that the tasks are public and some of the tests are wrong.
+
+- **SWE-bench Verified** has 500 Python tasks. OpenAI [stopped reporting it in February](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) after finding flawed tests in 59.4% of the 138 problems it audited. Epoch AI's [September review](https://epoch.ai/benchmarks/swe-bench-verified/review) gives it the verdict "Flawed".
+- **SWE-bench Pro** was the suggested replacement. In July, OpenAI [estimated that about 30% of its tasks were broken](https://openai.com/index/separating-signal-from-noise-coding-evaluations) and withdrew its recommendation.
+- **SWE-bench Pro V2** arrived in September with [89 invalid tasks removed](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) and web tools disabled. Its top score is already 98%, which leaves little room to separate the best models.
+
+Anthropic has now retired SWE-bench from its reporting too, citing contamination and memorisation. Newer tests aren't immune. The same system card says full solutions to 12 of the 66 Terminal-Bench tasks turned up in Anthropic's training data, though it estimates the effect on scores at about one point or less.
+
+Use public coding benchmarks to build a shortlist of three. Don't use them to pick the winner.
+
+## The cheapest token is not the cheapest task
+
+Claude Haiku 5.5 has the lowest token price in our table, at a fortieth of the Opus 5.6 rate for short prompts. On Terminal-Bench 4.1 it cost *more* per attempt: $3.12 against $2.56. It also solved about half as many tasks. A weaker model on hard work takes more steps, reads more context and fails more often.
+
+Divide cost per attempt by success rate and you get a more useful number.
+
+<BarChart
+  title="Cost per solved task, in US dollars"
+  data="DeepSeek V4.1 Flash::1.51 | GPT-6.2 Sol*::1.95 | Claude Sonnet 5.6*::2.95 | Claude Opus 5.6*::3.81 | GPT-6.3 Astra::7.71 | Claude Haiku 5.5::8.7 | Claude Fable 5.2::22.01"
+  format="usd"
+  caption="Our arithmetic: average cost per attempt divided by share of attempts solved. It leaves out the engineer time spent on failures."
+  source="Vals AI Terminal-Bench 4.1 data, 22 December 2026"
+/>
+
+This is why our first pick for agent work is Opus 5.6 and not the model at the top of the chart. It gives up 4.5 points to Astra at about half the cost per solved task. The trade can reverse. If every failed attempt wastes an engineer's hour at $100, those 4.5 points are worth about $4.50 per attempt, more than the $2.97 extra that Astra costs.
+
+Haiku isn't a bad model. It's the wrong tool for four-hour engineering problems, and a sensible one for small, well-defined jobs. We made the broader case in [small models are underrated](/blog/small-models-are-underrated).
+
+## Which model for which coding job
+
+**Agentic, multi-file work.** Start with Claude Opus 5.6 and keep GPT-6.3 Astra as the challenger. One thing to test if you write security or cryptography code: Anthropic's safeguards can pass flagged requests to an older model. In its Terminal-Bench run, that happened on 15.2% of Opus 5.6 requests. On FrontierCode, which uses ordinary pull requests, no requests were blocked.
+
+**Everyday features and fixes.** Sonnet 5.6 or GPT-6.2 Sol. They have the same list price. On the Vals run, Sonnet solved more (62.6% against 58.1%) and Sol cost less per solved task. Choose whichever fits the tool your team already uses; our [Claude Code and Codex comparison](/blog/claude-code-vs-codex) covers that decision.
+
+**Code review.** The best recent data is from [Kodus](https://kodus.io/en/best-llms-for-code-review/), which tested 22 models on 30 real pull requests. GPT-6.3 Astra found 57.6% of the known bugs at $4.21 per pull request. GPT-6.1 Sol found only 30.8%, but 92.8% of its comments were correct. Decide which failure hurts more: missed bugs, or noise that teaches engineers to ignore the bot. Two cautions apply. Kodus sells a review product, and it puts the uncertainty on recall at roughly 20 points. Opus 5.6 wasn't tested.
+
+**Quick edits.** Speed matters more than depth. Gemini Helium averaged just over 8 minutes per Terminal-Bench task, against 20 for Opus 5.6 and 32 for Astra. For renames, small tests and one-file fixes, use a fast model and escalate when it fails.
+
+**Bulk, cost-sensitive changes.** DeepSeek V4.1 Flash has the lowest cost per solved task in our chart, and JetBrains found it had the [strongest overall results](https://junie.jetbrains.com/blog/open-weight-coding-models-december-2026/) of the four open-weight models it tested this week. Those runs are still in progress. Before sending source code to DeepSeek's hosted API, get a decision from security and legal on data residency. Open weights give you the option of running it inside your own environment, which is a serious operations commitment for a model with 763 billion parameters.
+
+You don't have to choose just one. A [routing layer](/blog/multi-model-routing) that sends each job to the cheapest model that passes is usually better than a company-wide standard.
+
+## Your repository is the benchmark that matters
+
+The agent around the model matters too. In [Vals' harness comparison](https://www.vals.ai/benchmarks/harness-benchmark), the same model cost up to 2.4 times as much per test depending on which coding tool ran it. No public leaderboard knows your tool, your conventions or your test suite.
+
+A useful test takes a few days to set up:
+
+<Flow
+  title="A fair head-to-head on your own code"
+  steps="Collect::Pick 30 merged changes from the last 60 days, across bug fixes, features and refactors. | Rewind::Check out the commit before each one and hide the real fix and its tests. | Run::Give three models the same ticket, tool, permissions and spending cap. Run each three times. | Judge*::Run the hidden tests, then have a reviewer mark each patch as merge or reject without seeing the model name. | Decide::Compare cost per accepted change, including review minutes."
+  caption="Recent changes matter: older public code may already be in a model's training data."
+/>
+
+**Know how much noise to expect.** Thirty tasks run three times gives 90 attempts. At a 50% pass rate, the standard error is about 5 points even if you treat every attempt as independent. Our rule: ignore any gap under 15 points and choose on cost, speed and contract terms instead.
+
+**Check the reasoning effort setting.** On FrontierCode, Opus 5.6 cost $1.28 per task at low effort and $12.68 at maximum, while its score stayed between 55.7% and 57.6%, [by Anthropic's account](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card). Test the default and one step lower before you pay for the top setting.
+
+**Pin the version and keep the test.** Record the exact model ID, as we describe in [pinning model versions](/blog/pinning-model-versions), and rerun the set when a new release lands. On this month's evidence, that will be soon.
+
+<KeyLine>The best coding model is the one with the lowest cost per accepted change in your repository. Everything else is a shortlist.</KeyLine>
+
+## FAQ
+
+### What is the best AI model for coding right now?
+
+As of 25 December 2026, GPT-6.3 Astra leads the independent Vals AI run of Terminal-Bench 4.1, and Claude Opus 5.6 is a close second at about half the cost per solved task. We'd start with Opus 5.6 for agent work and test Astra against it.
+
+### Which AI coding benchmark should I trust?
+
+Prefer benchmarks run by someone other than the model vendor, with the same agent for every model and the cost published. Terminal-Bench 4.1 on Vals AI meets that bar. FrontierCode 2.0 is the better guide to whether code is ready to merge. Ignore SWE-bench Verified for new models.
+
+### How often should we re-evaluate?
+
+Rerun your own test when a vendor you use ships a new version, and at least once a quarter. Switch only when the gain is larger than the noise in your test.
+
+Running that comparison, and building the routing and review controls around it, is part of our [engineering and AI enablement services](/services). Teams with strict rules on where source code can go, such as those in [financial services](/industries/financial-services), should settle that question before they shortlist any model.
+
+## Related reading
+
+- [Claude Code vs. Codex: which to reach for](/blog/claude-code-vs-codex)
+- [Building your first eval set from scratch](/blog/building-your-first-eval-set)
+- [AI inference: why tokens got cheap and your AI bill didn't](/blog/ai-inference-explained)
+
+---
+
+**Choosing a coding model for a whole engineering organisation?** Jaypore Labs builds the evaluation set from your own repositories, runs the head-to-head, and sets up the routing and governance around the result. [Talk to a senior architect](/contact).
