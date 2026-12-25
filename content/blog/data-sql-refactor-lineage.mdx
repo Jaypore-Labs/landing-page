@@ -1,5 +1,5 @@
 ---
-title: "Data: SQL refactors and lineage maps"
+title: "Claude Code for SQL refactoring and data lineage"
 description: "SQL refactors are archaeology. AI-assisted lineage maps make the dig fast — the analytics engineer keeps the judgment."
 date: "2026-04-27"
 author: "Yash Shah"
@@ -19,7 +19,7 @@ The AI helps:
 
 - Reads the query history (filtered to recent activity).
 - Maps every read of each candidate column or table.
-- Categorises consumers (dashboards, downstream pipelines, ad-hoc queries, retired things).
+- Categorizes consumers (dashboards, downstream pipelines, ad-hoc queries, retired things).
 - Surfaces ownership where available.
 
 The output: for each candidate cleanup target, a list of consumers, owners, and impact assessment.
@@ -51,7 +51,7 @@ Common refactor patterns:
 
 **Deprecated column removal.** What the original engineer wanted to do four years ago. The AI confirms no recent reads, drafts the deprecation comms (Slack messages, dashboard annotations), generates the removal script. The engineer reviews and ships.
 
-**Schema modernisation.** Moving from a legacy schema to a current pattern (e.g., Type 1 SCDs to Type 2). Bigger refactor; same pattern.
+**Schema modernization.** Moving from a legacy schema to a current pattern (e.g., Type 1 SCDs to Type 2). Bigger refactor; same pattern.
 
 ## Reviewer loop
 
@@ -101,7 +101,7 @@ Senior judgment. The AI handles the cataloguing, drafting, and routine work.
 
 **AI-generated SQL** running in production without engineer review.
 
-**Refactors that depart from the warehouse's modelling conventions** without architect review.
+**Refactors that depart from the warehouse's modeling conventions** without architect review.
 
 ## How to start
 
@@ -119,4 +119,4 @@ SQL refactors with Claude Code are archaeology compressed. The lineage emerges i
 
 ---
 
-*We build AI-enabled software and help businesses put AI to work. If you're modernising data warehouse work, we'd love to hear about it. [Get in touch.](/contact)*
+*We build AI-enabled software and help businesses put AI to work. If you're modernizing data warehouse work, we'd love to hear about it. [Get in touch.](/contact)*

@@ -37,7 +37,7 @@ Ollama is strongest where privacy matters more than throughput. Good candidates:
 4. **Offline and edge workloads.** Field laptops, factory floor PCs or ships that have no reliable connection.
 5. **Local embeddings for RAG.** Generating embeddings on your own hardware for a document index, so content stays inside the network.
 6. **CI and test fixtures.** A small model in a container gives integration tests a deterministic-enough local endpoint without paying for API calls.
-7. **Batch jobs with relaxed deadlines.** Overnight classification or summarisation where a few requests at a time is enough.
+7. **Batch jobs with relaxed deadlines.** Overnight classification or summarization where a few requests at a time is enough.
 
 Small models do more of this work than most teams expect. We make that case in [small models are underrated](/blog/small-models-are-underrated).
 
@@ -45,11 +45,11 @@ Small models do more of this work than most teams expect. We make that case in [
 
 ### Healthcare
 
-A clinical documentation team can summarise de-identified notes or draft discharge instructions on a workstation inside the hospital network, with no data leaving the building. Ollama alone does not make a workflow HIPAA compliant, so treat it as one component of a controlled environment. See our [healthcare work](/industries/healthcare) and our notes on [HIPAA and AI](/blog/hipaa-and-ai).
+A clinical documentation team can summarize de-identified notes or draft discharge instructions on a workstation inside the hospital network, with no data leaving the building. Ollama alone does not make a workflow HIPAA compliant, so treat it as one component of a controlled environment. See our [healthcare work](/industries/healthcare) and our notes on [HIPAA and AI](/blog/hipaa-and-ai).
 
 ### Financial services
 
-Analysts can run a local model to extract fields from internal research or summarise call transcripts that cannot go to an external API under current policy. It is also a practical sandbox for model risk teams who need to test open models before approval. More on our [financial services work](/industries/financial-services).
+Analysts can run a local model to extract fields from internal research or summarize call transcripts that cannot go to an external API under current policy. It is also a practical sandbox for model risk teams who need to test open models before approval. More on our [financial services work](/industries/financial-services).
 
 ### Insurance
 
@@ -61,11 +61,11 @@ A maintenance technician on a plant floor PC can query equipment manuals and pas
 
 ### Legal
 
-Firms can review and summarise privileged documents on machines they control, which simplifies conversations about confidentiality with clients. Pair it with a retrieval layer for clause lookup and citation. See [legal](/industries/legal).
+Firms can review and summarize privileged documents on machines they control, which simplifies conversations about confidentiality with clients. Pair it with a retrieval layer for clause lookup and citation. See [legal](/industries/legal).
 
 ### Education and research
 
-Research groups can run open models on lab workstations for literature triage and data labelling, and reproduce results by pinning a model version in a Modelfile. See [education and research](/industries/education-research).
+Research groups can run open models on lab workstations for literature triage and data labeling, and reproduce results by pinning a model version in a Modelfile. See [education and research](/industries/education-research).
 
 ## Reference architecture for production
 
@@ -96,7 +96,7 @@ For a shared internal deployment, put Ollama behind a gateway and never expose i
 - **Model supply chain.** Pre-pull approved models into an internal mirror or image. Production nodes should not pull from the internet. Route any outbound pulls through `HTTPS_PROXY`.
 - **GPU sizing.** The model, quantisation and context length must fit in VRAM. Concurrent model loads need all models to fit at once. Start with one model per node and measure.
 - **Data residency.** In local-only mode, prompts and outputs stay on your hardware. Disable cloud features to keep it that way.
-- **Scaling.** Ollama queues requests and returns a 503 when the queue is full. `OLLAMA_NUM_PARALLEL`, `OLLAMA_MAX_LOADED_MODELS` and `OLLAMA_MAX_QUEUE` tune behaviour. Beyond that, scale by adding nodes behind a load balancer.
+- **Scaling.** Ollama queues requests and returns a 503 when the queue is full. `OLLAMA_NUM_PARALLEL`, `OLLAMA_MAX_LOADED_MODELS` and `OLLAMA_MAX_QUEUE` tune behavior. Beyond that, scale by adding nodes behind a load balancer.
 - **Observability.** Log at the gateway: user, model, token counts, latency and status. Ollama's own logs are for debugging, not audit. Set latency targets early; our [AI latency budgets](/blog/ai-latency-budgets) piece explains how.
 
 ## Security, compliance and licensing
@@ -107,7 +107,7 @@ The key fact for security reviews: the local API at port 11434 has no built-in a
 
 For HIPAA, SOC 2 and GDPR, Ollama is a component, not a compliant service. What you must add yourself:
 
-- Authentication, authorisation and per-user audit logging at the gateway.
+- Authentication, authorization and per-user audit logging at the gateway.
 - Encryption in transit (TLS at the proxy) and at rest for any stored prompts or outputs.
 - An approved model list and a controlled update process for both Ollama and models.
 - Retention rules for logs that contain prompt content.
@@ -136,7 +136,7 @@ For HIPAA, SOC 2 and GDPR, Ollama is a component, not a compliant service. What 
 
 ## How we help
 
-Jaypore Labs designs, hardens and integrates Ollama into enterprise systems: gateways with SSO and audit, approved model catalogues, offline-ready images and the evaluation work to pick the right model. When Ollama is the wrong fit, we design the vLLM or hybrid serving stack, or build a custom system around your constraints. If you are planning private LLMs inside your network, [talk to a senior architect](/contact) or see our [solutions](/solutions).
+Jaypore Labs designs, hardens and integrates Ollama into enterprise systems: gateways with SSO and audit, approved model catalogs, offline-ready images and the evaluation work to pick the right model. When Ollama is the wrong fit, we design the vLLM or hybrid serving stack, or build a custom system around your constraints. If you are planning private LLMs inside your network, [talk to a senior architect](/contact) or see our [solutions](/solutions).
 
 ## FAQ
 

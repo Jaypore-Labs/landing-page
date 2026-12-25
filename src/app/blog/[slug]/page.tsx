@@ -27,8 +27,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return { title: "Post not found" };
 
   const canonical = `${siteConfig.url}/blog/${slug}`;
+  // Search results cut titles at ~60 characters. Drop the " · Jaypore Labs"
+  // suffix when it would push the article title past that.
+  const titleWithSuffix = post.title.length + ` · ${siteConfig.name}`.length;
   return {
-    title: post.title,
+    title: titleWithSuffix > 60 ? { absolute: post.title } : post.title,
     description: post.description,
     authors: [{ name: post.author }],
     keywords: post.tags,

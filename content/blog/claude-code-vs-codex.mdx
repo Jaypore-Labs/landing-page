@@ -27,7 +27,7 @@ This is what we use across teams we work with:
 | Generating release notes / changelogs in CI | Codex | Cleaner JSON output for piping |
 | Debugging across services with traces | Claude Code | MCP integrations slightly more mature today |
 | Quick scripts and one-shot commands | Either | Both fine; speed matters more than choice |
-| Pair programming on a hard problem | Claude Code | Plan-first behaviour matches deep-work pattern |
+| Pair programming on a hard problem | Claude Code | Plan-first behavior matches deep-work pattern |
 | Codebase Q&amp;A ("where is X defined?") | Either | Either with project context performs well |
 | Production agent runtime with managed agents | Both have offerings | Pick the platform your team is already using |
 
@@ -47,11 +47,11 @@ If your team is greenfield, the choice is taste-based. Try both for a week.
 
 **2. Where does the team live during the day?**
 
-Some engineers spend the day in their editor (VS Code, JetBrains) and want suggestions inline. Codex's editor extensions are excellent. Claude Code has IDE integration too, but its centre of gravity is the CLI.
+Some engineers spend the day in their editor (VS Code, JetBrains) and want suggestions inline. Codex's editor extensions are excellent. Claude Code has IDE integration too, but its center of gravity is the CLI.
 
 Some engineers spend the day in the terminal — tmux, vim, separate windows for diffs and tests. Claude Code's CLI is designed for that workflow. The chat-meets-shell ergonomics are mature.
 
-Match the tool's centre of gravity to where your engineers already are. Forcing a CLI-first tool on an editor-first engineer (or vice versa) produces friction the model can't fix.
+Match the tool's center of gravity to where your engineers already are. Forcing a CLI-first tool on an editor-first engineer (or vice versa) produces friction the model can't fix.
 
 **3. What's the highest-leverage task you'd hand to the tool first?**
 
@@ -75,7 +75,7 @@ Either pattern is fine. The teams that struggle are the ones that try to use bot
 
 A few things people obsess over that don't actually move the decision:
 
-**"Which is smarter."** Both are very capable. The difference at the margin is rarely the bottleneck for a real engineering task. The bottleneck is almost always context — does the tool have access to the codebase, the conventions, the constraints. Match that and both tools land in the same neighbourhood of useful.
+**"Which is smarter."** Both are very capable. The difference at the margin is rarely the bottleneck for a real engineering task. The bottleneck is almost always context — does the tool have access to the codebase, the conventions, the constraints. Match that and both tools land in the same neighborhood of useful.
 
 **"Which is cheaper."** They cost similar amounts at the same usage volume. Real-world cost differences are dominated by how much your team uses the tool, not which one it is. Neither will save your engineering budget on its own.
 
@@ -96,7 +96,7 @@ This means the right time to switch is rarely. Run side-by-side for a week, deci
 
 A team I worked with last year started on Codex because two of their senior engineers had OpenAI Plus accounts. After three months they added Claude Code because one of their projects required heavy multi-file refactor work and the team's senior who led that project felt Claude Code's plan-first loop fit that work better.
 
-They never standardised. Different engineers used different tools. Their CI used Codex (the JSON output was cleaner for their PR-review pipeline). Their IDE setup was per-engineer. Both tools' MCP servers worked against the same Supabase, Sentry, and Linear integrations.
+They never standardized. Different engineers used different tools. Their CI used Codex (the JSON output was cleaner for their PR-review pipeline). Their IDE setup was per-engineer. Both tools' MCP servers worked against the same Supabase, Sentry, and Linear integrations.
 
 Eight months in, the team's productivity is up roughly 25-30% by their own measurement. Neither tool is the cause of all of that. Both contribute. The discipline that surrounds them — `CLAUDE.md` and `CODEX.md` files, scoped MCP tokens, eval-set practices — is the rest.
 

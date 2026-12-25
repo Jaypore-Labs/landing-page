@@ -44,7 +44,7 @@ A real example from a team I worked with last year had 42 cases at week one and 
 For each case, you need:
 
 - **Input.** What the user/system sends in. Realistic, drawn from the real distribution.
-- **Expected output (or expected behaviour).** What "good" looks like. Specific.
+- **Expected output (or expected behavior).** What "good" looks like. Specific.
 - **Rationale.** Why this case matters. One sentence is enough.
 - **Difficulty tier.** Easy, medium, hard.
 - **Tags.** What dimensions does this case test? (Cohort grouping later depends on these.)
@@ -70,12 +70,12 @@ Two-engineer pair-authoring is faster than solo. One person knows the domain, on
 
 Practical pattern that works:
 
-1. Start with a list of 15-20 user requests the team has actually seen (from support tickets, sales calls, internal usage logs — sanitise PII).
+1. Start with a list of 15-20 user requests the team has actually seen (from support tickets, sales calls, internal usage logs — sanitize PII).
 2. For each one, write the expected output. Argue when you disagree; that argument is the discipline you're encoding.
 3. Once the happy-path is written, brainstorm boundary inputs. Empty input. Very long input. Adversarial input. Add 10-15 more cases.
 4. Review the set together. Drop anything that's redundant. Tighten anything that's vague.
 
-The argument step is where the eval set becomes valuable. Two engineers agreeing on what a model "should" do is a precise statement of product behaviour that didn't exist before.
+The argument step is where the eval set becomes valuable. Two engineers agreeing on what a model "should" do is a precise statement of product behavior that didn't exist before.
 
 ## Tooling
 
@@ -144,7 +144,7 @@ The team's 42 starter cases grew like this over six months:
 - **Month 1:** 42 → 65. Added 23 cases from real production logs that surprised the team.
 - **Month 2:** 65 → 110. Added 30 cases from a quarterly red-team session. 15 happy-path cases for new features that shipped.
 - **Month 3:** 110 → 175. Heavy production-mining month after a model bump revealed gaps.
-- **Month 4-6:** 175 → 380. Slower growth, more retiring. The set stabilised around the production distribution.
+- **Month 4-6:** 175 → 380. Slower growth, more retiring. The set stabilized around the production distribution.
 
 Pass rate trajectory:
 

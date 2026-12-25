@@ -32,11 +32,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const postCount = getPostsByCategory(category).length;
   const desc = `${category} — articles from Jaypore Labs Insights.`;
   return {
-    title: `${category} · Insights`,
+    title: `${category} Insights`,
     description: desc,
     alternates: { canonical: `${siteConfig.url}/category/${slug}` },
     openGraph: { ...ogDefaults,
-      title: `${category} · Insights — ${siteConfig.name}`,
+      title: `${category} Insights · ${siteConfig.name}`,
       description: desc,
       url: `${siteConfig.url}/category/${slug}`,
     },

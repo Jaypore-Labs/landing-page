@@ -1,5 +1,5 @@
 ---
-title: "Sales: discovery summariser that keeps the human"
+title: "Claude Code for sales discovery call summaries"
 description: "A discovery call deserves a real summary. AI employees produce one in 90 seconds — without flattening the conversation into bullets."
 date: "2026-04-28"
 author: "Yash Shah"
@@ -9,7 +9,7 @@ tags: ["Claude Code", "Sales AI", "AI Employees", "Discovery", "MEDDIC"]
 
 A sales VP we worked with had a problem with discovery summaries. His reps wrote them. They were inconsistent — sometimes a paragraph, sometimes three pages, sometimes nothing. The downstream effects were predictable: account executives walked into demos cold, sales engineers showed up unbriefed, leadership reviewed pipeline with stale context.
 
-The discovery summariser AI employee solves the consistency problem without losing what makes a discovery call useful — the texture, the human stuff, the things between the lines that experienced reps read by ear.
+The discovery summarizer AI employee solves the consistency problem without losing what makes a discovery call useful — the texture, the human stuff, the things between the lines that experienced reps read by ear.
 
 ## The shape of the role
 
@@ -23,18 +23,18 @@ The discovery summariser AI employee solves the consistency problem without losi
 
 **Tools.** Call transcription, CRM read/write, sales framework templates, deal-history database.
 
-**Boundaries.** Summarises and posts to CRM. Doesn't make qualification calls. Doesn't author follow-ups.
+**Boundaries.** Summarizes and posts to CRM. Doesn't make qualification calls. Doesn't author follow-ups.
 
 ## What "doesn't flatten" means
 
 The temptation with AI summaries is to extract a checklist of facts. Discovery calls aren't checklists. The real value is in:
 
-- **What the prospect emphasised** (signal of priority).
+- **What the prospect emphasized** (signal of priority).
 - **What the prospect avoided** (signal of fear or political constraint).
 - **The exact phrases the prospect used** (for use in follow-up writing).
 - **The unspoken concerns** that experienced reps notice (timing, decision-maker absence, competing initiatives).
 
-A working discovery summariser captures these. The summary has structured fields (the framework's checklist) and a free-form section that quotes specific prospect statements with timestamps.
+A working discovery summarizer captures these. The summary has structured fields (the framework's checklist) and a free-form section that quotes specific prospect statements with timestamps.
 
 The free-form section is the difference between a summary an AE can use to prep and a summary that's just data entry.
 
@@ -49,11 +49,11 @@ For teams using MEDDIC, the agent's output:
 - **Identify Pain.** What hurts. Quoted directly.
 - **Champion.** Who in the prospect's org is helping the deal move. If unclear, flagged.
 
-Plus a free-form "tone and texture" section: how the call went, what was emphasised, what was avoided, what to follow up on.
+Plus a free-form "tone and texture" section: how the call went, what was emphasized, what was avoided, what to follow up on.
 
 ## What this saves
 
-A typical AE walks into a demo with a 15-minute prep window. Half of that is reading whatever notes the SDR wrote. With the discovery summariser:
+A typical AE walks into a demo with a 15-minute prep window. Half of that is reading whatever notes the SDR wrote. With the discovery summarizer:
 
 - The AE reads a complete summary in 3 minutes.
 - The remaining 12 minutes go to actual demo prep.
@@ -98,7 +98,7 @@ Most teams roll this out across the entire org day one. The ones that ship pick 
 
 ## Close
 
-The discovery summariser is an AI employee whose job is to make every other person on the deal team better-prepared. Not by replacing the rep's ear — by capturing what the rep heard, in a form everyone else can use. The texture of the call survives. The data entry doesn't.
+The discovery summarizer is an AI employee whose job is to make every other person on the deal team better-prepared. Not by replacing the rep's ear — by capturing what the rep heard, in a form everyone else can use. The texture of the call survives. The data entry doesn't.
 
 ## Related reading
 

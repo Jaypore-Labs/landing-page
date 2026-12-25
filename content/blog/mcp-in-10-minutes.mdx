@@ -1,5 +1,5 @@
 ---
-title: "MCP in 10 minutes"
+title: "MCP explained in 10 minutes"
 description: "What MCP is, why it exists, and where it fits. The primer for engineers who haven't built one yet."
 date: "2026-04-09"
 author: "Yash Shah"
@@ -28,7 +28,7 @@ If you've ever written a JSON-RPC service, an MCP server is going to feel famili
 
 Before MCP, every AI integration was bespoke. Slack-Claude, Slack-ChatGPT, Linear-Claude, Linear-ChatGPT — the matrix grew quadratically with the number of assistants and the number of tools. Engineers writing integrations had to learn each provider's tool-use format and hand-roll the conversion.
 
-MCP standardises the boundary. One server speaks MCP. Many AI assistants can call it. The integration cost stops scaling with the number of assistants you support.
+MCP standardizes the boundary. One server speaks MCP. Many AI assistants can call it. The integration cost stops scaling with the number of assistants you support.
 
 Here's the practical effect. A team I worked with in 2023 built a Linear integration for Claude. Custom code, ~800 lines in Python. The same team in 2026 stood up an MCP-compatible Linear server: the official open-source one, zero custom code, configured by adding two lines to `~/.claude.json`. The investment is durable across providers — when they later started using the same Linear data through ChatGPT, ChatGPT also speaks MCP, so it just worked.
 
@@ -163,7 +163,7 @@ Past that, the engineering work concentrates around five things:
 4. **Observability.** Production MCP servers need structured logs, traces, and metrics, just like any production service.
 5. **Versioning.** When the server's tools change, consumers need to know. Semantic versioning applies.
 
-Each of these has its own article in this catalogue, linked below.
+Each of these has its own article in this catalog, linked below.
 
 ## Close
 

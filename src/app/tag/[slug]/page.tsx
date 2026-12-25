@@ -37,11 +37,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const postCount = getPostsByTag(tag).length;
   const desc = `Field notes from Jaypore Labs Insights tagged "${tag}".`;
   return {
-    title: `${tag} · Insights`,
+    title: `${tag} Articles and Guides`,
     description: desc,
     alternates: { canonical: `${siteConfig.url}/tag/${slug}` },
     openGraph: { ...ogDefaults,
-      title: `${tag} · Insights — ${siteConfig.name}`,
+      title: `${tag} Articles and Guides · ${siteConfig.name}`,
       description: desc,
       url: `${siteConfig.url}/tag/${slug}`,
     },

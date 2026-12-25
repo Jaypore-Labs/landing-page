@@ -31,7 +31,7 @@ When the prompt changes:
 - Review the new recordings for sanity.
 - Commit the new recordings.
 
-Without this, prompt changes silently mismatch with stale recordings. Tests pass but don't reflect new behaviour.
+Without this, prompt changes silently mismatch with stale recordings. Tests pass but don't reflect new behavior.
 
 ## Reviewer ritual
 
@@ -47,28 +47,28 @@ A team's harness:
 
 - `pytest-vcr` style: each test has a YAML recording file.
 - First run records; subsequent runs replay.
-- Recordings are sanitised (PII redacted, secrets removed).
+- Recordings are sanitized (PII redacted, secrets removed).
 - Clear separation between development tests (real calls) and CI tests (recorded).
 
 ## Limits
 
 The harness has limits:
 
-- It tests the integration layer. The actual LLM behaviour is frozen.
-- Behavioural eval still requires real calls (less frequently).
-- Recordings can drift from real behaviour over time.
+- It tests the integration layer. The actual LLM behavior is frozen.
+- Behavioral eval still requires real calls (less frequently).
+- Recordings can drift from real behavior over time.
 
-A team's strategy: integration tests use recordings (fast); behavioural eval uses real calls (slower, less frequent).
+A team's strategy: integration tests use recordings (fast); behavioral eval uses real calls (slower, less frequent).
 
 ## What we won't ship
 
 **Tests** that always call the real LLM (too slow, too flaky).
 
-**Tests** that always use recordings (miss real behavioural changes).
+**Tests** that always use recordings (miss real behavioral changes).
 
 **Recordings** that aren't reviewed when re-recorded.
 
-**Recordings with PII or secrets.** Always sanitise.
+**Recordings with PII or secrets.** Always sanitize.
 
 ## Close
 

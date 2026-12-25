@@ -1,5 +1,5 @@
 ---
-title: "QA: test-plan generation from acceptance criteria"
+title: "Claude Code for test plans from acceptance criteria"
 description: "Most test plans miss what users will actually do. AI-assisted test-plan generation produces a coverage matrix the team can argue about."
 date: "2026-04-09"
 author: "Yash Shah"
@@ -86,11 +86,11 @@ That's 25 cases drafted in 30 seconds. The QA lead would have written maybe 12. 
 The AI suggests layer for each test:
 
 - Unit tests for stateless logic.
-- Integration tests for cross-module behaviour.
+- Integration tests for cross-module behavior.
 - End-to-end tests for user-flow correctness.
 - Manual tests for visual or UX-judgment cases.
 
-The engineer or QA reviews. Some cases are hard to automate; those go to manual. Some are over-tested at multiple layers; those get rationalised.
+The engineer or QA reviews. Some cases are hard to automate; those go to manual. Some are over-tested at multiple layers; those get rationalized.
 
 ## What stays human
 
@@ -103,13 +103,13 @@ Senior QA judgment. The AI handles the cataloguing.
 
 ## What we won't ship
 
-**Auto-implementing tests** that don't actually exercise the relevant behaviour.
+**Auto-implementing tests** that don't actually exercise the relevant behavior.
 
 **Test plans without engineer or QA review.** Plans without review are theatre.
 
 **Tests for cases the team has explicitly decided not to support.** Resist scope creep.
 
-**Tests that test the AI's hallucinations** rather than real behaviour.
+**Tests that test the AI's hallucinations** rather than real behavior.
 
 ## How to start
 

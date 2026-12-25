@@ -108,9 +108,9 @@ Provider schema mode enforces a subset of JSON Schema. Some constraints aren't e
 - Cross-field invariants (`if requires_human is True then escalation_reason is not null`).
 - Numeric ranges that depend on enum values (different bounds for different categories).
 
-Pydantic and Zod can express these as validators. The provider can't always honour them at generation time. So you enforce what the provider can enforce at generation, and you enforce the rest at validation.
+Pydantic and Zod can express these as validators. The provider can't always honor them at generation time. So you enforce what the provider can enforce at generation, and you enforce the rest at validation.
 
-Provider regressions also exist. Models get bumped. Schema-mode behaviour subtly drifts. Client-side validation catches what the provider's enforcement misses, and surfaces the regression cleanly when it happens.
+Provider regressions also exist. Models get bumped. Schema-mode behavior subtly drifts. Client-side validation catches what the provider's enforcement misses, and surfaces the regression cleanly when it happens.
 
 ## Failure handling
 

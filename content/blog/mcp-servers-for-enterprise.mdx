@@ -15,7 +15,7 @@ The short verdict: read these servers, learn from them, and use a few of them in
 
 The [MCP servers repository](https://github.com/modelcontextprotocol/servers) is maintained by the MCP steering group and had 90k+ GitHub stars as of November 2026. Its licensing is in transition: new contributions are Apache-2.0, while older contributions whose authors have not agreed to relicense remain MIT. Documentation is CC-BY-4.0.
 
-The README carries a clear warning: these servers are "reference implementations" meant as "educational examples," "not as production-ready solutions." If you need a catalogue of servers, the README points to the MCP Registry instead.
+The README carries a clear warning: these servers are "reference implementations" meant as "educational examples," "not as production-ready solutions." If you need a catalog of servers, the README points to the MCP Registry instead.
 
 If MCP itself is new to you, start with our [MCP fundamentals tutorial](/blog/mcp-fundamentals-tutorial). The current reference servers are:
 
@@ -48,8 +48,8 @@ Memory, Sequential Thinking and Time are handy for experiments but rarely the bo
 2. **Developer tooling.** Give coding assistants controlled access to repos, CI logs and tickets.
 3. **Read-only data access.** Expose curated, read-only views of reporting data instead of raw database credentials.
 4. **Action tools with approval.** Create tickets, draft emails or update records, with confirmation before anything is written.
-5. **Standardised integration layer.** Build one server per system of record so every AI client in the company uses the same governed interface.
-6. **Agent testing.** Use stub servers to test agent behaviour against predictable tools.
+5. **Standardized integration layer.** Build one server per system of record so every AI client in the company uses the same governed interface.
+6. **Agent testing.** Use stub servers to test agent behavior against predictable tools.
 
 ## Use cases by industry
 
@@ -103,11 +103,11 @@ Operations teams can give assistants tools for shipment lookup and exception lis
 
 The licensing is permissive (Apache-2.0 and MIT), so forking and adapting the reference code is straightforward. Keep license notices.
 
-The larger risk is prompt injection. Any tool result, whether a web page, a ticket or a document, can carry instructions aimed at the model. Combine a server that reads untrusted content with one that can take actions, and you have a path for data to leak. Our post on [MCP prompt injection](/blog/mcp-prompt-injection) covers defences.
+The larger risk is prompt injection. Any tool result, whether a web page, a ticket or a document, can carry instructions aimed at the model. Combine a server that reads untrusted content with one that can take actions, and you have a path for data to leak. Our post on [MCP prompt injection](/blog/mcp-prompt-injection) covers defenses.
 
 For HIPAA, SOC 2 and GDPR, MCP is a protocol and carries no certification. Compliance depends on how you build, host, log and control access to your servers, and on your model provider's terms.
 
-What you must add yourself: per-user authorisation, input validation, rate limits, audit logs, versioning and tests. Run servers launched with `npx` or `uvx` only from pinned, reviewed versions, because those commands fetch packages at run time.
+What you must add yourself: per-user authorization, input validation, rate limits, audit logs, versioning and tests. Run servers launched with `npx` or `uvx` only from pinned, reviewed versions, because those commands fetch packages at run time.
 
 ## Building your own MCP server
 
@@ -125,13 +125,13 @@ For most enterprise systems, you will build your own. Start small: one system, r
 ## When not to use it
 
 - **In production as-is.** The maintainers say the reference servers are not production-ready.
-- **For write access to systems of record** without authorisation and approval layers.
+- **For write access to systems of record** without authorization and approval layers.
 - **When one app needs two tools.** Plain function calling may be simpler.
 - **When you have not reviewed the code.** Every server runs with the permissions you give it.
 
 ## How we help
 
-Jaypore Labs designs, hardens and integrates MCP servers into enterprise systems: gateways with SSO, per-user authorisation, audit logging and safe hosting inside your network. Where an off-the-shelf server does not fit, we build a custom one for your system of record. To plan an MCP rollout, [talk to a senior architect](/contact) or browse our [solutions](/solutions). For more context, see our [guide to open-source AI repos for enterprise](/blog/top-open-source-ai-github-repos-enterprise).
+Jaypore Labs designs, hardens and integrates MCP servers into enterprise systems: gateways with SSO, per-user authorization, audit logging and safe hosting inside your network. Where an off-the-shelf server does not fit, we build a custom one for your system of record. To plan an MCP rollout, [talk to a senior architect](/contact) or browse our [solutions](/solutions). For more context, see our [guide to open-source AI repos for enterprise](/blog/top-open-source-ai-github-repos-enterprise).
 
 ## FAQ
 

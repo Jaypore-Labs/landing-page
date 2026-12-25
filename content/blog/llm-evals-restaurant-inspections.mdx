@@ -1,5 +1,5 @@
 ---
-title: "LLM evals are restaurant health inspections"
+title: "What are LLM evals? A restaurant-inspection analogy"
 description: "Periodic. Visible. Non-negotiable. If your AI product doesn't treat evals like a health inspector, you'll ship silent drift."
 date: "2026-04-14"
 author: "Yash Shah"
@@ -27,7 +27,7 @@ The pattern is familiar — we've seen it in healthcare AI, legal AI, coding cop
 
 **They happen on a schedule, whether you feel like it or not.** A health inspector doesn't wait to be invited. They show up quarterly. Your eval harness should run on every deploy, every prompt change, every model-version bump. No exceptions for "the demo is tomorrow."
 
-**The criteria are written down, specifically.** Inspectors don't grade on vibes. They check water temperature, fridge temperature, hand-wash frequency, the exact things at the exact thresholds. Evals should do the same: specific test inputs, expected behaviours, numerical thresholds. "The output should be helpful" is not an eval — it's a wish.
+**The criteria are written down, specifically.** Inspectors don't grade on vibes. They check water temperature, fridge temperature, hand-wash frequency, the exact things at the exact thresholds. Evals should do the same: specific test inputs, expected behaviors, numerical thresholds. "The output should be helpful" is not an eval — it's a wish.
 
 **The result is posted publicly.** That certificate on the wall is load-bearing. Customers look for it. Employees feel it. Teams with public eval dashboards — even just an internal Notion page — behave differently from teams that run evals in private. Visibility creates accountability.
 
@@ -39,9 +39,9 @@ The pattern is familiar — we've seen it in healthcare AI, legal AI, coding cop
 
 **Version the eval set itself.** When a new test case is added, the diff should show it. When a threshold changes, someone should sign off. Eval sets drift too — keep them in the repo, reviewed like code.
 
-**Measure specific behaviours, not vibes.** For a scribe: "note contains diagnosis code when one was discussed" is an eval. For a copilot: "refuses to answer when confidence is below X" is an eval. Each one is a yes/no question. Avoid LLM-as-judge for the core suite; use it only where you can't automate otherwise, and audit the judge periodically.
+**Measure specific behaviors, not vibes.** For a scribe: "note contains diagnosis code when one was discussed" is an eval. For a copilot: "refuses to answer when confidence is below X" is an eval. Each one is a yes/no question. Avoid LLM-as-judge for the core suite; use it only where you can't automate otherwise, and audit the judge periodically.
 
-**Post the results.** Even a simple dashboard that says "last suite run: 94% pass, down from 97% three weeks ago" changes behaviour. Get the numbers out of Slack DMs and into a place your CEO could glance at.
+**Post the results.** Even a simple dashboard that says "last suite run: 94% pass, down from 97% three weeks ago" changes behavior. Get the numbers out of Slack DMs and into a place your CEO could glance at.
 
 ## Close
 

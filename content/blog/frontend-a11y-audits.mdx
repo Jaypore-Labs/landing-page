@@ -1,5 +1,5 @@
 ---
-title: "Frontend: accessibility passes that finally get done"
+title: "Claude Code for frontend accessibility audits"
 description: "A11y is the work that gets postponed. Claude Code makes the audit a Tuesday-afternoon ritual instead of an annual scramble."
 date: "2026-04-22"
 author: "Yash Shah"
@@ -9,7 +9,7 @@ tags: ["Claude Code", "Frontend", "Accessibility", "AI Development", "WCAG"]
 
 A frontend lead admitted that her team's accessibility process was "we run axe before each release and fix the highest-severity warnings." The middle and lower severity warnings accumulated. The annual a11y review revealed dozens of issues nobody had time to address.
 
-Claude Code makes a11y a continuous discipline rather than an annual cleanup. The audit runs faster. The findings get prioritised. The fixes get scaffolded. The ritual becomes maintainable.
+Claude Code makes a11y a continuous discipline rather than an annual cleanup. The audit runs faster. The findings get prioritized. The fixes get scaffolded. The ritual becomes maintainable.
 
 ## The combo: axe + LLM review
 
@@ -20,7 +20,7 @@ The AI augments axe by:
 - Reading the codebase context for each finding.
 - Drafting a fix that respects the existing patterns.
 - Identifying *related* issues axe missed (semantic structure problems, focus management, screen-reader experience).
-- Prioritising findings by user impact, not just severity score.
+- Prioritizing findings by user impact, not just severity score.
 
 The combo catches issues neither alone catches. Axe alone misses semantic issues. LLM alone misses mechanical ones.
 
@@ -65,13 +65,13 @@ A team that adopts the monthly ritual:
 - Critical issues get fixed within 48 hours regardless.
 - Quarterly, the team reviews coverage and patterns.
 
-Within a year, the team's a11y posture is qualitatively different. Annual scrambles disappear. Customer complaints about accessibility decrease. The team's skill at recognising a11y issues during normal development climbs.
+Within a year, the team's a11y posture is qualitatively different. Annual scrambles disappear. Customer complaints about accessibility decrease. The team's skill at recognizing a11y issues during normal development climbs.
 
 ## What the AI cannot do
 
 The AI can catch many issues. It cannot:
 
-- **Test with real assistive technology.** Screen readers behave differently across products and versions; the AI's predictions of behaviour are not authoritative.
+- **Test with real assistive technology.** Screen readers behave differently across products and versions; the AI's predictions of behavior are not authoritative.
 - **Talk to users with disabilities.** A11y is a usability concern; the test is whether real users can use the product. Synthetic testing is necessary but insufficient.
 - **Understand cultural and contextual factors** that affect a11y (cognitive load varies by language, region, education).
 

@@ -13,7 +13,7 @@ const desc =
   "Insights for technology leaders on enterprise architecture, modernization, delivery and applied AI, written by the Jaypore Labs engineering team.";
 
 export const metadata: Metadata = {
-  title: "Insights",
+  title: "AI and Enterprise Software Engineering Insights",
   description: desc,
   keywords: [
     "AI enablement blog",
@@ -23,13 +23,13 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${siteConfig.url}/blog` },
   openGraph: { ...ogDefaults,
-    title: `Insights · ${siteConfig.name}`,
+    title: `AI and Enterprise Software Engineering Insights · ${siteConfig.name}`,
     description: desc,
     url: `${siteConfig.url}/blog`,
     type: "website",
   },
   twitter: { ...twitterDefaults,
-    title: `Insights · ${siteConfig.name}`,
+    title: `AI and Enterprise Software Engineering Insights · ${siteConfig.name}`,
     description: desc,
   },
 };
@@ -52,7 +52,7 @@ export default function BlogPage() {
       />
       <PageHero
         eyebrow="Insights"
-        title="Insights for technology leaders."
+        title="AI and enterprise software engineering insights."
         description="Perspectives on enterprise architecture, modernization, delivery and applied AI from our engineering team."
       />
 

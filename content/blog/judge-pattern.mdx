@@ -54,10 +54,10 @@ For agents at the right end of the cost spectrum (low-volume, high-stakes), the 
 Three judge failure modes to watch:
 
 - **Judge alignment.** The judge agrees with the agent more than it should because they share training data and biases.
-- **Judge drift.** The judge's behaviour changes after a model bump and the eval doesn't catch it.
+- **Judge drift.** The judge's behavior changes after a model bump and the eval doesn't catch it.
 - **Judge prompt rot.** The judge's prompt accumulates patches over time, becoming less coherent.
 
-Each has a known mitigation. Use a different model family for the judge if possible. Track judge behaviour over time. Refactor the judge's prompt periodically.
+Each has a known mitigation. Use a different model family for the judge if possible. Track judge behavior over time. Refactor the judge's prompt periodically.
 
 ## A real deployment
 

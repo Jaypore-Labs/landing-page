@@ -1,6 +1,6 @@
 ---
 title: "Evals that survive a model bump"
-description: "Provider model upgrades break evals if the eval depends on specific model behaviour. The discipline is decoupling."
+description: "Provider model upgrades break evals if the eval depends on specific model behavior. The discipline is decoupling."
 date: "2026-03-12"
 author: "Yash Shah"
 category: "Engineering"
@@ -9,7 +9,7 @@ tags: ["Evals", "Model Bump", "Engineering", "Output Testing", "Migration"]
 
 A team's eval scored at 96% on model X. Provider released model Y. Same eval scored at 78%. The team panicked. Investigation revealed: the eval was over-fit to model X's specific phrasings. Model Y was producing different but equally valid outputs.
 
-Evals that survive a model bump are decoupled from specific model behaviours.
+Evals that survive a model bump are decoupled from specific model behaviors.
 
 ## The migration discipline
 
@@ -51,9 +51,9 @@ The migration was three days of work. Without the investigation, the team would 
 
 ## Decoupling
 
-Evals decouple from specific model behaviours by:
+Evals decouple from specific model behaviors by:
 
-- Behavioural rather than exact-match assertions.
+- Behavioral rather than exact-match assertions.
 - Multiple acceptable outputs per case.
 - Rubric-based scoring.
 
@@ -75,7 +75,7 @@ Some evals have to be exact (classification, structured extraction). For these, 
 
 ## Close
 
-Evals survive model bumps when decoupled from specific model behaviour. Behavioural assertions, multiple acceptable outputs, rubric scoring. The team's eval keeps signal across migrations. Skip the discipline and every model bump becomes a fire drill.
+Evals survive model bumps when decoupled from specific model behavior. Behavioral assertions, multiple acceptable outputs, rubric scoring. The team's eval keeps signal across migrations. Skip the discipline and every model bump becomes a fire drill.
 
 ## Related reading
 

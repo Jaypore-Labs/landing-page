@@ -7,7 +7,7 @@ category: "Engineering"
 tags: ["Open Source", "GitHub", "LangGraph", "AI Agents", "Enterprise AI"]
 ---
 
-LangGraph is an open-source framework for building agents and workflows as explicit graphs of steps, with state that survives failures and pauses for human review. It is for engineering teams that need agent behaviour they can reason about, test and audit, rather than a black box that "figures it out."
+LangGraph is an open-source framework for building agents and workflows as explicit graphs of steps, with state that survives failures and pauses for human review. It is for engineering teams that need agent behavior they can reason about, test and audit, rather than a black box that "figures it out."
 
 The short verdict: LangGraph is one of the better choices for enterprise agent work because it is low level and explicit. You decide the steps, the state and the checkpoints. The cost is that you write more code than with higher-level frameworks, and you still have to build the operational layer around it.
 
@@ -37,13 +37,13 @@ LangGraph fits work that has several steps, needs state, and needs a person to a
 3. **Internal support agents.** Answer employee questions from policy documents, and escalate with full context when the agent is not confident.
 4. **Multi-step research.** Plan a set of searches, run them, compare results and produce a sourced report. Our post on [plan vs act loops](/blog/plan-vs-act-loop) covers the pattern.
 5. **Long-running operations.** Jobs that wait hours or days for an external event, such as a signed document or a supplier reply, and then continue.
-6. **Supervisor and worker agents.** A coordinating agent hands narrow tasks to specialised sub-agents. See [multi-agent orchestration](/blog/multi-agent-orchestration).
+6. **Supervisor and worker agents.** A coordinating agent hands narrow tasks to specialized sub-agents. See [multi-agent orchestration](/blog/multi-agent-orchestration).
 
 ## Use cases by industry
 
 ### Healthcare
 
-Prior authorisation is a natural graph: collect clinical notes, match them to payer criteria, draft the request, and stop for a clinician to sign off. Checkpoints mean a request waiting on missing records can resume days later without starting over. See [healthcare](/industries/healthcare).
+Prior authorization is a natural graph: collect clinical notes, match them to payer criteria, draft the request, and stop for a clinician to sign off. Checkpoints mean a request waiting on missing records can resume days later without starting over. See [healthcare](/industries/healthcare).
 
 ### Financial services
 
@@ -93,7 +93,7 @@ For HIPAA, SOC 2 and GDPR, the library itself is not the concern. The concern is
 
 What you must add yourself:
 
-- Per-user authorisation on every tool call.
+- Per-user authorization on every tool call.
 - Input and output guardrails. See [safety guardrails](/blog/safety-guardrails).
 - Evaluation suites that run on every change to prompts or graph structure.
 - Retention and deletion for checkpoints.
@@ -114,19 +114,19 @@ Our honest view: for one model call plus a couple of tools, plain code is often 
 
 - **Single-step tasks.** A classifier or extraction call does not need a graph.
 - **When you need a no-code builder.** LangGraph is a developer framework.
-- **When the workflow is fully deterministic.** Use a standard workflow engine; add a model call only where judgement is needed.
+- **When the workflow is fully deterministic.** Use a standard workflow engine; add a model call only where judgment is needed.
 - **When your team is not Python or TypeScript.** Other ecosystems have their own options.
 - **When you cannot invest in operations.** Durable state, traces and evals need owners. Long-running agents need more care, as we cover in [long-horizon tasks](/blog/long-horizon-tasks).
 
 ## How we help
 
-Jaypore Labs designs, hardens and integrates LangGraph into enterprise systems: graph design, Postgres checkpointing, review interfaces, per-user authorisation, tracing and evaluation. Where a graph is more than the problem needs, we build the simpler service instead. To scope an agent workflow, [talk to a senior architect](/contact) or read about our [solutions](/solutions).
+Jaypore Labs designs, hardens and integrates LangGraph into enterprise systems: graph design, Postgres checkpointing, review interfaces, per-user authorization, tracing and evaluation. Where a graph is more than the problem needs, we build the simpler service instead. To scope an agent workflow, [talk to a senior architect](/contact) or read about our [solutions](/solutions).
 
 ## FAQ
 
 ### Is LangGraph production ready?
 
-Yes, for teams willing to run it properly. It provides durable execution, checkpointing and interrupts, and the maintainers list production users. You still need to add authorisation, guardrails, monitoring and evals.
+Yes, for teams willing to run it properly. It provides durable execution, checkpointing and interrupts, and the maintainers list production users. You still need to add authorization, guardrails, monitoring and evals.
 
 ### Can LangGraph be self-hosted?
 

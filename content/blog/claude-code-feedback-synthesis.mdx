@@ -1,5 +1,5 @@
 ---
-title: "Product: synthesising 1,000 tickets into 7 themes"
+title: "Claude Code for customer feedback analysis at scale"
 description: "Customer feedback at scale defeats most product teams. AI employees do the synthesis weekly so PMs can spend time on the decisions."
 date: "2026-04-01"
 author: "Yash Shah"
@@ -23,7 +23,7 @@ The feedback-synthesis AI employee runs the analysis weekly. Themes surface as t
 
 **Tools.** Support-ticket read access, sales-call read access (via discovery summaries), in-product feedback capture, NPS/CSAT survey responses, customer-advisory-board notes.
 
-**Boundaries.** Synthesises and themes. Doesn't prioritise the roadmap. Doesn't decide what to build.
+**Boundaries.** Synthesises and themes. Doesn't prioritize the roadmap. Doesn't decide what to build.
 
 ## What "all channels" means
 
@@ -38,17 +38,17 @@ Customer feedback enters the company through more channels than most teams track
 - **Social media and review sites.** Public sentiment.
 - **Email.** Direct customer emails to anyone in the company.
 
-The agent reads across all of these. Most teams analyse one or two channels and miss the rest.
+The agent reads across all of these. Most teams analyze one or two channels and miss the rest.
 
 ## Themes vs. tags
 
-The hard part isn't tagging individual pieces of feedback. The hard part is recognising when ten differently-worded pieces of feedback are about the same underlying issue.
+The hard part isn't tagging individual pieces of feedback. The hard part is recognizing when ten differently-worded pieces of feedback are about the same underlying issue.
 
 The agent's clustering picks up:
 
 - "The export takes forever" + "I can't get my data out fast enough" + "PDF generation is slow" — same theme.
 - "Where's our SOC 2?" + "Can you share your security policies?" + "We need ISO 27001" — same theme (security/compliance documentation gap).
-- "Can we customise..." + "I wish I could change..." + "Why is this hard-coded?" — same theme (configuration limits).
+- "Can we customize..." + "I wish I could change..." + "Why is this hard-coded?" — same theme (configuration limits).
 
 The themes are surfaced with sample feedback quotes per theme, source distribution (which channels), severity distribution (what % of customers raising it are at-risk vs. healthy), and trend (rising or stable).
 
@@ -59,7 +59,7 @@ Weekly, the PM reads the agent's themed report. The report includes:
 - New themes that emerged this week.
 - Themes that grew (more feedback, broader source coverage, higher-severity customers).
 - Themes that shrank (fewer mentions; might indicate a fix landed).
-- Open questions ("we have 30 mentions of X but it's unclear whether they want behaviour A or behaviour B; might be worth a customer-discovery session").
+- Open questions ("we have 30 mentions of X but it's unclear whether they want behavior A or behavior B; might be worth a customer-discovery session").
 
 The PM decides what to investigate further. The agent runs the discovery — pulling additional context from the original sources, surfacing the customer accounts most affected, drafting questions for follow-up customer interviews.
 
@@ -90,11 +90,11 @@ This last item is the underrated win. Roadmap discussions become evidence-based.
 
 ## What we won't ship
 
-**Auto-prioritising the roadmap.** Roadmap is the PM and leadership's call.
+**Auto-prioritizing the roadmap.** Roadmap is the PM and leadership's call.
 
 **Auto-emailing customers based on feedback patterns.** Customer outreach is a relationship.
 
-**Anonymising in a way that loses customer-account context.** PMs need to know which accounts are saying what.
+**Anonymizing in a way that loses customer-account context.** PMs need to know which accounts are saying what.
 
 **Sharing internal customer feedback externally** without the customer's permission.
 
@@ -117,7 +117,7 @@ The feedback-synthesis AI employee is a teammate whose job is the analysis layer
 
 ## Related reading
 
-- [Sales: discovery summariser](/blog/claude-code-sales-discovery) — upstream of feedback synthesis.
+- [Sales: discovery summarizer](/blog/claude-code-sales-discovery) — upstream of feedback synthesis.
 - [CS: renewal-risk scoring](/blog/claude-code-renewal-risk) — uses the same feedback signal differently.
 - [An AI employee isn't a bot](/blog/ai-employee-not-bot) — framing.
 

@@ -32,7 +32,7 @@ vLLM earns its place when volume, concurrency or cost per token matter:
 
 1. **Internal LLM platform.** One shared, governed endpoint that many teams call instead of each team running its own model.
 2. **Customer-facing features on open models.** Chat, search answers or drafting features where data cannot go to an external provider.
-3. **High-volume batch processing.** Classifying, extracting or summarising millions of documents overnight using the offline batch API.
+3. **High-volume batch processing.** Classifying, extracting or summarizing millions of documents overnight using the offline batch API.
 4. **RAG backends.** Serving both the generation model and the embedding or reranking model for retrieval systems.
 5. **Fine-tuned model fleets.** Many LoRA adapters for different business units on one base model and one set of GPUs.
 6. **Structured extraction.** Schema-constrained output for pipelines that feed downstream systems and cannot tolerate malformed JSON.
@@ -44,7 +44,7 @@ The economics are the point. Our [token economics](/blog/token-economics) piece 
 
 ### Healthcare
 
-A health system can run a summarisation model for clinical notes and a separate embedding model for chart search on GPUs inside its own environment. vLLM handles the concurrency of a clinician-facing tool; the compliance controls still sit with you. See [healthcare](/industries/healthcare) and our notes on [HIPAA and AI](/blog/hipaa-and-ai).
+A health system can run a summarization model for clinical notes and a separate embedding model for chart search on GPUs inside its own environment. vLLM handles the concurrency of a clinician-facing tool; the compliance controls still sit with you. See [healthcare](/industries/healthcare) and our notes on [HIPAA and AI](/blog/hipaa-and-ai).
 
 ### Financial services
 
@@ -60,7 +60,7 @@ Shipping documents, customs forms and carrier emails arrive in volume and in bur
 
 ### Retail
 
-Retailers can generate and refresh product descriptions and attributes across large catalogues in batch, and serve a lower-latency model for on-site search answers. See [retail](/industries/retail).
+Retailers can generate and refresh product descriptions and attributes across large catalogs in batch, and serve a lower-latency model for on-site search answers. See [retail](/industries/retail).
 
 ### Legal
 
@@ -104,7 +104,7 @@ The project publishes a security guide that is worth reading in full. Its headli
 
 For HIPAA, SOC 2 and GDPR, vLLM is a component inside your controlled environment. You must add:
 
-- Strong authentication, authorisation and audit logging at the gateway.
+- Strong authentication, authorization and audit logging at the gateway.
 - TLS in transit and encryption at rest for logs, caches and any stored prompts.
 - Network isolation for workers and blocked access to cloud metadata endpoints.
 - Image scanning, version pinning and a tested upgrade path, since releases are frequent.

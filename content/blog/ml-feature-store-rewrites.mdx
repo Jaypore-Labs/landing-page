@@ -1,5 +1,5 @@
 ---
-title: "ML: feature-store query rewrites"
+title: "Claude Code for feature store query rewrites"
 description: "Feature stores accumulate gnarly queries that nobody wants to touch. AI-assisted rewrites compress the cleanup."
 date: "2026-04-17"
 author: "Yash Shah"
@@ -9,7 +9,7 @@ tags: ["Claude Code", "ML Engineering", "Feature Store", "AI Development", "Data
 
 A senior ML engineer described her feature store: "Three generations of feature definitions, each with its own naming convention, its own SQL idioms, and its own undocumented assumptions about what the upstream tables look like." Rewrites stalled because the cost of touching anything was uncertain.
 
-Claude Code makes the rewrites tractable. The AI traces the query archaeology. The engineer designs the modernised version. The migration moves through phases without breaking downstream consumers.
+Claude Code makes the rewrites tractable. The AI traces the query archaeology. The engineer designs the modernized version. The migration moves through phases without breaking downstream consumers.
 
 ## Query archaeology
 
@@ -25,7 +25,7 @@ The AI reads the query, the upstream tables (current state), and the historical 
 - A plain-language explanation of what the query computes.
 - The schema dependencies and which ones are stale.
 - The magic numbers and where they likely came from (referencing context).
-- The probable optimisations.
+- The probable optimizations.
 
 The engineer reviews and corrects. The first audit pass surfaces a dozen features that are either wrong, sub-optimal, or unnecessary.
 
@@ -112,4 +112,4 @@ Feature-store rewrites with Claude Code are the archaeology compressed. The sema
 
 ---
 
-*We build AI-enabled software and help businesses put AI to work. If you're modernising ML infrastructure, we'd love to hear about it. [Get in touch.](/contact)*
+*We build AI-enabled software and help businesses put AI to work. If you're modernizing ML infrastructure, we'd love to hear about it. [Get in touch.](/contact)*

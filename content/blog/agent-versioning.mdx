@@ -1,5 +1,5 @@
 ---
-title: "Versioning agent behaviour: prompts as source code"
+title: "Versioning agent behavior: prompts as source code"
 description: "Prompts and tool definitions are source code. Versioning them is the discipline that makes agents reproducible."
 date: "2026-04-08"
 author: "Yash Shah"
@@ -13,7 +13,7 @@ Prompts are source code. Tool definitions are source code. Skills are source cod
 
 ## Repo layout
 
-The agent's full behaviour-defining content lives in a repo:
+The agent's full behavior-defining content lives in a repo:
 
 - System prompt.
 - Skills files.
@@ -25,7 +25,7 @@ Changes go through pull requests. Reviews. CI runs. Just like other code.
 
 ## Review process
 
-Agent-behaviour PRs get reviewed for:
+Agent-behavior PRs get reviewed for:
 
 - Eval impact (does this regress any cases?).
 - Reasoning (does the change make sense?).
@@ -44,7 +44,7 @@ Each version has notes:
 - Known risks.
 - Rollback instructions.
 
-These notes serve future investigations. "Why did the agent's behaviour change in November?" gets a real answer because the release notes exist.
+These notes serve future investigations. "Why did the agent's behavior change in November?" gets a real answer because the release notes exist.
 
 ## Rollback
 
@@ -53,7 +53,7 @@ Rollback is supported:
 - Each version is tagged.
 - Production can be pinned to a specific version.
 - Rollback is a single command (or PR).
-- Verify rollback restored prior behaviour via eval.
+- Verify rollback restored prior behavior via eval.
 
 Without rollback, every change is a one-way door. With rollback, changes are tractable.
 
@@ -75,7 +75,7 @@ A regression caught in week 3 of v1.4.0: rolled back to v1.3.7 in 5 minutes. Inv
 
 **Prompts in scattered docs.** Source of truth is the repo.
 
-**Changes to production agent behaviour** without PR review.
+**Changes to production agent behavior** without PR review.
 
 **Versions without release notes.**
 

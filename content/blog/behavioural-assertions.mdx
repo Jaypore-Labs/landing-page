@@ -1,17 +1,17 @@
 ---
-title: "Behavioural assertions: testing 'should-ness'"
-description: "Some behaviours can't be tested with exact-match. Behavioural assertions are the discipline."
+title: "Behavioral assertions: testing 'should-ness'"
+description: "Some behaviors can't be tested with exact-match. Behavioral assertions are the discipline."
 date: "2026-03-18"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["Testing", "AI Engineering", "Engineering", "Testing for AI", "Assertions"]
 ---
 
-A team's prose-generation feature couldn't be tested with exact-match. The model produced different outputs each run; all of them were acceptable. Traditional asserts didn't apply. The team needed a new pattern: behavioural assertions.
+A team's prose-generation feature couldn't be tested with exact-match. The model produced different outputs each run; all of them were acceptable. Traditional asserts didn't apply. The team needed a new pattern: behavioral assertions.
 
 ## The shouldness pattern
 
-Behavioural assertions test what the output *should be*, not what it equals:
+Behavioral assertions test what the output *should be*, not what it equals:
 
 - Should contain certain key information.
 - Should not exceed a length.
@@ -33,7 +33,7 @@ Most teams use a mix.
 
 ## Reviewer ritual
 
-Behavioural assertions get reviewed:
+Behavioral assertions get reviewed:
 
 - Did the assertion catch real issues, or false positives?
 - Are new shouldness dimensions emerging?
@@ -69,13 +69,13 @@ The right mix depends on what the team is testing.
 
 **LLM-as-judge** without calibration.
 
-**Behavioural assertions** that don't catch what they were designed for. Useless tests are worse than no tests.
+**Behavioral assertions** that don't catch what they were designed for. Useless tests are worse than no tests.
 
 **Skipping the eval-eval review.** What does the eval catch? Verify.
 
 ## Close
 
-Behavioural assertions are the new pattern for testing AI outputs. Programmatic for what's testable cheaply; LLM-as-judge for what isn't. Together, they cover the shouldness without forcing exact-match. The team's tests pass when the output is good, not when it's identical.
+Behavioral assertions are the new pattern for testing AI outputs. Programmatic for what's testable cheaply; LLM-as-judge for what isn't. Together, they cover the shouldness without forcing exact-match. The team's tests pass when the output is good, not when it's identical.
 
 ## Related reading
 
@@ -85,4 +85,4 @@ Behavioural assertions are the new pattern for testing AI outputs. Programmatic 
 
 ---
 
-*We build AI-enabled software and help businesses put AI to work. If you're tightening behavioural assertions, we'd love to hear about it. [Get in touch.](/contact)*
+*We build AI-enabled software and help businesses put AI to work. If you're tightening behavioral assertions, we'd love to hear about it. [Get in touch.](/contact)*

@@ -15,7 +15,7 @@ PII in test fixtures is a compliance issue waiting. The redaction pipeline is no
 
 Any production data used in tests goes through redaction:
 
-- Names → tokenised pseudonyms.
+- Names → tokenized pseudonyms.
 - Emails → fake@example.com (with a stable mapping per fixture).
 - Phone numbers → 555-prefix fakes.
 - IDs → sequential fakes.
@@ -46,7 +46,7 @@ PR review for new test fixtures:
 
 A team's pipeline:
 
-- Sanitisation tool runs on any production data going to test fixtures.
+- Sanitization tool runs on any production data going to test fixtures.
 - CI scans test fixtures for PII patterns; fails if found.
 - Quarterly audit of all fixtures.
 - Documentation of redaction approach.
@@ -68,7 +68,7 @@ A regulator looking at the team's test code shouldn't find unredacted PII.
 
 **Test fixtures** with raw production PII.
 
-**Manual redaction** as the only line of defence.
+**Manual redaction** as the only line of defense.
 
 **No CI checks** for PII patterns.
 

@@ -1,9 +1,9 @@
 /**
  * Hero diagram — an enterprise systems map: core systems connected through a
  * governed integration layer, with live data flowing along each connector.
- * Pure SVG (no image assets); animation is CSS and honours reduced motion.
+ * Pure SVG (no image assets); animation is CSS and honors reduced motion.
  */
-const C = 260; // centre
+const C = 260; // center
 const R = 188; // orbit radius
 
 const nodes = [

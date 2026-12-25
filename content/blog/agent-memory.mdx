@@ -27,7 +27,7 @@ Without this contract, the agent's memory becomes a privacy and UX liability.
 A working agent's writeback:
 
 - Triggers explicitly (the agent decides "this is worth remembering").
-- Categorises the memory (preference, fact, decision).
+- Categorizes the memory (preference, fact, decision).
 - Tags with confidence (definite vs. inferred).
 - Records the source (the conversation turn, the user statement).
 
@@ -37,7 +37,7 @@ The agent doesn't pour everything into memory. It writes intentionally, with dis
 
 The forgetting is engineered:
 
-- **Time-based.** Memories older than X are summarised or dropped.
+- **Time-based.** Memories older than X are summarized or dropped.
 - **Confidence-based.** Low-confidence inferences fade unless reinforced.
 - **Topic-based.** Some categories never persist.
 - **User-initiated.** The user can ask the agent to forget specifically.
@@ -60,7 +60,7 @@ These are baseline expectations. Failing them is a regulatory event.
 
 A consumer-facing agent we built:
 
-- Memory categorised: preferences (high persistence), past-actions (medium), inferences (low, decay quickly).
+- Memory categorized: preferences (high persistence), past-actions (medium), inferences (low, decay quickly).
 - User can view all memory in a settings UI.
 - User can delete categories or specific memories.
 - Memory older than 6 months gets compacted into a summary.
@@ -73,7 +73,7 @@ The agent feels useful because it remembers what's helpful. It feels respectful 
 For long-running agents, memory is a context-engineering tool:
 
 - The agent doesn't have to re-establish facts every session.
-- The agent recognises returning users and adjusts.
+- The agent recognizes returning users and adjusts.
 - The agent's responses get sharper over time as memory accumulates.
 
 But — important caveat — without forgetting, memory accumulation becomes context bloat. Every session loads the entire memory; eventually the memory is bigger than the conversation.

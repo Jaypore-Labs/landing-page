@@ -1,5 +1,5 @@
 ---
-title: "The deterministic-envelope pattern"
+title: "The deterministic-envelope pattern for LLM output"
 description: "Wrap probabilistic outputs in deterministic post-processing. The envelope is the productisation."
 date: "2026-03-17"
 author: "Yash Shah"
@@ -7,7 +7,7 @@ category: "Engineering"
 tags: ["LLM", "Architecture", "Engineering", "Predictable Output", "Patterns"]
 ---
 
-The deterministic-envelope is the closing pattern that ties together the predictable-output discipline. The model produces output. The envelope wraps it: validation, normalisation, citation-grounding, redaction, formatting. The customer never sees the raw model output. They see what survives the envelope.
+The deterministic-envelope is the closing pattern that ties together the predictable-output discipline. The model produces output. The envelope wraps it: validation, normalization, citation-grounding, redaction, formatting. The customer never sees the raw model output. They see what survives the envelope.
 
 This pattern integrates the predictable-output disciplines covered in companion articles.
 
@@ -19,7 +19,7 @@ The envelope is everything between the model's output and the user:
 - Citation verification.
 - Confidence-threshold check.
 - Refusal-pattern check.
-- Style normalisation.
+- Style normalization.
 - PII redaction.
 - Final-output composition.
 
@@ -76,7 +76,7 @@ A team's customer-facing agent ships only with the envelope:
 - Citation verification: catches hallucination.
 - Confidence threshold: surfaces IDK.
 - Refusal grammar: makes refusals consistent.
-- Style normalisation: keeps voice on-brand.
+- Style normalization: keeps voice on-brand.
 - PII redaction: keeps privacy.
 
 Without all of these, the agent isn't production-ready. With all of them, it is.

@@ -82,7 +82,7 @@ Every comment posted, every file read, every tool called — emitted as a struct
 
 ## Reproducibility
 
-CI agents need to be reproducible. The same PR, with the same code, with the same agent version, should produce the same agent behaviour.
+CI agents need to be reproducible. The same PR, with the same code, with the same agent version, should produce the same agent behavior.
 
 That requires pinning:
 
@@ -130,7 +130,7 @@ The agent's check shows up on the PR for the human reviewer to read. The human s
 
 ## Reproducibility regressions
 
-Sometimes a CI agent's behaviour regresses without any code change in the agent itself. Provider model updates. Provider prompt-template changes. Tool API drift.
+Sometimes a CI agent's behavior regresses without any code change in the agent itself. Provider model updates. Provider prompt-template changes. Tool API drift.
 
 A pattern that catches these: a synthetic regression test that runs the agent against a known PR with a known expected output, on a schedule.
 

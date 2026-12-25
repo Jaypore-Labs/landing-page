@@ -19,7 +19,7 @@ Agent evals need both axes. Trajectory: what did the agent do — which tools, i
 
 - Expected sequence of tool calls (with some flexibility for equivalent paths).
 - Expected arguments per call (or argument constraints).
-- Expected branching behaviour at decision points.
+- Expected branching behavior at decision points.
 
 **Outcome eval.** For each case, you have:
 
@@ -168,7 +168,7 @@ Some tasks have multiple valid tool sequences. The eval needs to handle equivale
 - Either `lookup_by_email` or `lookup_by_phone` is valid given the input data (use `any_of`).
 - Either two narrow tools called in parallel or one composite tool called once is valid.
 
-Without equivalence handling, the eval fails legitimately-correct agent behaviour. Strict-only-one-path eval is a common antipattern; the discipline is encoding the equivalence classes the team actually believes are equivalent.
+Without equivalence handling, the eval fails legitimately-correct agent behavior. Strict-only-one-path eval is a common antipattern; the discipline is encoding the equivalence classes the team actually believes are equivalent.
 
 ## What we won't ship
 

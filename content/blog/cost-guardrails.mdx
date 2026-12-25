@@ -68,7 +68,7 @@ The runaway-loop incident at the team I started with would have tripped the tool
 
 Per-task ceilings prevent individual incidents. Per-org budgets prevent compound incidents — the case where many small per-task overruns sum to a large per-day cost.
 
-- Daily token budget per organisation.
+- Daily token budget per organization.
 - Monthly cost budget per agent.
 - Per-tenant budgets in multi-tenant systems.
 
@@ -160,7 +160,7 @@ Cost is treated as a feature, not an afterthought:
 - Each agent's cost-per-task is a published metric.
 - Cost regressions are eval failures (we have a `test_cost_within_budget` in CI).
 - Cost dashboards are reviewed weekly.
-- Cost optimisation is dedicated engineering work, scheduled on the roadmap, not done in spare time.
+- Cost optimization is dedicated engineering work, scheduled on the roadmap, not done in spare time.
 
 The `test_cost_within_budget` test is simple but catches a lot:
 
@@ -185,7 +185,7 @@ Run on every PR that touches the agent's prompt or tools. Cost regressions are c
 
 **Cost dashboards no one reads.** If the team doesn't check, the dashboard doesn't help. Make cost review a recurring agenda item, not an aspirational link.
 
-**Cost optimisation that breaks correctness.** Cheap and wrong is worse than expensive and right. Always re-run the quality eval after a cost change.
+**Cost optimization that breaks correctness.** Cheap and wrong is worse than expensive and right. Always re-run the quality eval after a cost change.
 
 ## Close
 

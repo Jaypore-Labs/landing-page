@@ -279,7 +279,7 @@ export function IndustryJsonLd({ industry }: { industry: Industry }) {
   );
 }
 
-/** Case study detail — an Article about an anonymised engagement. */
+/** Case study detail — an Article about an anonymized engagement. */
 export function CaseStudyJsonLd({ cs }: { cs: CaseStudy }) {
   const url = `${siteConfig.url}/portfolio/${cs.slug}`;
   const data = {

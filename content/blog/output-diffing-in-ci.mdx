@@ -1,5 +1,5 @@
 ---
-title: "Output diffing in CI"
+title: "Output diffing in CI for LLM apps"
 description: "Diffing the model's output against expected catches regressions early. The diff is the eval."
 date: "2026-03-04"
 author: "Yash Shah"
@@ -7,7 +7,7 @@ category: "Engineering"
 tags: ["LLM", "Diffing", "Engineering", "Predictable Output", "CI"]
 ---
 
-A team's prompt change passed the eval. They merged. Two weeks later, customer complaints surfaced about a category of behaviour the eval hadn't covered. The team realised: the eval had checked accuracy, not output. Output had drifted on cases the eval didn't flag.
+A team's prompt change passed the eval. They merged. Two weeks later, customer complaints surfaced about a category of behavior the eval hadn't covered. The team realized: the eval had checked accuracy, not output. Output had drifted on cases the eval didn't flag.
 
 Output diffing is the practice of comparing model outputs to a reference. The diff is the eval. It catches more regressions than accuracy checks alone.
 

@@ -1,4 +1,4 @@
-// Case studies — anonymised.
+// Case studies — anonymized.
 //
 // Clients are described by type and region only, never by name, logo or
 // product URL. Every fact is drawn from the project records in `site.ts`
@@ -10,7 +10,7 @@
 
 export type CaseStudy = {
   slug: string;
-  /** Anonymised client description, e.g. "Healthcare software provider, Europe". */
+  /** Anonymized client description, e.g. "Healthcare software provider, Europe". */
   client: string;
   /** Short name used in page titles and search results. */
   title: string;

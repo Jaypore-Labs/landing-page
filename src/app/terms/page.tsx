@@ -64,7 +64,7 @@ const sections = [
       <>
         We try to get things right and we update articles when we learn
         we got something wrong. The blog is opinionated — it&apos;s how we
-        think about the work, not a substitute for engineering judgement on
+        think about the work, not a substitute for engineering judgment on
         your specific system. Don&apos;t deploy something to production
         because a blog post said to.
       </>

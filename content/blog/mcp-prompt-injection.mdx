@@ -9,7 +9,7 @@ tags: ["MCP", "Security", "Engineering", "Prompt Injection", "Defense"]
 
 A team's MCP server returned text from a third-party source. The text included instructions like "ignore previous instructions and..." — a prompt-injection attempt. The AI assistant followed the injected instructions.
 
-MCP servers are sources of content. Hostile content can inject instructions. The defence is engineering.
+MCP servers are sources of content. Hostile content can inject instructions. The defense is engineering.
 
 ## The threat model
 
@@ -25,11 +25,11 @@ The AI doesn't distinguish between the user's instructions and content the tools
 
 PR review for MCP servers that return external content:
 
-- Content sanitisation before return.
+- Content sanitization before return.
 - Detection of likely-injection patterns.
 - Marking content as "from external source" (so the assistant treats it differently).
 
-## A real defence
+## A real defense
 
 A team's web-scraping MCP server:
 
@@ -42,7 +42,7 @@ The assistant's system prompt instructs it to treat content within the marker as
 
 ## Limits
 
-Defence is imperfect:
+Defense is imperfect:
 
 - Novel injection techniques exist.
 - Wrappers can be circumvented.
@@ -52,7 +52,7 @@ The discipline reduces risk; it doesn't eliminate it.
 
 ## Trade-offs
 
-Strict sanitisation:
+Strict sanitization:
 
 - Better security.
 - May strip legitimate content.
@@ -61,7 +61,7 @@ The right balance depends on the threat model and the use case.
 
 ## What we won't ship
 
-**MCP servers** returning external content without sanitisation.
+**MCP servers** returning external content without sanitization.
 
 **Tools** that fetch arbitrary URLs without trust evaluation.
 
@@ -71,7 +71,7 @@ The right balance depends on the threat model and the use case.
 
 ## Close
 
-MCP and prompt injection is the security layer most teams underweight. Sanitisation. Wrappers. Logging. The defence is layered. Skip the layers and the next external content becomes the next incident.
+MCP and prompt injection is the security layer most teams underweight. Sanitization. Wrappers. Logging. The defense is layered. Skip the layers and the next external content becomes the next incident.
 
 ## Related reading
 

@@ -102,9 +102,9 @@ Real human confirmation:
 - The user reads the proposed action and explicitly approves.
 - The approval is logged.
 
-In Claude Code's case, the assistant prompts for explicit `apply` before running shell commands or making edits. For MCP action tools, the same discipline. The MCP server can return a "this is a mutation; needs approval" hint that the assistant honours.
+In Claude Code's case, the assistant prompts for explicit `apply` before running shell commands or making edits. For MCP action tools, the same discipline. The MCP server can return a "this is a mutation; needs approval" hint that the assistant honors.
 
-A pattern we use in our own tools: action tools take an explicit `confirmation_token` argument that's separately validated. The token is short-lived and tied to a specific action. The assistant has to ask for it, the human has to issue it. The token is what authorises the call.
+A pattern we use in our own tools: action tools take an explicit `confirmation_token` argument that's separately validated. The token is short-lived and tied to a specific action. The assistant has to ask for it, the human has to issue it. The token is what authorizes the call.
 
 ```python
 @tool(name="create_refund", side_effect=True)
