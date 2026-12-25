@@ -50,11 +50,12 @@ export function CountVisits() {
           Privacy
         </a>
       </p>
+      {/* Both answers look the same on purpose: neither is pushed. */}
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           type="button"
           onClick={() => choose("yes")}
-          className="bg-ink px-4 py-2 text-[14px] font-medium text-paper hover:bg-ink-soft transition-colors"
+          className="border border-line-strong px-4 py-2 text-[14px] font-medium text-ink hover:border-ink transition-colors"
         >
           Yes, count me
         </button>

@@ -20,6 +20,8 @@ export function contentsFor(headings: Heading[], source: string): Heading[] {
 export function ArticleBrief({ takeaways, contents }: { takeaways?: string[]; contents: Heading[] }) {
   const hasTakeaways = !!takeaways && takeaways.length > 0;
   if (!hasTakeaways && contents.length === 0) return null;
+  // Headings that already carry their own number ("1. n8n") keep it; the list adds none.
+  const numbered = contents.some((h) => /^\d+[.)]\s/.test(h.text));
 
   return (
     <div className="mb-12 space-y-8">
@@ -46,8 +48,8 @@ export function ArticleBrief({ takeaways, contents }: { takeaways?: string[]; co
           </p>
           <ol className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
             {contents.map((h, i) => (
-              <li key={h.id} className="grid grid-cols-[1.75rem_1fr] text-[15px] leading-snug">
-                <span className="text-ink-mute tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <li key={h.id} className={numbered ? "text-[15px] leading-snug" : "grid grid-cols-[1.75rem_1fr] text-[15px] leading-snug"}>
+                {!numbered && <span className="text-ink-mute tabular-nums">{String(i + 1).padStart(2, "0")}</span>}
                 <a href={`#${h.id}`} className="text-ink-soft hover:text-accent-ink underline-offset-4 hover:underline">
                   {h.text}
                 </a>
