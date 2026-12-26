@@ -25,11 +25,14 @@ export function CaseStudyFilter({ studies }: { studies: CaseStudy[] }) {
             )}
           >
             {s}
+            <span className="ml-2 font-mono text-xs text-ink-mute">
+              {s === "All" ? studies.length : studies.filter((x) => x.sector === s).length}
+            </span>
             {active === s && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-accent" />}
           </button>
         ))}
       </div>
-      <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+      <ul className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {shown.map((cs) => (
           <li key={cs.slug}>
             <CaseStudyCard cs={cs} />

@@ -3,37 +3,55 @@ import { ArrowRight } from "lucide-react";
 import { caseStudies, type CaseStudy } from "@/data/case-studies";
 import { SectionHeader, Wrap } from "@/components/ui/primitives";
 import { CaseStudyFilter } from "./case-study-filter";
-import { CaseStudyCard, caseHref } from "./case-study-card";
+import { CaseStudyCard, StackList, caseHref } from "./case-study-card";
 
 export { CaseStudyCard };
 
-/** Large horizontal feature used for the lead case study. */
+/** Large feature panel used for the lead case study. */
 export function LeadCaseStudy({ cs }: { cs: CaseStudy }) {
   return (
-    <Link href={caseHref(cs)} className="group grid grid-cols-12 gap-x-4 md:gap-x-10 gap-y-8 items-center">
-      <div className="col-span-12 lg:col-span-6">
-        <div className="relative flex aspect-[16/10] flex-col justify-between palette-classic bg-muted border border-line-inv p-8 md:p-10 text-paper">
-          <span className="eyebrow text-paper-dim">{cs.client}</span>
-          {cs.metric ? (
-            <div>
-              <div className="display text-accent text-[clamp(3.5rem,7vw,6rem)] leading-none">{cs.metric.value}</div>
-              <div className="mt-3 text-paper text-[15px]">{cs.metric.label}</div>
-            </div>
-          ) : (
-            <span className="display text-[clamp(2.5rem,4vw,3.5rem)] leading-none">{cs.client}</span>
-          )}
+    <Link
+      href={caseHref(cs)}
+      className="group relative grid grid-cols-12 border border-line bg-paper-light transition-colors duration-200 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-accent" />
+
+      <div className="col-span-12 lg:col-span-7 flex flex-col p-7 md:p-10 lg:p-12">
+        <div className="flex items-center gap-3">
+          <span className="eyebrow text-accent-ink">Featured case study</span>
+          <span aria-hidden className="h-px w-8 bg-line-strong" />
+          <span className="eyebrow text-ink-mute">{cs.sector}</span>
         </div>
-      </div>
-      <div className="col-span-12 lg:col-span-5 lg:col-start-8">
-        <div className="eyebrow text-accent-ink">Featured case study</div>
-        <h3 className="display mt-4 text-[clamp(1.75rem,2.8vw,2.5rem)] leading-[1.15] text-ink group-hover:text-accent-ink transition-colors">
+        <h3 className="display mt-6 text-[clamp(1.875rem,3vw,2.75rem)] leading-[1.12] text-ink text-pretty">
           {cs.headline}
         </h3>
-        <p className="mt-5 text-base md:text-[17px] leading-relaxed text-ink-soft">{cs.summary}</p>
-        <span className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-ink">
+        <p className="mt-3 text-sm text-ink-mute">{cs.client}</p>
+        <p className="mt-6 max-w-[60ch] text-base md:text-[17px] leading-relaxed text-ink-soft">{cs.summary}</p>
+        <span className="mt-auto pt-10 inline-flex items-center gap-2 text-[15px] font-medium text-ink">
           Read the case study
           <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-1" />
         </span>
+      </div>
+
+      <div className="col-span-12 lg:col-span-5 flex flex-col border-t lg:border-t-0 lg:border-l border-line bg-paper-deep p-7 md:p-10 lg:p-12">
+        {cs.metric && (
+          <div>
+            <div className="display text-accent text-[clamp(3.5rem,6vw,5.5rem)] leading-none">{cs.metric.value}</div>
+            <div className="mt-3 text-[15px] text-ink">{cs.metric.label}</div>
+          </div>
+        )}
+        <dl className={`${cs.metric ? "mt-10" : ""} grid gap-6 border-t border-line pt-6 text-sm`}>
+          <div>
+            <dt className="eyebrow text-ink-mute">Services</dt>
+            <dd className="mt-2 text-ink-soft">{cs.services.join(" · ")}</dd>
+          </div>
+          <div>
+            <dt className="eyebrow text-ink-mute">Technology</dt>
+            <dd className="mt-3">
+              <StackList items={cs.technologies} max={6} />
+            </dd>
+          </div>
+        </dl>
       </div>
     </Link>
   );
@@ -58,7 +76,7 @@ export function CaseStudyCards() {
 
         <LeadCaseStudy cs={lead} />
 
-        <ul className="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-14 border-t border-line pt-12">
+        <ul className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           {rest.map((cs) => (
             <li key={cs.slug}>
               <CaseStudyCard cs={cs} />
