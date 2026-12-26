@@ -110,11 +110,7 @@ export async function submitInquiry(input: InquiryInput): Promise<InquiryResult>
       .single();
     if (error) {
       console.error("[inquiry:db-error]", error);
-      return {
-        ok: false,
-        message:
-          "We could not save your message. Please email us directly at hello@jayporelabs.com.",
-      };
+      return emailOnly(record, `database error: ${error.message}`);
     }
     // Saved first; email afterwards so a mail failure never loses an inquiry.
     after(() => notifyInquiry(record, data?.id));
@@ -125,10 +121,27 @@ export async function submitInquiry(input: InquiryInput): Promise<InquiryResult>
     };
   } catch (err) {
     console.error("[inquiry:exception]", err);
-    return {
-      ok: false,
-      message:
-        "Something went wrong on our side. Please email us at hello@jayporelabs.com.",
-    };
+    return emailOnly(record, `exception: ${err instanceof Error ? err.message : String(err)}`);
   }
+}
+
+/**
+ * The database could not be reached. Keep the inquiry anyway: write it to the
+ * server log and email it to the team. Only if the email also fails does the
+ * visitor see an error.
+ */
+async function emailOnly(record: Parameters<typeof notifyInquiry>[0], reason: string): Promise<InquiryResult> {
+  console.log("[inquiry:unsaved]", JSON.stringify({ at: new Date().toISOString(), reason, ...record }));
+  const sent = await notifyInquiry(
+    record,
+    undefined,
+    `This inquiry was NOT saved to Supabase (${reason}). This email is the only copy.`
+  );
+  if (sent) {
+    return { ok: true, storage: "log", message: "Thank you. We will reply within one business day." };
+  }
+  return {
+    ok: false,
+    message: "We could not send your message. Please email us directly at hello@jayporelabs.com.",
+  };
 }

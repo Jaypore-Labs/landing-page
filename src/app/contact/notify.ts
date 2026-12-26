@@ -24,14 +24,19 @@ function escapeHtml(value: string) {
 }
 
 /**
- * Emails a new inquiry to the team via Resend. Runs after the row is saved,
- * so a mail failure never loses an inquiry; errors are only logged.
+ * Emails a new inquiry to the team via Resend. Normally runs after the row is
+ * saved; when the database is unreachable it is the only copy, so `warning`
+ * says so in the email. Returns whether Resend accepted the email.
  */
-export async function notifyInquiry(record: InquiryRecord, id?: string) {
+export async function notifyInquiry(
+  record: InquiryRecord,
+  id?: string,
+  warning?: string
+): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.warn("[inquiry:notify] RESEND_API_KEY missing; email skipped");
-    return;
+    return false;
   }
 
   const to = (process.env.INQUIRY_NOTIFY_EMAIL || DEFAULT_TO)
@@ -51,6 +56,7 @@ export async function notifyInquiry(record: InquiryRecord, id?: string) {
   ];
 
   const text = [
+    ...(warning ? [`WARNING: ${warning}`, ""] : []),
     `New inquiry from ${record.name}`,
     "",
     ...rows.map(([k, v]) => `${k}: ${v}`),
@@ -64,6 +70,7 @@ export async function notifyInquiry(record: InquiryRecord, id?: string) {
 
   const html = `
     <div style="font-family:Arial,sans-serif;font-size:14px;color:#111;max-width:600px">
+      ${warning ? `<p style="margin:0 0 16px;padding:8px 12px;background:#fff3cd;color:#664d03">${escapeHtml(warning)}</p>` : ""}
       <h2 style="margin:0 0 16px">New inquiry from ${escapeHtml(record.name)}</h2>
       <table style="border-collapse:collapse;margin-bottom:16px">
         ${rows
@@ -89,15 +96,18 @@ export async function notifyInquiry(record: InquiryRecord, id?: string) {
         from,
         to,
         reply_to: record.email,
-        subject: `New inquiry: ${record.name}${record.company ? ` (${record.company})` : ""}`,
+        subject: `${warning ? "[NOT SAVED] " : ""}New inquiry: ${record.name}${record.company ? ` (${record.company})` : ""}`,
         text,
         html,
       }),
     });
     if (!res.ok) {
       console.error("[inquiry:notify] Resend error", res.status, await res.text());
+      return false;
     }
+    return true;
   } catch (err) {
     console.error("[inquiry:notify] exception", err);
+    return false;
   }
 }
