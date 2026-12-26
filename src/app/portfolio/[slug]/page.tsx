@@ -171,7 +171,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             title="Related engagements"
             action={{ href: "/portfolio", label: "View all case studies" }}
           />
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-14">
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {related.map((c) => (
               <li key={c.slug}>
                 <CaseStudyCard cs={c} />
