@@ -1,0 +1,157 @@
+---
+title: "Hire a developer to fix a Lovable, Bolt or Replit app"
+description: "Who can fix a Lovable, Bolt or Replit app, what an audit costs, what access to give, and how to tell a real repair from a patch that hides the problem."
+date: "2026-12-28"
+author: "Yash Shah"
+category: "Engineering"
+tags: ["Vibe Coding", "Lovable", "Replit", "Code Audit", "Security", "Founders"]
+takeaways:
+  - "Pay for a fixed-scope, read-only audit before you pay for any fix, unless the bug is cosmetic and touches no data."
+  - "Clearing an error by loosening a security check is a known failure of AI agents, and a rushed freelancer can repeat it."
+  - "A useful audit ends with ranked findings and a keep, fix or rebuild verdict for each part of the app."
+  - "Good developers send back business questions. Be wary of anyone who quotes a full rewrite before reading the code."
+---
+
+The riskiest developer you can hire for a broken Lovable app is the one who makes the error message disappear in an hour. The error may have been a security check doing its job.
+
+If you need someone to fix an app built with Lovable, Bolt or Replit, hire in two steps. First, pay an experienced engineer for a fixed-scope audit: read-only access, a few days, a written report. Then use that report to buy the repair, from the same person or from someone else. Skip the audit only when the problem is cosmetic and nowhere near logins, payments or customer data.
+
+We sell this kind of work, so read this as advice from an interested party. It is written so that you can use it with any developer.
+
+## Why a quick fix can make an AI-built app less safe
+
+The best evidence comes from [a study of vibe-coded applications](https://arxiv.org/abs/2606.23130) first posted in June 2026 and revised in September. The researchers collected 9,041 open-source apps built with Claude Code or Lovable, then audited 200 that were live on the internet. They found at least one vulnerability in 91% of them.
+
+<BarChart
+  title="Share of 200 live AI-built apps with each problem"
+  data="Broken access control*::64 | Injection::54 | Authentication failures::51.5 | Cryptographic failures::36.5 | Misconfiguration::36.5"
+  format="pct"
+  caption="Share of audited apps with at least one confirmed vulnerability in the category. Open-source apps built with Claude Code or Lovable; Bolt and Replit were not studied."
+  source="Deng, Fan and Meng, arXiv 2606.23130 v4, September 2026, Table 2"
+/>
+
+Broken access control means people can see or change things they shouldn't, such as another customer's orders. It rarely shows up as a bug. The app works perfectly for you, because you're logged in as yourself.
+
+One pattern in the study matters a great deal when you hire. The authors call it "function-fix side effects": a visible error gets resolved by weakening or bypassing a security control. In their example, login was failing, so the agent added a route with a hard-coded email and password. The error went away. This pattern caused 100 of the 1,186 vulnerabilities, and 77% of those were rated critical or high.
+
+A freelancer paid a small flat fee to "fix the login error by tonight" has the same incentive the agent had. So the brief matters as much as the person. Ask for the cause to be found and explained, never only for the error to stop.
+
+## When a small freelance gig is enough, and when it isn't
+
+Plenty of problems don't need an audit. A layout that breaks on phones, a typo in an email template or a domain that won't connect are fair work for an inexpensive freelancer.
+
+The line is what the change can touch. Our rule: if the fix goes near who can log in, what they can see, or what they get charged, don't buy it as a gig.
+
+<Compare
+  title="Which kind of help to buy"
+  leftTitle="A small gig is fine"
+  rightTitle="Start with an audit"
+  left="Layout, copy and mobile display problems | Connecting a domain or an email sender | A page with no login behind it | A prototype with test data only"
+  right="Login, signup, roles or invitations | Payments, refunds or subscription status | Any table that holds customer data | The same bug returning after two or more fixes | Anything you're about to show an enterprise buyer or investor"
+  caption="Our assessment. The test is what the change can reach, not how small the bug looks."
+/>
+
+Before you hire anyone, try the free option once. [Lovable's own FAQ](https://docs.lovable.dev/introduction/faq) says to use the "Try to fix" button once or twice and then investigate, and to go back to an earlier version if a recent change broke something. If a rollback solves it, you've saved the fee.
+
+## What a vibe coding rescue service should deliver
+
+A rescue should produce a document before it produces code. If the first thing you receive is a changed app, you can't tell what was wrong, what was altered or what is still broken.
+
+<Flow
+  title="A vibe-coded app rescue, in order"
+  steps="Secure::Export the data, rotate exposed keys and pause risky features. | Audit*::Read the code and database rules. Change nothing. | Decide::Give each part a keep, fix or rebuild verdict. | Repair::Work down the list, worst first, on a separate copy. | Hand over::Tests on critical paths, notes, and accounts in your name."
+  caption="You should be able to stop after any step and keep what you've paid for."
+/>
+
+**The findings list** ranks each problem by severity, says where it is, and explains how to reproduce it. Raw scanner output isn't an audit. In the study above, AI auditors produced 11,150 raw reports, and after removing duplicates, testing and human review, 1,186 stood up. You're paying for that filtering. Our post on [security code audits](/blog/security-code-pattern-audits) covers how the triage works.
+
+**The verdict** should be per module. Screens are often worth keeping. The data model and the permission rules are where rebuilding is more likely to pay off, because everything else depends on them. Be skeptical of a full-rewrite quote from someone who hasn't opened the repository.
+
+**The questions** are the part most buyers don't expect. In September 2026, engineer Yves Habchi [described taking over an education platform](https://www.habchy.dev/writing/renovating-a-vibe-coded-app) built in Lovable. An agent-run audit returned 319 findings, 29 of them critical. Among the security problems, a student could create a school and become its administrator.
+
+The more telling problem was that four separate pieces of code calculated a student's daily score, and two of them weighted the same input differently. Nothing said which was right. Habchi sent it back to the client as a product question, because choosing one would change children's grades.
+
+That is what a good hire looks like. Someone who silently picks a formula has made a business decision for you and not mentioned it.
+
+<KeyLine>Judge a developer by the questions they send back after reading your code, not by how fast they quote.</KeyLine>
+
+## What it costs to fix a vibe-coded app
+
+We know of no independent price data. Every figure here comes from a company that sells the service, as of December 2026:
+
+| What you're buying | Published price | Source |
+|---|---|---|
+| Entry-level audit | From $199, 3 business days | [Valletta Software](https://vallettasoftware.com/vibe-coding-cleanup) |
+| Lovable security audit | $1,000, about 5 business days, credited toward repairs | [RapidDevelopers](https://www.rapidevelopers.com/lovable-security-audit) |
+| Technical assessment | About $1,500 to $5,000, labeled illustrative | [ISHIR](https://securityboulevard.com/2026/11/how-much-does-it-cost-to-fix-a-vibe-coded-application-in-2027/) |
+| Full rescue | $25,000 to $50,000 for most apps, 4 to 8 weeks | [Justin McKelvey](https://justinmckelvey.com/blog/vibe-coded-app-audit-cost) |
+
+The gap between the first row and the last is the reason to buy the audit separately. Until someone has read the code, a repair quote is a guess, and the risk in that guess gets priced into your bill or cut from the scope.
+
+A low audit price isn't a bad sign by itself. Ask what's behind it: who reads the code, whether they check database rules by hand, and whether you can take the report to another developer. A credit toward repairs is fair, but it also gives the auditor a reason to find repairs.
+
+## Where to find a Lovable, Bolt or Replit developer for hire
+
+**Lovable** has an official route. Its [partner program](https://lovable.dev/blog/introducing-lovable-partner-program), announced in September 2026, certifies people based on projects they've shipped, and its [hiring guide](https://lovable.dev/guides/how-to-hire-a-lovable-expert) suggests shortlisting two or three. Know the limits:
+
+- [The directory](https://lovable.dev/partners/partner-directory) says partners supply their own information and that Lovable doesn't guarantee its accuracy.
+- Lovable says it isn't responsible for the work, pricing or delivery.
+- Experts earn a 10% commission on Business accounts they refer, so ask directly if you want neutral advice on whether to stay on the platform.
+
+**Replit** used to point people to its Bounties page. When we checked on December 28, 2026, that address redirected to a Replit hiring page on Contra, a freelance marketplace.
+
+**Bolt** had no expert directory in its help center when we looked, so you'll be searching general marketplaces or hiring a firm.
+
+Platform experience matters less than it sounds. Building new apps in Lovable and repairing a live one are different skills. Under the surface you probably have a React app and a Postgres database, often [Supabase](/blog/supabase-for-enterprise). For a rescue, we'd take someone who has run that stack in production over someone who is quick with the builder.
+
+## What access to give a developer, and what to hold back
+
+Nobody needs your password, and an auditor doesn't need to be able to change anything. Set this up before the first call:
+
+1. **Code.** Connect the project to GitHub under an account you own. GitHub [doesn't offer read-only access](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository) to a private repository owned by a personal account, so put it in a GitHub organization and grant read access there.
+2. **Branches.** Lovable [syncs both ways](https://docs.lovable.dev/integrations/github) with its active branch, and Bolt [checks GitHub every 30 seconds](https://support.bolt.new/integrations/git) for outside changes. Repairs belong on a separate branch, or they'll land in your project as soon as they're pushed.
+3. **Builder.** In Lovable, the "Can view" role is [available on paid plans](https://docs.lovable.dev/features/share-project). In Replit, don't post the private join link anywhere: it [grants edit access](https://docs.replit.com/build/invite-teammates) to whoever has it.
+4. **Database.** On Supabase, the read-only role [exists only on Team and Enterprise plans](https://supabase.com/docs/guides/platform/access-control), and the Developer role can read the service key. That key [bypasses every row-level security policy](https://supabase.com/docs/guides/getting-started/api-keys), the rules that decide who sees which rows. On a smaller plan, share the schema and policies, or a copy with fake data.
+5. **Backup.** Take your own export first. Lovable Cloud [keeps daily backups for about 14 days](https://docs.lovable.dev/features/database-backups) but can't take one on demand. Supabase [backs up paid plans daily](https://supabase.com/docs/guides/platform/backups) and tells free-tier users to export their own. Neither one's database backup includes uploaded files.
+
+When the work ends, remove the access and rotate any key the developer could see. That's routine and shouldn't offend anyone.
+
+## Seven questions to ask before you hire
+
+Send these in writing. The answers sort candidates quickly.
+
+1. **What will I have at the end of the first week?** You want "a written report", not "a working app".
+2. **How will you check that one customer can't see another's data?** A good answer involves two test accounts and trying to break in, not only running a scanner. Lovable's documentation says its checks [can't replace a full security review](https://docs.lovable.dev/features/security).
+3. **Where will you make changes?** On a branch or a copy, never straight in the live app.
+4. **What would make you recommend a rebuild?** Look for specific conditions, such as a data model that can't separate customers.
+5. **Which tests will you leave behind?** At minimum: signup, the main thing your app does, and payment. Those keep running [after launch](/blog/post-launch-test-plan).
+6. **Will you use AI tools, and who reviews the output?** "Yes, and I read every change" is a perfectly good answer.
+7. **Who owns the accounts?** You do: code, hosting, database, domain and Stripe.
+
+Then use one decision rule. If a candidate promises a fixed price for the whole repair before seeing the code, or can't describe how they'd test access between two users, move on.
+
+## Fixing a vibe-coded app: common questions
+
+### Can another developer take over my Lovable app?
+
+Yes. The code syncs to GitHub and is ordinary web code. Allow time for orientation: Habchi reported two days just to get the inherited app running locally, with 132 database migration files.
+
+### Who can fix my Replit app if the original builder is gone?
+
+Any experienced web developer, provided you control the Replit workspace, the database and the domain. Confirm you can log in to all three before you start interviewing. Recovering a lost account can take longer than fixing the bug.
+
+### Should I keep prompting while someone audits the app?
+
+No. Freeze changes until the report arrives. Otherwise the findings describe an app that no longer exists.
+
+If the app has turned into a real product, the repair is also a good time to plan [the step from MVP to scale](/blog/mvp-to-scale-saas-journey). Our [engineering services](/services) cover audit, repair and rebuild work, and the [case studies](/portfolio) show the kind of production systems we build.
+
+## Related reading
+
+- [Claude Code for security code audits and CVE sweeps](/blog/security-code-pattern-audits)
+- [Supabase enterprise: pricing, RLS, pgvector and hosting](/blog/supabase-for-enterprise)
+- [From MVP to scale: a practical guide for SaaS founders](/blog/mvp-to-scale-saas-journey)
+
+---
+
+**Is an AI-built app misbehaving with real customers on it?** We read the code first, then give you a ranked list of problems and a keep, fix or rebuild verdict for each part. [Talk to a senior architect](/contact).
