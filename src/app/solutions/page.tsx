@@ -44,7 +44,7 @@ export default function SolutionsPage() {
         description="Start with an architecture assessment, or go straight to the program you need. Every solution is delivered by a senior team that stays accountable through production."
         aside={
           <ButtonLink href="/contact" variant="accent">
-            Schedule a briefing
+            Book a free 15-min call
           </ButtonLink>
         }
       />

@@ -11,7 +11,7 @@ import { BreadcrumbJsonLd, IndustryJsonLd } from "@/components/seo/json-ld";
 import { clip, ogDefaults, twitterDefaults } from "@/lib/seo";
 import { CaseStudyCard } from "@/components/sections/case-study-card";
 import { Approach } from "@/components/sections/approach";
-import { ContactForm } from "@/app/contact/contact-client";
+import { CalendlyEmbed } from "@/components/booking/calendly-embed";
 import { ButtonLink, Eyebrow, SectionHeader, Wrap } from "@/components/ui/primitives";
 
 interface PageProps {
@@ -70,7 +70,7 @@ export default async function IndustryPage({ params }: PageProps) {
               <p className="lede mt-8 max-w-xl text-paper/80 rise rise-2">{ind.lede}</p>
               <div className="mt-10 flex flex-wrap gap-3 rise rise-3">
                 <ButtonLink href="#consultation" variant="accent">
-                  Schedule a briefing
+                  Book a free 15-min call
                 </ButtonLink>
                 <ButtonLink href="#use-cases" variant="outline-inv">
                   Our solutions
@@ -207,18 +207,18 @@ export default async function IndustryPage({ params }: PageProps) {
         <Wrap className="py-20 md:py-28">
           <div className="grid grid-cols-12 gap-x-4 md:gap-x-12 gap-y-12">
             <div className="col-span-12 lg:col-span-4">
-              <Eyebrow className="mb-5">Executive briefing</Eyebrow>
+              <Eyebrow className="mb-5">Free 15-minute consultation</Eyebrow>
               <h2 className="display text-[clamp(2rem,3.4vw,3rem)] text-ink">
                 Discuss your {ind.name.toLowerCase()} systems with a senior architect.
               </h2>
               <p className="mt-5 text-[16px] leading-relaxed text-ink-soft">
-                Share your objectives and current systems landscape. A senior
-                architect will respond within one business day with an initial
-                perspective and proposed next steps.
+                Pick a time that suits you for a free 15-minute call. Bring your
+                objectives and current systems landscape. You leave with an
+                initial perspective and clear next steps.
               </p>
             </div>
-            <div className="col-span-12 lg:col-span-7 lg:col-start-6 bg-paper p-7 md:p-10">
-              <ContactForm industry={ind.slug} />
+            <div className="col-span-12 lg:col-span-7 lg:col-start-6 bg-paper p-3 md:p-6">
+              <CalendlyEmbed source={`industry-${ind.slug}`} />
             </div>
           </div>
         </Wrap>

@@ -37,7 +37,7 @@
 ## Company
 - [About](https://jayporelabs.com/about)
 - [Insights](https://jayporelabs.com/blog)
-- [Contact](https://jayporelabs.com/contact): yash@jayporelabs.com — a senior architect responds within one business day
+- [Contact](https://jayporelabs.com/contact): book a free 15-minute consultation (Calendly) or email yash@jayporelabs.com
 
 ## Guides: open-source AI for enterprise
 - [Top 10 open-source AI GitHub repos for enterprise](https://jayporelabs.com/blog/top-open-source-ai-github-repos-enterprise): licensing, use cases by industry, evaluation checklist

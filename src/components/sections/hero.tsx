@@ -22,7 +22,7 @@ export function Hero() {
             </p>
             <div className="mt-10 flex flex-wrap gap-3 rise rise-3">
               <ButtonLink href="/contact" variant="accent">
-                Schedule a briefing
+                Book a free 15-min call
               </ButtonLink>
               <ButtonLink href="/portfolio" variant="outline-inv">
                 View case studies

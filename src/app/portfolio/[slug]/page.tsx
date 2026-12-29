@@ -183,7 +183,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
       <CtaBand
         title="Facing a similar challenge?"
-        body="Speak with a senior architect. We respond to every inquiry within one business day."
+        body="Book a free 15-minute consultation with a senior architect."
       />
     </>
   );
