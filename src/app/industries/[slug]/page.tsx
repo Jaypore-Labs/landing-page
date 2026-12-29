@@ -91,7 +91,7 @@ export default async function IndustryPage({ params }: PageProps) {
               </div>
               {ind.compliance && (
                 <div className="mt-6">
-                  <ComplianceBadgeRow marks={ind.compliance} size={76} badgeClassName="text-paper" />
+                  <ComplianceBadgeRow marks={ind.compliance} size={58} badgeClassName="text-paper" />
                 </div>
               )}
             </div>

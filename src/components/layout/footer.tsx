@@ -71,7 +71,7 @@ export function Footer() {
               />
             </a>
             <div className="mt-6">
-              <ComplianceBadgeRow size={64} badgeClassName="text-paper" />
+              <ComplianceBadgeRow size={52} badgeClassName="text-paper" />
             </div>
           </div>
 
