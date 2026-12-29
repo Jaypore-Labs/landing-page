@@ -1,18 +1,19 @@
 /**
- * Hero diagram — an enterprise systems map: core systems connected through a
- * governed integration layer, with live data flowing along each connector.
+ * Hero diagram: the systems we design, modernize and integrate (customer apps,
+ * CRM, ERP, data & AI, legacy core, cloud & security) joined through a governed,
+ * audited integration layer, with live data flowing along each connector.
  * Pure SVG (no image assets); animation is CSS and honors reduced motion.
  */
 const C = 260; // center
 const R = 188; // orbit radius
 
 const nodes = [
-  { label: "Customer portals", tag: "Experience", angle: -90 },
+  { label: "Customer apps", tag: "Web & mobile", angle: -90 },
   { label: "CRM", tag: "Sales & service", angle: -30 },
   { label: "ERP", tag: "Finance & ops", angle: 30 },
-  { label: "Data platform", tag: "Analytics", angle: 90 },
+  { label: "Data & AI", tag: "Analytics · models", angle: 90 },
   { label: "Legacy core", tag: "System of record", angle: 150 },
-  { label: "Cloud & security", tag: "Infrastructure", angle: 210 },
+  { label: "Cloud & security", tag: "Compliance-ready", angle: 210 },
 ].map((n, i) => {
   const rad = (n.angle * Math.PI) / 180;
   return { ...n, i, x: C + R * Math.cos(rad), y: C + R * Math.sin(rad) };
@@ -30,8 +31,9 @@ export function SystemsDiagram() {
       >
         <title id="sysmap-title">Enterprise systems connected through an integration layer</title>
         <desc id="sysmap-desc">
-          Customer portals, CRM, ERP, data platform, legacy core systems and cloud infrastructure,
-          all connected through a governed integration and API layer.
+          Customer web and mobile apps, CRM, ERP, data and AI models, legacy core systems and
+          compliance-ready cloud infrastructure, all connected through a governed, audited
+          integration and API layer.
         </desc>
         <defs>
           <pattern id="sysmap-dots" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -70,8 +72,8 @@ export function SystemsDiagram() {
 
         {/* integration hub */}
         <g>
-          <rect x={C - 74} y={C - 50} width="148" height="100" fill="#0B0B0B" stroke="#FF4D1F" strokeWidth="1.5" />
-          <rect x={C - 74} y={C - 50} width="148" height="4" fill="#FF4D1F" />
+          <rect x={C - 84} y={C - 50} width="168" height="100" fill="#0B0B0B" stroke="#FF4D1F" strokeWidth="1.5" />
+          <rect x={C - 84} y={C - 50} width="168" height="4" fill="#FF4D1F" />
           <text x={C} y={C - 12} textAnchor="middle" fill="#F5F0E8" fontSize="15" fontWeight="600">
             Integration layer
           </text>
@@ -79,7 +81,7 @@ export function SystemsDiagram() {
             APIS · EVENTS · DATA
           </text>
           <text x={C} y={C + 30} textAnchor="middle" fill="#FF4D1F" fontSize="10.5" letterSpacing="1.2">
-            GOVERNED
+            GOVERNED · AUDITED
           </text>
         </g>
 
@@ -87,18 +89,18 @@ export function SystemsDiagram() {
         {nodes.map((n) => (
           <g key={n.label}>
             <rect
-              x={n.x - 72}
+              x={n.x - 78}
               y={n.y - 24}
-              width="144"
+              width="156"
               height="48"
               fill="#141414"
               stroke="rgba(245,240,232,0.28)"
             />
-            <circle cx={n.x - 58} cy={n.y} r="3.5" fill="#FF4D1F" className="sysmap-pulse" style={{ animationDelay: `${n.i * 0.4}s` }} />
-            <text x={n.x - 48} y={n.y - 3} fill="#F5F0E8" fontSize="13" fontWeight="600">
+            <circle cx={n.x - 64} cy={n.y} r="3.5" fill="#FF4D1F" className="sysmap-pulse" style={{ animationDelay: `${n.i * 0.4}s` }} />
+            <text x={n.x - 54} y={n.y - 3} fill="#F5F0E8" fontSize="13" fontWeight="600">
               {n.label}
             </text>
-            <text x={n.x - 48} y={n.y + 13} fill="#8F887D" fontSize="9.5" letterSpacing="0.9">
+            <text x={n.x - 54} y={n.y + 13} fill="#8F887D" fontSize="9.5" letterSpacing="0.9">
               {n.tag.toUpperCase()}
             </text>
           </g>
