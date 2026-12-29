@@ -36,6 +36,24 @@ const columns = [
   },
 ];
 
+const recognitionBadges = [
+  {
+    href: "https://revenuebase.ai/companies/ai-product-design-firms/india/jaipur",
+    src: "https://revenuebase.ai/companies/profiles/jayporelabs/recognition-companies-ai-product-design-firms-india-jaipur-20261106-dba5ae372194a038efaac591f701239e4d3364516f8b627482f3f9a83cdece40.svg",
+    alt: "Jaypore Labs listed #7 on AI product design firms, November 6, 2026",
+  },
+  {
+    href: "https://revenuebase.ai/companies/custom-ai-model-builders/india/jaipur",
+    src: "https://revenuebase.ai/companies/profiles/jayporelabs/recognition-companies-custom-ai-model-builders-india-jaipur-20261106-ced8fd0544e1454eb111be38bbfc488d10cce02e46214c3730d83e31d1b3157e.svg",
+    alt: "Jaypore Labs listed #7 on Custom AI model builders, November 6, 2026",
+  },
+  {
+    href: "https://revenuebase.ai/companies/list-ai-companies/india/jaipur",
+    src: "https://revenuebase.ai/companies/profiles/jayporelabs/recognition-companies-list-ai-companies-india-jaipur-20261105-a7bb178ad3c9bf8749b2b4a2753583af765a3f472d594555314c3dba99554105.svg",
+    alt: "Jaypore Labs listed #9 on List AI companies, November 5, 2026",
+  },
+];
+
 export function Footer() {
   return (
     <footer className="palette-classic bg-ink-deep text-paper border-t border-line-inv">
@@ -54,22 +72,27 @@ export function Footer() {
               Headquartered in {siteConfig.location}. Serving clients in{" "}
               {siteConfig.regions.join(", ")}.
             </p>
-            <a
-              href="https://revenuebase.ai/companies/ai-product-design-firms/india/jaipur"
-              target="_blank"
-              rel="nofollow noopener"
-              className="mt-8 inline-block"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://revenuebase.ai/companies/profiles/jayporelabs/recognition-companies-ai-product-design-firms-india-jaipur-20261106-dba5ae372194a038efaac591f701239e4d3364516f8b627482f3f9a83cdece40.svg"
-                alt="Jaypore Labs listed #7 on AI product design firms, November 6, 2026"
-                width={220}
-                height={319}
-                loading="lazy"
-                className="w-[150px] h-auto"
-              />
-            </a>
+            <div className="mt-8 flex flex-wrap items-start gap-3">
+              {recognitionBadges.map((b) => (
+                <a
+                  key={b.href}
+                  href={b.href}
+                  target="_blank"
+                  rel="nofollow noopener"
+                  className="inline-block"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={b.src}
+                    alt={b.alt}
+                    width={220}
+                    height={319}
+                    loading="lazy"
+                    className="w-[96px] sm:w-[110px] h-auto"
+                  />
+                </a>
+              ))}
+            </div>
             <div className="mt-6">
               <ComplianceBadgeRow size={52} badgeClassName="text-paper" />
             </div>
