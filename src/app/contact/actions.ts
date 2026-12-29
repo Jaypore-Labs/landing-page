@@ -142,6 +142,6 @@ async function emailOnly(record: Parameters<typeof notifyInquiry>[0], reason: st
   }
   return {
     ok: false,
-    message: "We could not send your message. Please email us directly at hello@jayporelabs.com.",
+    message: "We could not send your message. Please email us directly at yash@jayporelabs.com.",
   };
 }

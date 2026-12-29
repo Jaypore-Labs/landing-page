@@ -6,7 +6,7 @@ export const siteConfig = {
   // Short, magnetic line used in hero + OG cards
   pitch: "We help enterprises design, modernize and integrate their core platforms.",
   url: "https://jayporelabs.com",
-  email: "hello@jayporelabs.com",
+  email: "yash@jayporelabs.com",
   phone: "+91 XXXXXXXXXX",
   location: "India",
   regions: ["North America", "Europe", "Middle East", "APAC"],
