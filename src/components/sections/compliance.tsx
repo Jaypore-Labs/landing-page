@@ -26,7 +26,7 @@ export function Compliance({
               key={c.mark}
               className="flex flex-col border-r border-b border-line-strong bg-paper p-8 md:p-10"
             >
-              <ComplianceBadge mark={c.mark} size={104} />
+              <ComplianceBadge mark={c.mark} size={76} />
               <h3 className="display mt-6 text-[1.6rem] text-ink">{c.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{c.summary}</p>
               <div className="mt-8 border-t border-line pt-6">

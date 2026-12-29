@@ -42,15 +42,13 @@ export function ComplianceBadge({
 }) {
   return (
     <svg
-      viewBox="0 0 120 120"
+      viewBox="24 22 72 82"
       width={size}
-      height={size}
+      height={Math.round((size * 82) / 72)}
       role="img"
       aria-label={`${mark} readiness`}
       className={`shrink-0 text-ink ${className}`}
     >
-      <circle cx="60" cy="60" r="57" fill="none" stroke="var(--accent)" strokeWidth="2.5" />
-      <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1" />
       {icons[mark]}
       <text x="60" y="88" textAnchor="middle" fontSize="15" fontWeight="700" letterSpacing="0.5" fill="currentColor" fontFamily="inherit">
         {mark}
@@ -82,7 +80,7 @@ export function ComplianceBadgeRow({
     <Link
       href={href}
       aria-label={`Compliance readiness: ${marks.join(", ")}`}
-      className={`inline-flex flex-wrap items-center gap-3 transition-opacity hover:opacity-85 ${className}`}
+      className={`inline-flex flex-wrap items-center gap-6 transition-opacity hover:opacity-85 ${className}`}
     >
       {marks.map((m) => (
         <ComplianceBadge key={m} mark={m} size={size} className={badgeClassName} />
