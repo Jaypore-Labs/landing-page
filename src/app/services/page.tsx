@@ -4,6 +4,8 @@ import { pageInsights } from "@/data/related-insights";
 import { PageHero } from "@/components/layout/page-hero";
 import { ServicesDetail } from "@/components/sections/services-list";
 import { Capabilities } from "@/components/sections/capabilities";
+import { Compliance } from "@/components/sections/compliance";
+import { TechLogoGrid } from "@/components/sections/tech-logos";
 import { Industries } from "@/components/sections/industries";
 import { Approach } from "@/components/sections/approach";
 import { ButtonLink, CtaBand, SectionHeader, Wrap } from "@/components/ui/primitives";
@@ -29,6 +31,9 @@ export const metadata: Metadata = {
     "desktop application development",
     "cloud architecture consulting",
     "AI integration services",
+    "HIPAA compliant software development",
+    "SOC 2 readiness",
+    "GDPR compliance software",
   ],
   alternates: { canonical: `${siteConfig.url}/services` },
   openGraph: { ...ogDefaults,
@@ -70,6 +75,7 @@ export default function ServicesPage() {
 
       <ServicesDetail />
       <Capabilities />
+      <Compliance />
 
       {/* Engagement models */}
       <section className="bg-paper-deep border-b border-line">
@@ -110,7 +116,8 @@ export default function ServicesPage() {
             title="Proven, vendor-neutral technology."
             intro="Selected for longevity, security and fit with your existing technology estate."
           />
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-8 border-t border-line pt-10">
+          <TechLogoGrid />
+          <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-8 mt-14 border-t border-line pt-10">
             {techGroups.map((g) => (
               <div key={g.cat}>
                 <dt className="eyebrow text-ink-mute">{g.cat}</dt>

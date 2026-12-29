@@ -186,7 +186,7 @@ export const faq = [
   {
     question: "How do you handle security and compliance?",
     answer:
-      "Security and compliance are designed in from the first release: access control, audit trails, encryption and data residency aligned to your policies. We have delivered clinical software used by more than 100 doctors under European data-protection requirements, and design to HIPAA and GDPR requirements where they apply.",
+      "Security and compliance are designed in from the first release: access control, audit trails, encryption and data residency aligned to your policies. We have delivered clinical software used by more than 100 doctors under European data-protection requirements, and build to HIPAA, SOC 2 and GDPR requirements where they apply: the technical controls, the audit evidence and the documentation your compliance team and auditor need. We are not an auditor and do not issue certifications.",
   },
   {
     question: "Do you support systems after go-live?",
@@ -199,6 +199,50 @@ export const faq = [
       "You work directly with senior architects and engineers rather than a leveraged delivery pyramid. Senior teams mean faster decisions, clear accountability and lower overhead, with the same standards of governance and documentation.",
   },
 ];
+
+// Compliance readiness: what we build and support. We are not an auditor and
+// hold none of these certifications ourselves; never word this as a seal.
+export const complianceReadiness = [
+  {
+    mark: "HIPAA",
+    title: "HIPAA-ready software",
+    summary:
+      "For products and internal systems that create, store or move protected health information.",
+    build: [
+      "Role-based access and minimum-necessary data views",
+      "Audit logs of who viewed or changed PHI, kept tamper-evident",
+      "Encryption in transit and at rest, with managed keys",
+      "Hosting and vendors chosen to sign a BAA",
+      "Backup, restore and breach-response runbooks",
+    ],
+  },
+  {
+    mark: "SOC 2",
+    title: "SOC 2 readiness",
+    summary:
+      "For SaaS teams whose enterprise buyers ask for a SOC 2 Type I or Type II report.",
+    build: [
+      "Access reviews, SSO and least-privilege permissions",
+      "Change management: reviewed pull requests and gated deploys",
+      "Logging, monitoring and alerting with incident records",
+      "Vendor inventory, data flows and system descriptions",
+      "Evidence collection your auditor and compliance tooling can read",
+    ],
+  },
+  {
+    mark: "GDPR",
+    title: "GDPR compliance readiness",
+    summary:
+      "For systems that handle personal data of people in the EU and UK.",
+    build: [
+      "Data mapping: what personal data lives where, and why",
+      "Consent capture and records you can prove later",
+      "Export and deletion flows for data subject requests",
+      "Retention rules enforced in code, not in a policy document",
+      "EU data residency and processor agreements where required",
+    ],
+  },
+] as const;
 
 // What you actually get — deliverables matrix
 export const capabilities = [
