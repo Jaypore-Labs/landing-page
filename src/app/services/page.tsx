@@ -13,7 +13,7 @@ import {
   BreadcrumbJsonLd,
   ServicesJsonLd,
 } from "@/components/seo/json-ld";
-import { engagementModels, siteConfig, technologies } from "@/data/site";
+import { engagementModels, siteConfig } from "@/data/site";
 import { ogDefaults, twitterDefaults } from "@/lib/seo";
 
 const desc =
@@ -48,11 +48,6 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  const techGroups = Array.from(new Set(technologies.map((t) => t.category))).map((cat) => ({
-    cat,
-    items: technologies.filter((t) => t.category === cat).map((t) => t.name),
-  }));
-
   return (
     <>
       <ServicesJsonLd />
@@ -113,18 +108,10 @@ export default function ServicesPage() {
         <Wrap className="py-20 md:py-28">
           <SectionHeader
             eyebrow="Technology"
-            title="Proven, vendor-neutral technology."
-            intro="Selected for longevity, security and fit with your existing technology estate."
+            title="The platforms and models we build on."
+            intro="We work across the major clouds and AI model providers, and in the stack you already run."
           />
           <TechLogoGrid />
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-8 mt-14 border-t border-line pt-10">
-            {techGroups.map((g) => (
-              <div key={g.cat}>
-                <dt className="eyebrow text-ink-mute">{g.cat}</dt>
-                <dd className="mt-3 text-[16px] leading-relaxed text-ink">{g.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
         </Wrap>
       </section>
 
