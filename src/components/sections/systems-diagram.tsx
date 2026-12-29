@@ -104,8 +104,7 @@ export function SystemsDiagram() {
           </g>
         ))}
       </svg>
-      <figcaption className="mt-4 flex items-center justify-between border-t border-line-inv pt-4 text-xs text-paper-dim">
-        <span>Fig. 01 — Target architecture</span>
+      <figcaption className="mt-4 flex items-center justify-end border-t border-line-inv pt-4 text-xs text-paper-dim">
         <span className="flex items-center gap-2">
           <span aria-hidden className="h-[2px] w-4 bg-accent" />
           Live data flow
