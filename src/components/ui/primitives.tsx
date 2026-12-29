@@ -164,7 +164,7 @@ export function ArrowLink({
 /** Closing call-to-action band used at the bottom of pages. */
 export function CtaBand({
   title = "Planning a modernization or a new platform?",
-  body = "Speak with a senior architect about your systems, constraints and objectives. We respond to every inquiry within one business day.",
+  body = "Book a free 15-minute consultation with a senior architect to talk through your systems, constraints and objectives.",
 }: {
   title?: string;
   body?: string;
@@ -183,7 +183,7 @@ export function CtaBand({
           </div>
           <div className="col-span-12 lg:col-span-4 flex lg:justify-end">
             <ButtonLink href="/contact" variant="primary">
-              Schedule a briefing
+              Book a free 15-min call
             </ButtonLink>
           </div>
         </div>

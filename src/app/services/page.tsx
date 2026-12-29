@@ -63,7 +63,7 @@ export default function ServicesPage() {
         description="We help organizations decide what to build, modernize or integrate, then deliver and operate it, with the same senior team throughout."
         aside={
           <div className="flex flex-wrap gap-3 lg:justify-end">
-            <ButtonLink href="/contact" variant="accent">Schedule a briefing</ButtonLink>
+            <ButtonLink href="/contact" variant="accent">Book a free 15-min call</ButtonLink>
           </div>
         }
       />

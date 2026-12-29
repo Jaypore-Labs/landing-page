@@ -7,6 +7,7 @@ export const siteConfig = {
   pitch: "We help enterprises design, modernize and integrate their core platforms.",
   url: "https://jayporelabs.com",
   email: "yash@jayporelabs.com",
+  bookingUrl: "https://calendly.com/yash-jayporelabs/free-15-minute-consultation",
   phone: "+91 XXXXXXXXXX",
   location: "India",
   regions: ["North America", "Europe", "Middle East", "APAC"],

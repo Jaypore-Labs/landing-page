@@ -29,8 +29,8 @@ const sections = [
     h: "What this page covers",
     p: (
       <>
-        This policy covers <strong>jayporelabs.com</strong>, the contact form on
-        this site, and the data we receive when you email us or work with us on
+        This policy covers <strong>jayporelabs.com</strong>, consultations booked
+        through this site, and the data we receive when you email us or work with us on
         an engagement. If you have a question that isn&apos;t answered here,
         write to <a href={`mailto:${siteConfig.email}`} className="text-ink link-underline">{siteConfig.email}</a>.
       </>
@@ -40,9 +40,12 @@ const sections = [
     h: "What we collect on the site",
     p: (
       <>
-        <strong>Contact form.</strong> Name, email, company (optional), and
-        whatever you write in the message field. Stored in our Supabase
-        database for as long as we&apos;re in conversation, then archived.
+        <strong>Consultation bookings.</strong> When you book a call, the
+        scheduler is provided by Calendly, which collects your name, email,
+        the time you choose and anything you add to the booking. Calendly
+        processes that data under{" "}
+        <a href="https://calendly.com/privacy" target="_blank" rel="noopener noreferrer" className="text-accent-ink underline underline-offset-4">its own privacy policy</a>.
+        We use it only to hold the meeting and follow up with you.
         <br />
         <br />
         <strong>Analytics.</strong> Anonymous page views and Core Web Vitals via{" "}
@@ -62,7 +65,7 @@ const sections = [
     p: (
       <>
         We don&apos;t sell your data. We don&apos;t share it with advertisers.
-        We don&apos;t run third-party trackers beyond the analytics tools above.
+        We don&apos;t run third-party trackers beyond the analytics tools above and the Calendly scheduler on booking pages.
         We don&apos;t train AI models on inquiries or engagement data.
       </>
     ),

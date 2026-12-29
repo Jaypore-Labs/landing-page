@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/site";
 import { ogDefaults, twitterDefaults } from "@/lib/seo";
 
 const desc =
-  "Speak with a senior architect about enterprise architecture, modernization, systems integration or a new platform. We respond within one business day.";
+  "Speak with a senior architect about enterprise architecture, modernization, systems integration or a new platform. Book a free 15-minute consultation online.";
 
 export const metadata: Metadata = {
   title: "Contact a Senior Software Architect",

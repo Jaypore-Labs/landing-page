@@ -64,7 +64,7 @@ export default function PortfolioPage() {
 
       <CtaBand
         title="Planning something similar?"
-        body="Speak with a senior architect about your systems and objectives. We respond to every inquiry within one business day."
+        body="Speak with a senior architect about your systems and objectives. Book a free 15-minute consultation."
       />
     </>
   );
