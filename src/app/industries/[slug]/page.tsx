@@ -1,3 +1,4 @@
+import { ComplianceBadgeRow } from "@/components/ui/compliance-badge";
 import { Metadata } from "next";
 import { RelatedInsights } from "@/components/sections/related-insights";
 import { industryInsights } from "@/data/related-insights";
@@ -88,6 +89,11 @@ export default async function IndustryPage({ params }: PageProps) {
                   ))}
                 </ul>
               </div>
+              {ind.compliance && (
+                <div className="mt-6">
+                  <ComplianceBadgeRow marks={ind.compliance} size={76} badgeClassName="text-paper" />
+                </div>
+              )}
             </div>
           </div>
         </Wrap>

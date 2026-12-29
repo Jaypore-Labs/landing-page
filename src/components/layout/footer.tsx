@@ -4,6 +4,7 @@ import { solutions } from "@/data/solutions";
 import { industries } from "@/data/industries";
 import { Wordmark } from "./wordmark";
 import { Wrap } from "@/components/ui/primitives";
+import { ComplianceBadgeRow } from "@/components/ui/compliance-badge";
 
 const columns = [
   {
@@ -69,6 +70,9 @@ export function Footer() {
                 className="w-[150px] h-auto"
               />
             </a>
+            <div className="mt-6">
+              <ComplianceBadgeRow size={64} badgeClassName="text-paper" />
+            </div>
           </div>
 
           {columns.map((col) => (

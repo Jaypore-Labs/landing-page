@@ -26,6 +26,8 @@ export type Industry = {
   faq: { q: string; a: string }[];
   /** Related case-study slugs (only where genuinely relevant). */
   caseStudies?: string[];
+  /** Readiness badges shown on the page (our marks, not certifications). */
+  compliance?: ("HIPAA" | "SOC 2" | "GDPR")[];
   keywords: string[];
 };
 
@@ -47,6 +49,7 @@ const commonFaq = {
 export const industries: Industry[] = [
   {
     slug: "healthcare",
+    compliance: ["HIPAA", "GDPR"],
     name: "Healthcare",
     short: "EHR integration, clinical platforms and data for provider networks.",
     headline: "Clinical, operational and financial systems that finally work as one.",
@@ -85,6 +88,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "financial-services",
+    compliance: ["SOC 2", "GDPR"],
     name: "Financial Services",
     short: "Core system integration, data platforms and auditable workflows.",
     headline: "Modern financial platforms built around the core systems you can't switch off.",
@@ -122,6 +126,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "insurance",
+    compliance: ["SOC 2", "GDPR"],
     name: "Insurance",
     short: "Policy, claims and distribution systems, modernized and connected.",
     headline: "Modernize core insurance systems without stopping the business.",
@@ -159,6 +164,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "legal",
+    compliance: ["SOC 2", "GDPR"],
     name: "Legal & Professional Services",
     short: "Matter, document and knowledge platforms integrated across the firm.",
     headline: "Firm-wide platforms for matters, documents and knowledge.",
