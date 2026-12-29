@@ -53,6 +53,22 @@ export function Footer() {
               Headquartered in {siteConfig.location}. Serving clients in{" "}
               {siteConfig.regions.join(", ")}.
             </p>
+            <a
+              href="https://revenuebase.ai/companies/ai-product-design-firms/india/jaipur"
+              target="_blank"
+              rel="nofollow noopener"
+              className="mt-8 inline-block"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://revenuebase.ai/companies/profiles/jayporelabs/recognition-companies-ai-product-design-firms-india-jaipur-20261106-dba5ae372194a038efaac591f701239e4d3364516f8b627482f3f9a83cdece40.svg"
+                alt="Jaypore Labs listed #7 on AI product design firms, November 6, 2026"
+                width={220}
+                height={319}
+                loading="lazy"
+                className="w-[150px] h-auto"
+              />
+            </a>
           </div>
 
           {columns.map((col) => (
