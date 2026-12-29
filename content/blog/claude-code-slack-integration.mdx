@@ -1,22 +1,27 @@
 ---
-title: "Slack MCP for Claude Code: setup, scopes, and workflows"
-description: "Add Slack's official MCP server to Claude Code with the plugin or claude mcp add, finish OAuth with /mcp, get admin approval, then search, summarize, and draft."
+title: "Claude Code Slack integration: MCP setup and scopes"
+description: "Connect Claude Code to Slack with the official MCP plugin or your own Slack app, fix the dynamic client registration error, and block sends by default."
 date: "2026-05-15"
-updated: "2026-11-27"
+updated: "2026-12-29"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["Claude Code", "Slack", "MCP", "Productivity", "Integrations"]
+takeaways:
+  - "Install Slack's official plugin and sign in with /mcp. It ships with the OAuth client details that a bare claude mcp add command lacks."
+  - "Slack has no dynamic client registration, so connecting without the plugin or the claude.ai connector means bringing your own Slack app and client ID."
+  - "Deny the send, schedule and reaction tools in Claude Code settings. Let the agent search, read and draft, and keep a person on the send button."
+  - "The earlier Claude Code in Slack app is retired. Starting work from a Slack channel now means Claude Tag, on Claude Team and Enterprise plans."
 ---
 
-In teams that ship fast, Slack is where work-in-progress actually gets discussed. Tickets and PRs are the formal record; Slack is where the problem-solving happens. That makes it one of the most useful things to connect to a coding agent: search, summaries, and drafts in a single prompt, without leaving the terminal.
+To connect Claude Code to Slack, install Slack's official plugin by running `/plugin marketplace add slackapi/slack-skills-plugin` and then `/plugin install slack@slack`, and sign in with `/mcp`. The plugin points Claude Code at Slack's hosted MCP server, `https://mcp.slack.com/mcp`, with the OAuth client already filled in, so the only other thing you need is a workspace admin who has approved it.
 
-This guide covers the official Slack MCP server: the exact setup commands for Claude Code, what your workspace admin has to approve, how to check it works, and the trust rules we apply before anyone lets an agent near a shared workspace.
+Two pieces of common advice no longer work, and an earlier version of this guide carried both. Adding the server with a plain `claude mcp add` and only the URL can't complete sign-in, because Slack needs a client ID up front. And the old Claude Code in Slack app, where you mentioned @Claude to start a coding session, has been [retired](https://code.claude.com/docs/en/slack). Both have replacements, covered below.
 
-## Quick setup
+Setup is the easy part. What deserves your time is deciding what an agent may do in a workspace full of other people's messages.
 
-Slack documents two routes for Claude Code in its [guide to connecting harnesses](https://docs.slack.dev/ai/slack-mcp-server/connect-to-harnesses). Pick one.
+## Set up the Slack plugin for Claude Code
 
-**Option A: the Slack plugin (Slack's recommended route).** Run these inside a Claude Code session:
+Run these inside a Claude Code session:
 
 ```
 /plugin marketplace add slackapi/slack-skills-plugin
@@ -24,175 +29,247 @@ Slack documents two routes for Claude Code in its [guide to connecting harnesses
 /mcp
 ```
 
-The plugin configures the Slack MCP server for you. `/mcp` completes the OAuth sign-in.
+`/mcp` opens the server list. If Slack isn't there yet, restart Claude Code. Select the Slack server, and your browser opens Slack's consent screen. Read the permissions before you approve them.
 
-**Option B: one CLI command.** From your shell:
+Then check the connection from your shell with `claude mcp list`, and try a read-only prompt you can verify by hand:
+
+```
+Search Slack for messages in #engineering from the last 24 hours
+that mention "deploy". Summarize them in five bullets with links.
+```
+
+If the links open real messages, you're connected. Don't test by sending something.
+
+Three details from [Slack's plugin documentation](https://docs.slack.dev/ai/slack-skills-plugin) save trouble later:
+
+- **Turn on auto-update.** Run `/plugin`, open Marketplaces, select `slack`, and enable it. Otherwise you update by hand.
+- **Install one copy only.** The plugin is also on the official Claude marketplace as `slack@claude-plugins-official`, where releases arrive about a week later. Slack says not to install it from both.
+- **It adds skills too.** Beyond the MCP connection you get skills for searching Slack, writing messages and building Slack apps.
+
+If you don't have Claude Code running yet, start with [how to install Claude Code](/blog/how-to-install-claude-code).
+
+## Which Slack connection to use: plugin, connector or your own app
+
+There are three ways to give Claude Code access to Slack, plus one product that works the other way round.
+
+| Route | Good fit | What to know |
+| --- | --- | --- |
+| Slack plugin | Individual engineers and most teams | Slack's client ID is built in. Each developer installs it and signs in. |
+| Slack connector on claude.ai | Claude Team and Enterprise organizations that want central tool controls | Appears in Claude Code automatically, but [only with a claude.ai subscription login](https://code.claude.com/docs/en/mcp), not with an API key, Amazon Bedrock or Google Cloud's Agent Platform. |
+| Your own Slack app | Teams that must control the app identity and the exact scope list | You own the app, its client secret and its approval. |
+| Claude Tag | Shared work that should happen in a channel | A separate product that runs in Slack, not in your terminal. |
+
+Our assessment: start with the plugin. Move to the claude.ai connector when you need one place to block tools for everyone, because an organization can set each connector tool to ask or blocked, and a blocked tool is filtered out before Claude sees it. Build your own Slack app only when security review requires a narrower set of scopes than the plugin requests.
+
+Pick one route per person. Claude Code connects to an endpoint once and [ranks the sources](https://code.claude.com/docs/en/mcp): local, project and user entries come first, then plugins, then claude.ai connectors in a terminal session. A half-working `slack` entry you added by hand months ago will win over the plugin you install today.
+
+## Fix "does not support dynamic client registration"
+
+You get this error when you follow older instructions. Many MCP servers let a client register itself during sign-in, which is why adding them takes only a URL. Slack doesn't. [Slack's connection guide](https://docs.slack.dev/ai/slack-mcp-server/connect-to-harnesses) says every connection has to sign in through a Slack app with its own client ID, and only internal apps and Slack Marketplace apps qualify.
+
+So this command, on its own, adds a server you can't sign in to:
 
 ```bash
-claude mcp add --transport http --scope local slack https://mcp.slack.com/mcp
+# Missing a client ID: sign-in fails
+claude mcp add --transport http slack https://mcp.slack.com/mcp
 ```
 
-Then start Claude Code and run `/mcp` to sign in to Slack.
+If you have that entry, remove it with `claude mcp remove slack` and install the plugin. If you need your own app instead:
 
-Both routes need one thing first: your workspace admin has to have approved the MCP integration. If they haven't, sign-in will fail no matter which route you pick.
-
-## What the official Slack MCP server is
-
-Slack hosts the server at `https://mcp.slack.com/mcp`. Per [Slack's MCP server overview](https://docs.slack.dev/ai/slack-mcp-server/), it speaks JSON-RPC over Streamable HTTP, authenticates with OAuth, and acts with a user token, meaning it sees what you can see in Slack and nothing more. It does not support SSE connections or dynamic client registration.
-
-The tools fall into a few groups:
-
-- **Search:** messages and files, users, channels, and custom emoji.
-- **Messaging:** read channels and threads, send, schedule, and draft messages, create conversations, add and read reactions.
-- **Canvases:** create, update, and read (exported as Markdown).
-- **Users:** fetch user info and list channel members.
-- **Files and Lists:** upload files, create and update lists.
-
-Rate limits are per tool and match the equivalent Web API methods. Search and send have their own documented limits.
-
-If you set up a Slack integration last year, you may have used a community server with a bot token (`xoxb-...`) in environment variables. The official server replaces that pattern. Anthropic's old reference Slack server was archived, and a bot token in a config file is exactly the kind of long-lived secret you want to stop managing.
-
-## Prerequisites
-
-- A Slack workspace where an admin has approved the MCP integration.
-- Claude Code installed and logged in. If you need that first, see [how to install Claude Code](/blog/how-to-install-claude-code).
-- A browser on the same machine for OAuth.
-
-## Step 1: get admin approval
-
-Slack treats MCP clients like apps. Workspace admins approve and manage MCP client integrations, and only directory-published apps or internal apps may use MCP. Unlisted apps are not allowed. If your workspace has an IP allowlist on the app, MCP requests are subject to it.
-
-Ask your admin two questions before you start: is the Claude Code integration approved, and are there any restrictions on MCP access? It saves an afternoon of debugging OAuth errors that are really policy errors.
-
-## Step 2: add the server
-
-### Option A: the plugin
-
-Inside Claude Code:
-
-```
-/plugin marketplace add slackapi/slack-skills-plugin
-/plugin install slack@slack
-```
-
-The plugin sets up an HTTP server entry pointing at `https://mcp.slack.com/mcp` with Slack's OAuth client settings already filled in. To keep it updated, go to `/plugin`, then Marketplaces, then `slack`, and enable auto-update.
-
-### Option B: claude mcp add
+1. Create an app in Slack's app settings and turn on **Slack Model Context Protocol (MCP) Server** in the **Agents** section.
+2. On **OAuth & Permissions**, add only the user token scopes you need. The next section maps them.
+3. Add `http://localhost` and `http://127.0.0.1` as redirect URLs. Slack treats them as different hosts.
+4. Copy the client ID and client secret, then add the server:
 
 ```bash
-claude mcp add --transport http --scope local slack https://mcp.slack.com/mcp
+claude mcp add --transport http \
+  --client-id YOUR_SLACK_APP_CLIENT_ID --client-secret --callback-port 3118 \
+  slack https://mcp.slack.com/mcp
 ```
 
-`--scope local` keeps the server to you, in the current project, stored in `~/.claude.json`. Use `--scope user` if you want Slack in every project. We don't recommend `--scope project` for Slack: it's a personal-data connection, so each person should opt in.
+`--client-secret` prompts for the value, so it stays out of your shell history. Claude Code [stores it](https://code.claude.com/docs/en/mcp) in the macOS keychain or a credentials file, not in your config. Finish with `/mcp`.
 
-### Option C: manual config
+The cost of this route is distribution: every developer who connects needs that client secret, so decide how you will hand it out and rotate it before you roll it out.
 
-Slack also documents a manual entry for `.mcp.json` (project) or `~/.claude.json` (user). It needs your Slack app's client ID and a fixed OAuth callback port:
+## Slack MCP scopes: grant by job, not by default
+
+The server acts with a user token, on behalf of the person who signed in. Each tool needs specific scopes, listed in [Slack's MCP server overview](https://docs.slack.dev/ai/slack-mcp-server/). Most engineering uses need far fewer than the full set.
+
+| Job | User token scopes |
+| --- | --- |
+| Search public channels | `search:read.public` |
+| Read public channels and threads | `channels:history`, `channels:read` |
+| Find people | `search:read.users`, `users:read` |
+| Search private channels, group DMs and DMs | `search:read.private`, `search:read.mpim`, `search:read.im` |
+| Read private channels, group DMs and DMs | `groups:history`, `mpim:history`, `im:history` |
+| Send or schedule messages | `chat:write` |
+| Create or update canvases | `canvases:read`, `canvases:write` |
+| List or change your to-dos | `todos:read`, `todos:write` |
+
+The first three rows cover context recovery and decision history, which is where we would start any team. Private conversations are a separate decision, because the people in them didn't agree to have an agent read along.
+
+With your own app, you can also pin what Claude Code asks for using `oauth.scopes`:
+
+```bash
+claude mcp add-json slack \
+  '{"type":"http","url":"https://mcp.slack.com/mcp","oauth":{"clientId":"YOUR_SLACK_APP_CLIENT_ID","callbackPort":3118,"scopes":"search:read.public search:read.users channels:read channels:history users:read"}}' \
+  --client-secret
+```
+
+Copy scope names from Slack's page rather than from samples elsewhere. Slack [split the single search scope](https://docs.slack.dev/changelog/2026/02/17/slack-mcp) into granular ones in February 2026, and some examples still show the old `search:read`.
+
+The tool list keeps growing, too. Slack added [to-do tools in December 2026](https://docs.slack.dev/changelog/2026/12/07/todos-api), and the server can now search Salesforce records for users who have connected Salesforce to Slack. Review scopes again each quarter, not once at setup.
+
+## Permission rules that stop Claude Code posting to Slack
+
+"Draft it, don't send it" in a prompt is a request. A deny rule is a control. Put this in `~/.claude/settings.json`, or in managed settings if you run Claude Code for a whole organization:
 
 ```json
 {
-  "mcpServers": {
-    "slack": {
-      "type": "http",
-      "url": "https://mcp.slack.com/mcp",
-      "oauth": {
-        "clientId": "YOUR_SLACK_APP_CLIENT_ID",
-        "callbackPort": 3118
-      }
-    }
+  "permissions": {
+    "deny": [
+      "mcp__*__slack_send_message",
+      "mcp__*__slack_schedule_message",
+      "mcp__*__slack_add_reaction"
+    ],
+    "ask": [
+      "mcp__*__slack_search_public_and_private",
+      "mcp__*__slack_create_canvas"
+    ]
   }
 }
 ```
 
-Restart Claude Code after editing the file. This route is for teams running their own internal Slack app as the MCP client; most people should use Option A or B.
+The wildcard matters. The same Slack tool has a different full name on each route: `mcp__slack__slack_send_message` for a server you added yourself, and `mcp__plugin_slack_slack__slack_send_message` for the plugin. A rule written for one doesn't match the other. [Claude Code's permission rules](https://code.claude.com/docs/en/permissions) accept a wildcard for the server name in deny and ask rules, so one line covers every route.
 
-## Step 3: authenticate
+Rules are checked in order: deny, then ask, then allow. A denied tool is removed from Claude's context, so the agent doesn't try to call it. `slack_send_message_draft` isn't on the list, so drafting still works. After you save the file, open `/mcp`, look through the Slack tool list, and add any other write tools you don't want, such as creating channels or pinning messages.
 
-Run `/mcp` in Claude Code, select `slack`, and complete the browser flow. Slack shows the permissions being requested. Read them. They map to user-token scopes such as `search:read.public`, `channels:history`, and `chat:write`.
+<Layers
+  title="Five places to stop an unwanted Slack message"
+  layers="App approval::A workspace admin approves the app and its scopes before anyone signs in | OAuth scopes::Without chat:write, the token can't send at all | Claude Code rules*::Deny send and schedule, ask before private search | Human review::A person reads the draft and sends it | Audit log::Slack records each successful tool call, on its Enterprise plans"
+  caption="Our assessment. The first three are enforced by software. Human review is the backstop, and the audit log tells you afterward."
+/>
 
-## Step 4: verify
+## Prompt injection: treat every Slack message as untrusted input
 
-From your shell:
+Anyone who can post in a channel the agent reads can put text in front of the agent. That includes people from other companies in Slack Connect channels, and integrations that post customer tickets or form submissions. If the same session can also read your repository and post links, a hostile message has a way in and a way out.
 
-```bash
-claude mcp list        # slack should show as connected
-claude mcp get slack
+This has happened with Slack tooling before. Anthropic's original reference Slack server, now deprecated, carries [CVE-2025-34072](https://nvd.nist.gov/vuln/detail/CVE-2025-34072): an injected instruction could make the agent post a link containing private data, and Slack's link preview bots would then request that URL and hand the data to the attacker. The researcher who reported it [notes](https://embracethered.com/blog/posts/2025/security-advisory-anthropic-slack-mcp-server-data-leakage/) that the server was archived on May 29, 2025 and won't be patched. If you still run it with an `xoxb` bot token, remove it and revoke the token.
+
+Slack's hosted server is a different product, and Slack's overview doesn't say how it handles link previews. We treat any send as an outbound channel for that reason. In practice:
+
+- **Keep sends denied** in sessions that read shared or external channels.
+- **Limit what else is connected.** Slack itself warns against casually mixing its server with other MCP servers.
+- **Never run unattended with Slack write access.** A scheduled agent that reads a public channel and can post has nobody watching the exit.
+- **Treat links in summaries as unverified** until you've looked at where they point.
+
+Our guide to [MCP servers for enterprise](/blog/mcp-servers-for-enterprise) covers the same questions for other servers.
+
+## Admin approval, Okta and audit logs for Slack MCP
+
+If you own Slack or Claude for the company, five things are yours to settle.
+
+1. **App approval.** If your workspace requires app approval, developers can't sign in until an admin approves the app. Approve it deliberately, with the scope list in front of you.
+2. **Identity.** You can [manage access through Okta](https://slack.com/help/articles/54548358406419-Manage-access-to-the-Slack-MCP-server-through-your-identity-provider) if you're on Slack Business+ or Enterprise+ and a Claude Team or Enterprise plan. Members then connect with work accounts only.
+3. **Which servers developers can add.** Claude Code's [managed settings](https://code.claude.com/docs/en/managed-mcp) can allow or deny MCP servers by URL. Match on the URL, because a server's name is whatever the user typed.
+4. **Audit.** Slack [logs an action](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference#mcp-server) for each successful tool call, such as `mcp_slack_send_message_tool_called`. Start by alerting on that one. The [Audit Logs API](https://docs.slack.dev/admins/audit-logs-api) needs a Slack Enterprise plan and doesn't show message content, so smaller plans need tighter scopes instead.
+5. **Network.** If the Slack app has an IP allowlist, MCP requests are [subject to it](https://docs.slack.dev/ai/slack-mcp-server/). Developers working from an address outside those ranges will see rejected calls.
+
+We also advise against copying Slack messages into your own database to make search easier. Query live. A copy has its own retention, access and deletion rules, and somebody has to own them.
+
+## Slack MCP rate limits and why broad searches stall
+
+Search is the tightest limit. Slack's [search method](https://docs.slack.dev/reference/methods/assistant.search.context) allows 10 or more requests per minute for most teams, with a separate limit of 10 per minute for each user. Paginated results count, and Slack recommends staying under 10 calls for one question. Reading a channel or thread is easier, at [50 or more per minute](https://docs.slack.dev/ai/slack-mcp-server/).
+
+An agent asked to "find everything about the billing migration" can spend that budget quickly. Give it the filters you would type yourself:
+
+```
+Search #payments and #architecture, after:2026-06-01, for "billing
+migration". Read only the three most relevant threads in full. Tell me
+what was decided, who decided it, and link each thread.
 ```
 
-Then try a read-only prompt you can check by hand:
+Naming channels, a date and a cap on threads keeps the run short and the answer checkable.
 
-```
-> Search Slack for messages in #engineering from the last 24 hours
-  that mention "deploy". Summarize them in five bullets with links.
-```
+## Slack prompts worth running from Claude Code
 
-If the summary links to real messages, you're set up. Don't test by sending a message.
+**Context recovery.** "Summarize the #incidents thread at this link: what happened, what's been tried, and what's still open." Joining an incident late is the best case for this integration.
 
-## Prompts that earn their place
+**Decision history.** "Search #architecture over the last six months for Kafka versus Kinesis. What was decided, and why?" Ask for links, since the agent can mistake a strong opinion for a decision.
 
-**Context recovery.** "I just joined the #incidents thread mid-way. Summarize what happened and what's been tried." The agent reads the thread and condenses it.
+**Bug report to branch.** "Read this thread, find the code path it describes, and write a failing test." This is where Slack access in a coding agent beats a chat tool, because the repository is already open.
 
-**Decision archaeology.** "Search #architecture over the last six months for discussion of Kafka vs. Kinesis. What was decided, and why?" Useful for anyone new to the team.
+**Who to ask.** "Who has answered questions about the inventory service's cache this quarter?" Treat the answer as a starting point, not a measure of anyone's work.
 
-**Who to ask.** "Who has been most active in threads about the inventory service's caching layer this quarter?" Faster than reading git blame and guessing at Slack handles.
+**Draft the update.** "Draft a message to #product that summarizes this PR for non-engineers." You edit it and you send it.
 
-**Draft, then confirm.** "Draft a message to #product summarizing this PR. Don't send it. Show me first." The server supports drafts and scheduled messages, so the agent can prepare the post while you keep the send button.
+Be careful with scheduled messages if you allow them. According to [Slack's own messaging skill](https://github.com/slackapi/slack-skills-plugin/blob/main/skills/slack-messaging/SKILL.md), pending ones don't show up in channel reads or search, and no MCP tool lists them. An agent that can't see its earlier message may schedule a second one.
 
-**Async standups.** Each engineer's agent drafts a status from their commits, PRs, tracker activity, and Slack messages, then shows it to them before posting to the #standup thread. The manager reads the thread and asks follow-ups there.
+## Start Claude Code from Slack: Claude Tag replaced the old app
 
-## What to keep manual
+Mentioning @Claude in a thread used to start a Claude Code session under your own account. That app is retired. On Claude Team and Enterprise plans the replacement is [Claude Tag](https://claude.com/docs/claude-tag/overview), which keeps the same Slack app and handle but works differently. It isn't available on individual plans, where you start work from the terminal or a cloud session instead.
 
-- **Sending.** The agent drafts; you send. A Slack message is a social signal, and an awkward one has a real cost.
-- **DMs.** The server can read DMs if your token's scopes allow it. Don't ask it to unless you'd be comfortable with the other person seeing the prompt.
-- **Channel creation and archiving.** Workspace structure belongs to people.
-- **Reactions.** Keep these manual. The agent will pick the wrong one.
+<Compare
+  title="Two directions between Claude and Slack"
+  leftTitle="Slack MCP in Claude Code"
+  rightTitle="Claude Tag in Slack"
+  left="You start it, in your terminal | Acts as you, with your Slack access | Works in your checkout, with your local tools | Only you see the session | Set up by each developer"
+  right="Anyone in the channel can start it, by default | One team identity, with access an admin sets | Runs in a temporary sandbox, not on your machine | The whole channel sees the work | Set up once by an Owner and billed by usage"
+/>
 
-## Privacy and retention
+If you relied on the earlier app, plan for the gap. [Anthropic's migration guide](https://claude.com/docs/claude-tag/admins/migrate-from-earlier) says GitHub repositories and other connections don't carry over from individual accounts, so coding requests have nothing to clone until an admin connects them.
 
-Three rules we apply with every team:
+The two work well side by side: Claude Tag for work the channel should watch, and the MCP server for work in your own checkout that needs context from Slack.
 
-- **Approve only the scopes you need.** If nobody needs canvases or lists, don't grant them.
-- **Don't mirror Slack into your own database.** Query live through the server. Copies create retention and access problems you then have to govern.
-- **Use the audit trail.** Slack's audit logs record MCP activity. Make sure whoever owns Slack governance knows where to find it.
+## Slack MCP troubleshooting
 
-## Troubleshooting
+- **"Does not support dynamic client registration."** Your entry has no client ID. Remove it and use the plugin, or add your own app's credentials.
+- **The app isn't approved.** An admin has to approve it. No client-side setting gets around this.
+- **You installed the plugin and still get the old error.** An older manual `slack` entry is taking precedence. Run `claude mcp remove slack` and restart.
+- **The browser signs in, then nothing happens.** Check the redirect URLs on your app. `localhost` and `127.0.0.1` need separate entries.
+- **You're on a remote machine over SSH.** For a server you added yourself, run `claude mcp login slack --no-browser`, open the printed URL locally, and paste the full redirect URL back.
+- **You're connected, but a tool is missing.** The token lacks its scope, or one of your deny rules removed it. After adding a scope, sign in again.
+- **Search misses a channel.** The agent sees what your account sees. If you aren't in a private channel, neither is it.
 
-- **OAuth fails or says the app isn't allowed.** Your admin hasn't approved the integration, or has restricted MCP access. This is the most common cause.
-- **`slack` shows as needing authentication.** Run `/mcp`, select it, and sign in again.
-- **The plugin installed but no Slack tools appear.** Restart Claude Code, then run `/mcp` and check the server's status. Make sure you didn't also add a second `slack` server by hand; `claude mcp list` will show both.
-- **Manual config won't connect.** Check the `clientId` and `callbackPort` values, and confirm your Slack app is internal or directory-published. Unlisted apps can't use MCP.
-- **Search misses a channel.** The server uses your user token. If you aren't in a private channel, the agent can't see it either.
-- **You still have the old community server.** Remove it with `claude mcp remove` and revoke the old bot token in Slack.
+## Rollout checklist for Slack and Claude Code
 
-## FAQ
+Before you open this to a team:
+
+- One route chosen and written down: plugin, connector or your own app.
+- App approved by an admin who has read the scope list.
+- Private channel and DM access decided explicitly, not inherited from a consent screen.
+- Send, schedule and reaction tools denied in managed settings.
+- Old community or bot-token servers removed and their tokens revoked.
+- An alert on `mcp_slack_send_message_tool_called`, if your Slack plan has audit logs.
+- A named owner who reviews scopes and new tools every quarter.
+
+If you can't check off the first four, keep it to a pilot group with public channel access only.
+
+## Claude Code and Slack FAQ
 
 ### How do I add the Slack MCP server to Claude Code?
 
-Either run `/plugin marketplace add slackapi/slack-skills-plugin` and `/plugin install slack@slack` inside Claude Code, or run `claude mcp add --transport http --scope local slack https://mcp.slack.com/mcp` from your shell. Finish with `/mcp` to sign in.
+Run `/plugin marketplace add slackapi/slack-skills-plugin`, then `/plugin install slack@slack`, then `/mcp` to sign in. Your workspace admin may need to approve the app first.
 
-### What is the official Claude Slack MCP server URL?
+### What is the official Slack MCP server URL?
 
-`https://mcp.slack.com/mcp`, hosted by Slack.
+`https://mcp.slack.com/mcp`. Slack hosts it, and it uses Streamable HTTP. SSE connections aren't supported.
 
 ### Do I need a Slack bot token?
 
-No. The official server uses OAuth with a user token. Bot tokens are optional and only for in-Slack experiences.
+No. The official server signs you in with OAuth and uses a user token. Bot tokens in environment variables belong to older community servers.
 
-### Why does Slack MCP sign-in fail in my workspace?
+### Can Claude Code send Slack messages?
 
-Usually because the workspace admin hasn't approved the MCP integration. Ask them to check the approval and any MCP restrictions.
+Yes, if the token has `chat:write` and your permission rules allow it. We recommend denying the send tool and letting the agent draft.
 
-### Can the Slack MCP server send messages?
+### Can I still start Claude Code by mentioning @Claude in Slack?
 
-Yes, it includes send, schedule, and draft tools. We recommend drafting with the agent and sending yourself.
+Not through the earlier app, which is retired. Claude Team and Enterprise organizations can use Claude Tag. Individual plans can't.
 
-### Is the Slack MCP server the same as Claude in Slack?
+### Can Claude Code read my Slack DMs?
 
-No. The MCP server lets Claude Code (and other MCP clients) read and act in Slack from outside it. Claude in Slack is a separate app that runs inside your workspace.
-
-### How do I trigger Claude Code from Slack?
-
-There are two routes. With the Claude app installed in your workspace, mention @Claude in a thread and ask for a coding task; it can hand the task to a Claude Code session on the web, depending on your plan and admin settings. The other way round, this MCP server lets a Claude Code session you start read the thread and post results back to Slack. Check Anthropic's current docs for availability on your plan.
+Only if you grant the DM scopes, such as `im:history` and `search:read.im`. Leave them out unless you have a specific need, since the other person hasn't agreed to it.
 
 ## Related reading
 
