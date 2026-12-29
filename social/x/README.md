@@ -28,7 +28,7 @@ X is where our target audience — founders, AI engineers, DevTools builders, he
 ```
 AI-enabled software for real businesses ·
 friendly product studio · shipping since 2017 ·
-India · remote-worldwide · hello@jayporelabs.com
+India · remote-worldwide · yash@jayporelabs.com
 ```
 
 (152 chars with spaces. Trims cleanly to 160.)

@@ -80,7 +80,7 @@ Based in India. Remote-worldwide. Async-first with IST-friendly live
 hours for working sessions.
 
 → jayporelabs.com
-→ hello@jayporelabs.com
+→ yash@jayporelabs.com
 ```
 
 ### Specialties (comma-separated, up to 20)
@@ -111,7 +111,7 @@ If you want a polished deck and a 12-month roadmap, I'm the wrong
 engineer. If you want working AI in front of real users by next
 quarter — hi.
 
-Reach me: hello@jayporelabs.com
+Reach me: yash@jayporelabs.com
 Studio: jayporelabs.com
 ```
 
@@ -143,7 +143,7 @@ Pair each image with a ~150-word post. Rough drafts you can edit:
 >
 > 3. Augment — we plug in beside your engineers as senior AI specialists. Best when you already have a team but lack AI depth. We ramp fast, transfer knowledge, leave you stronger.
 >
-> We'll recommend one honestly. Sometimes that means a different studio. Email is the fastest path: hello@jayporelabs.com.
+> We'll recommend one honestly. Sometimes that means a different studio. Email is the fastest path: yash@jayporelabs.com.
 >
 > #AIEngineering #AIEnablement #Engagement
 

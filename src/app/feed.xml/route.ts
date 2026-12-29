@@ -24,7 +24,7 @@ export async function GET() {
       <pubDate>${new Date(p.date).toUTCString()}</pubDate>
       <description>${escape(p.description)}</description>
       <category>${escape(p.category)}</category>
-      <author>hello@jayporelabs.com (${escape(p.author)})</author>
+      <author>yash@jayporelabs.com (${escape(p.author)})</author>
     </item>`;
     })
     .join("");
@@ -38,8 +38,8 @@ export async function GET() {
     <description>${escape(siteConfig.description)}</description>
     <language>en-us</language>
     <lastBuildDate>${new Date(latest).toUTCString()}</lastBuildDate>
-    <managingEditor>hello@jayporelabs.com (${escape(siteConfig.founder.name)})</managingEditor>
-    <webMaster>hello@jayporelabs.com (${escape(siteConfig.founder.name)})</webMaster>${items}
+    <managingEditor>yash@jayporelabs.com (${escape(siteConfig.founder.name)})</managingEditor>
+    <webMaster>yash@jayporelabs.com (${escape(siteConfig.founder.name)})</webMaster>${items}
   </channel>
 </rss>`;
 

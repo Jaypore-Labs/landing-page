@@ -44,7 +44,7 @@ Upload `avatar-dark.png`. Preview in the app to confirm the `JL` centers in the 
 ```
 AI-enabled software for real businesses.
 A friendly product studio · shipping since 2017.
-hello@jayporelabs.com ↓
+yash@jayporelabs.com ↓
 ```
 
 ### Link in bio
@@ -53,7 +53,7 @@ Use a single link to `https://jayporelabs.com` until you have 3+ things to link;
 
 ### Contact options
 
-Add **email** (`hello@jayporelabs.com`) and **website** (`jayporelabs.com`). Skip phone number.
+Add **email** (`yash@jayporelabs.com`) and **website** (`jayporelabs.com`). Skip phone number.
 
 ---
 
@@ -174,7 +174,7 @@ Or post sequentially over 9 days (recommended pace for a new account) at 10am IS
 >
 > No sales deck. No discovery call gauntlet. No sponsored podcast.
 >
-> Email → hello@jayporelabs.com
+> Email → yash@jayporelabs.com
 >
 > #AIConsulting #ProductStudio #Engineering
 
