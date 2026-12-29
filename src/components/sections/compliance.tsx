@@ -1,5 +1,6 @@
 import { complianceReadiness } from "@/data/site";
 import { SectionHeader, Wrap } from "@/components/ui/primitives";
+import { ComplianceBadge } from "@/components/ui/compliance-badge";
 
 export function Compliance({
   eyebrow = "Compliance readiness",
@@ -25,9 +26,7 @@ export function Compliance({
               key={c.mark}
               className="flex flex-col border-r border-b border-line-strong bg-paper p-8 md:p-10"
             >
-              <span className="inline-flex w-fit items-center border border-accent px-3 py-1 text-sm font-semibold tracking-wide text-accent-ink">
-                {c.mark}
-              </span>
+              <ComplianceBadge mark={c.mark} size={104} />
               <h3 className="display mt-6 text-[1.6rem] text-ink">{c.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{c.summary}</p>
               <div className="mt-8 border-t border-line pt-6">
