@@ -1,0 +1,199 @@
+---
+title: "Is my Lovable app secure? A 10-minute RLS check"
+description: "Check whether your Lovable app is leaking data: read your Supabase RLS policies, test the app logged out and with a second account, and read the results."
+date: "2027-01-01"
+author: "Yash Shah"
+category: "Engineering"
+tags: ["Lovable", "Supabase", "Security", "Row Level Security", "Vibe Coding", "Founders"]
+takeaways:
+  - "The key visible in your app's code is meant to be public. Your data is protected only by the access rules on each table."
+  - "Test twice: once logged out, and once as a second user. The logged-out test alone misses customers who can read each other's records."
+  - "An empty result can mean the rule works or the table has no data, so test tables that you know contain rows."
+  - "Row-level security does not cover server code using a privileged key, files in public buckets, or most database views."
+---
+
+Anyone who opens your Lovable app can find the address of its database and a key to it. That is how the system is designed, and it is safe on one condition: every table holding private data has a rule that decides who may see each row.
+
+So, is your Lovable app secure? It can be, but Lovable can't promise it for you. Your app is leaking data if a logged-out visitor, or a customer signed in to a different account, can read rows they shouldn't. You can test both yourself in about ten minutes of hands-on work (our estimate), without reading the app's code.
+
+The rules are called row-level security, or RLS. Lovable's built-in backend and Supabase, the database service many Lovable apps connect to, both rely on them.
+
+## What the November 2026 study of Lovable apps found
+
+The German security firm Crissy Field, working with the newspaper Handelsblatt, [examined 159,041 Lovable projects](https://www.crissyfield.de/research/lovable-en/) found in a public web archive. Of those, 34,545 used Supabase, and 24,664 sent database records as soon as the page loaded, with no login. On 7,403 of these, the researchers could read tables containing email addresses.
+
+<BarChart
+  title="Lovable projects in the Crissy Field study"
+  data="Projects found::159041 | Used Supabase::34545 | Sent records, no login::24664 | Email addresses readable*::7403"
+  caption="Projects archived between December 2025 and September 2026. Each bar is a subset of the one above it."
+  source="Crissy Field, research report on Lovable applications, 2026"
+/>
+
+Read those numbers with care. Some data is meant to load without a login, and the researchers say so. They add that some email addresses may be public contacts or test data, and that the 30% share (7,403 of 24,664) is not a confirmed leak rate. The sample doesn't represent all Lovable apps, and it left out Lovable's own database features.
+
+What they did find includes a forum with more than 80,000 profiles and 200,000 chat messages, and a service provider with more than 1,000 records of identity document details.
+
+The problem is wider than Lovable. In September 2026 UpGuard, which sells security monitoring, reported [16,326 Supabase databases](https://www.upguard.com/blog/everything-everywhere-systemic-data-exposure-in-supabase-apps) returning readable rows to anyone who asked.
+
+## Is Lovable itself secure, or is it my app?
+
+These are separate questions.
+
+**The platform** has had its own flaw. In April 2026, [The Next Web reported](https://thenextweb.com/news/lovable-vibe-coding-security-crisis-exposed) that a free account could reach other users' public projects, including source code and database credentials, for projects created before November 2025. Lovable first said it had not suffered a data breach, then issued a partial apology. If your project is that old and was public, replace any secret that ever appeared in its code.
+
+**Your app** is the more common worry, and its rules are yours to get right. The best-known Lovable security vulnerability, [CVE-2025-48757](https://nvd.nist.gov/vuln/detail/CVE-2025-48757), describes insufficient RLS in generated apps through April 2025. It is marked as disputed, because Lovable's position is that each customer is responsible for protecting their app's data. [Lovable's security documentation](https://docs.lovable.dev/features/security) says the same today: "You are still responsible for your app's security."
+
+Whatever you think of that position, plan around it. Assume that nobody has checked whether your customers can see each other's invoices until you have.
+
+## The 10-minute Lovable RLS check, step by step
+
+Only test an app you own. Apart from two test accounts and one test record, nothing below changes your data.
+
+<Flow
+  title="Four checks, in order"
+  steps="Run the scan::Start Lovable's own checks and let them work in the background. | Read the rules::Look at the policy on every table that holds private data. | Test logged out::Ask the database for rows with only the public key. | Test as a second user*::Sign in as customer B and try to read customer A's records."
+  caption="The last check catches leaks between your own customers."
+/>
+
+### Check 1: run Lovable's security scan
+
+In your project, open **More → Security** and select **Run checks**. [Lovable says](https://docs.lovable.dev/features/security-view) the advanced checks usually take 3 to 13 minutes and use no credits, so start them first and carry on.
+
+Two things to know. Findings don't block publishing by default, so an app can be live with critical issues open. And Lovable says plainly that its checks can't guarantee that your app is secure.
+
+If you connected your own Supabase project, also open the Security Advisor in the Supabase dashboard. Fix anything labeled [`rls_disabled_in_public`](https://supabase.com/docs/guides/database/database-advisors) first. It means that anyone with your project URL can read, edit and delete that table.
+
+### Check 2: read the policy on each private table
+
+On Lovable's built-in backend, go to **More → Database → Manage → Policies**. On your own Supabase project, find the policies in the Supabase dashboard.
+
+List the tables that hold anything private: users, orders, messages, invoices, uploads. For each one, look at who the policy applies to and what the rule says.
+
+- **RLS is off:** treat the table as open, whatever policies are listed. They have no effect until RLS is on.
+- **The rule is just `true`:** everyone the policy applies to can reach every row. That is fine for blog posts and wrong for orders.
+- **It applies to `public`:** in Lovable's view this [covers every role, signed in or not](https://docs.lovable.dev/features/database-access).
+- **It only checks that someone is signed in:** every customer gets the same access to every row. If anyone can sign up, that is close to public.
+- **It compares the signed-in user with the row's owner:** this is what you want for personal data.
+
+In SQL, the good version looks like this [example from Supabase's documentation](https://supabase.com/docs/guides/database/postgres/row-level-security):
+
+```sql
+create policy "Users can view their own profile."
+on profiles for select
+to authenticated
+using ( (select auth.uid()) = user_id );
+```
+
+This covers reading only. Adding, changing and deleting rows each need a rule too. For a team product, the comparison should be with the customer's organization rather than one person.
+
+### Check 3: see what a logged-out visitor can read
+
+Open your live app in a private browser window. Open the developer tools, choose the **Network** tab, type `rest/v1` in the filter and reload. The requests that appear are your app talking to its database. Click one and note the address up to `/rest/v1`, and the `apikey` value in the request headers.
+
+If nothing appears, click around the app first. Some apps load data on their own server instead, and this test can't see that (more below).
+
+Now ask for a private table directly. In a terminal, with your own values filled in:
+
+```bash
+curl "YOUR_DATABASE_ADDRESS/rest/v1/orders?select=*&limit=5" \
+  -H "apikey: YOUR_PUBLIC_KEY"
+```
+
+Repeat it for each private table on your list. Use the public key only, which starts with `sb_publishable_` or is an older key labeled `anon`. Older guides tell you to list every table by calling `/rest/v1/` on its own. Supabase now [accepts only secret keys there](https://supabase.com/docs/guides/api/api-keys), so take the table names from your database view.
+
+### Check 4: test your app with a second account
+
+Checking logged out is not enough. A rule that says "any signed-in user" passes check 3 and still shows every customer's data to every other customer.
+
+1. Create two test accounts, A and B, with different email addresses.
+2. As A, create a record you will recognize, such as an order named "A-only test".
+3. Sign in as B in a private window, with the Network tab open.
+4. Right-click a `rest/v1` request for that table and choose **Copy as cURL**.
+5. Paste it into a text editor. In the address, delete any filter that narrows the results to B, such as `user_id=eq.` and the value after it.
+6. Run it in a terminal. If A's record comes back, your app is leaking between customers.
+
+Step 5 matters because the app's screens often ask only for B's rows. The screen looks right while the database would have handed over everything.
+
+The copied command contains B's login token. Don't paste it into a chat or a support ticket, and delete it when you finish.
+
+## What the RLS test results mean
+
+The responses are easy to misread, especially the empty one.
+
+| What you get back | What it means | What to do |
+|---|---|---|
+| Rows of data | The table is readable by whoever you tested as | Fine for public content. For private data, fix it today |
+| `[]` (empty) | Either the rule hid the rows, or the table has no data | Confirm the table has rows, then count it as a pass |
+| Error code `42501`, permission denied | That role has no permission on the table at all | A pass for reading |
+| An error that the table can't be found | Probably a wrong table name | Check the spelling and retest |
+| An error about an invalid or missing API key | The key is wrong or was not sent | Fix the command. This tells you nothing about the table |
+
+The empty result surprises people because Supabase doesn't report a blocked read as an error. It simply returns no rows.
+
+One recent change helps new tables only. Supabase scheduled October 30, 2026 as the date when [new tables stop being exposed automatically](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically) on existing projects. Tables that already existed keep their access, so an app built before then still needs this check.
+
+## Why a passing Lovable security scan is not proof
+
+A scanner can see that a rule exists and catch rules that are obviously open. It can't reliably know who is supposed to see what in your business.
+
+In 2025 Matt Palmer, who reported the CVE and worked at Replit, a Lovable competitor, wrote that Lovable's first scanner ["merely checks for the existence of any RLS policy, not its correctness"](https://mattpalmer.io/posts/statement-on-CVE-2025-48757/). Lovable has since expanded its checks, and they now look for rules that let everyone in. The underlying limit remains, and Supabase makes the same point about [testing policies](https://supabase.com/docs/guides/database/postgres/testing-row-level-security): a check that a policy is present can pass while the policy is still wrong.
+
+<Compare
+  title="A rule that exists versus a rule that works"
+  leftTitle="What a scan can tell you"
+  rightTitle="What only a test can tell you"
+  left="RLS is switched on | A policy is present | The rule is not simply true | Known risky settings are absent"
+  right="Customer B cannot read customer A's orders | A former team member has lost access | A viewer cannot edit | A logged-out visitor sees only public content"
+/>
+
+One reported case shows the gap. The same Next Web article describes a Lovable app with inverted access logic: it let anonymous visitors in and blocked signed-in users, exposing 18,697 user records. The app had access logic. It was backwards, which is the kind of mistake a logged-out test is designed to show.
+
+## Where Supabase RLS does not protect you
+
+Passing all four checks is a good sign. It doesn't cover these:
+
+- **Server code with a privileged key.** A `service_role` or `sb_secret_` key ignores every RLS policy. Any server function using one has to check permissions itself. If you find such a key in the browser, replace it immediately and move the call that used it to the server.
+- **Files in public buckets.** Supabase [serves them to anyone with the path](https://supabase.com/docs/guides/storage/buckets/fundamentals), whatever your policies say. In Lovable, **More → Storage** labels each bucket Private or Public. Contracts, IDs and medical files belong in private ones.
+- **Database views.** A view is a saved query, and by default it bypasses the RLS on the tables beneath it. Run checks 3 and 4 against views too.
+- **Writes.** We left these out because testing them can damage live data. Read the insert, update and delete policies instead, and test them on a copy.
+
+If your app loads everything through its own server, the first point matters most, because the browser test will look clean either way.
+
+## What to do if your Lovable app is leaking data
+
+**Close the hole first.** Ask Lovable for the specific rule you want, and ask to see it before it is applied. For example:
+
+```text
+On the orders table, only the signed-in user who owns a row may read,
+change or delete it. Logged-out visitors get nothing. Show me the
+policies before you apply them, and do not use the service role key
+to work around an error.
+```
+
+The last sentence is there because a strict rule can break a screen that depended on the loose one. Correct the query or the rule. Removing the check clears the error and reopens the leak.
+
+**Retest as both visitors.** Repeat checks 3 and 4 on the table you changed, and click through the app as a normal user.
+
+**Replace exposed secrets.** If a readable table held passwords, tokens or API keys, treat them as known to others.
+
+**Work out what was exposed.** Save your logs before they expire, and write down which tables were open and since when. If personal data was readable, speak to a lawyer promptly, because notification duties can carry short deadlines. Our [incident response template](/blog/ai-incident-response) was written for AI systems, but its timeline, impact and customer communication sections apply here too.
+
+## When a self-test is enough, and when to get a review
+
+Our rule: for a prototype or an internal tool that holds no sensitive data, these four checks are enough. Repeat them whenever you add a table or change who can sign in.
+
+Get an independent review before launch if the app stores payment, health or identity data, if several companies share one database, or if a customer has sent you a security questionnaire. Ask for evidence that the reviewer tested as more than one user, and not only a scan report. If the app needs repairs as well, read [how to hire a developer to fix a Lovable app](/blog/hire-developer-fix-lovable-app) first. Teams planning to stay on Supabase will also want our guide to [Supabase for enterprise](/blog/supabase-for-enterprise).
+
+<KeyLine>The public key was never the secret. The rule on each table is the lock, and the only way to know it works is to try the door as someone else.</KeyLine>
+
+Security and architecture reviews are part of our [engineering services](/services), and our [case studies](/portfolio) show the kind of systems we build. If you handle patient data, start with how we approach [healthcare software](/industries/healthcare).
+
+## Related reading
+
+- [Hire a developer to fix a Lovable, Bolt or Replit app](/blog/hire-developer-fix-lovable-app)
+- [Supabase MCP for Claude Code: setup, read-only, and RLS](/blog/claude-code-supabase-integration)
+- [From MVP to scale: a practical guide for SaaS founders](/blog/mvp-to-scale-saas-journey)
+
+---
+
+**Not sure what your Lovable app is showing to strangers?** Jaypore Labs can review your access rules, test them as different users and tell you what to fix first. [Talk to a senior architect](/contact).
