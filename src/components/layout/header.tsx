@@ -34,6 +34,7 @@ export function Header() {
   };
 
   return (
+    <>
     <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-line">
       <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <Link href="/" aria-label="Jaypore Labs home" onClick={() => setOpen(false)}>
@@ -79,11 +80,14 @@ export function Header() {
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
+    </header>
 
+      {/* Outside <header>: its backdrop-blur makes it the containing block for
+          fixed children, which collapsed this panel to 0px height. */}
       {open && (
         <div
           id="mobile-nav"
-          className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 bg-paper border-t border-line overflow-y-auto"
+          className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 z-50 bg-paper border-t border-line overflow-y-auto"
         >
           <nav aria-label="Mobile" className="px-5 sm:px-8 py-6">
             <ul className="divide-y divide-line border-b border-line">
@@ -111,6 +115,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
