@@ -124,9 +124,16 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const allPosts = getAllPosts();
+  // Related articles come only from the indexed set, so every article,
+  // including the noindex ones, passes its links to pages we want ranked.
+  // Shared tags rank first, then the same category.
+  const shared = (p: (typeof allPosts)[number]) => p.tags.filter((t) => post.tags.includes(t)).length;
   const relatedPosts = allPosts
-    .filter((p) => p.slug !== slug && p.category === post.category)
-    .slice(0, 3);
+    .filter((p) => p.slug !== slug && p.index && (p.category === post.category || shared(p) > 0))
+    .map((p, i) => ({ p, i, score: shared(p) * 2 + (p.category === post.category ? 1 : 0) }))
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .slice(0, 3)
+    .map(({ p }) => p);
 
   const shareUrl = `${siteConfig.url}/blog/${slug}`;
 
