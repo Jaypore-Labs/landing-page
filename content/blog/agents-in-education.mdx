@@ -89,7 +89,7 @@ If the agent is too permissive, it congratulates wrong answers. If it's too stri
 - **Compare against multiple acceptable forms.** "8/4", "2" and "two" can be the same answer, unless the skill being tested is simplification.
 - **Separate process from result.** A right answer reached by wrong reasoning needs different feedback than a slip at the end of sound reasoning.
 - **Quote the student's specific work.** Generic feedback gives a student nothing to act on.
-- **Let the agent say it isn't sure.** An "unsure, ask your teacher" outcome is worth more than a confident guess. Our notes on [confidence calibration](/blog/confidence-calibration) cover how to set that threshold.
+- **Let the agent say it isn't sure.** An "unsure, ask your teacher" outcome is worth more than a confident guess. Our notes on [confidence calibration](/blog/hallucination-checks) cover how to set that threshold.
 
 Then test two error rates separately, because they do different damage: wrong work marked right, and right work marked wrong. In the Google and Eedi audit, the AI marked a wrong answer as correct in 0.16% of messages, against 0.15% for expert tutors. That is a useful benchmark, but it was earned with solutions in the prompt and people approving the messages.
 

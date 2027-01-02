@@ -77,7 +77,7 @@ Divide cost per attempt by success rate and you get a more useful number.
 
 This is why our first pick for agent work is Opus 5.6 and not the model at the top of the chart. It gives up 4.5 points to Astra at about half the cost per solved task. The trade can reverse. If every failed attempt wastes an engineer's hour at $100, those 4.5 points are worth about $4.50 per attempt, more than the $2.97 extra that Astra costs.
 
-Haiku isn't a bad model. It's the wrong tool for four-hour engineering problems, and a sensible one for small, well-defined jobs. We made the broader case in [small models are underrated](/blog/small-models-are-underrated).
+Haiku isn't a bad model. It's the wrong tool for four-hour engineering problems, and a sensible one for small, well-defined jobs. We made the broader case in [small models are underrated](/blog/multi-model-routing).
 
 ## Which model for which coding job
 
@@ -109,7 +109,7 @@ A useful test takes a few days to set up:
 
 **Check the reasoning effort setting.** On FrontierCode, Opus 5.6 cost $1.28 per task at low effort and $12.68 at maximum, while its score stayed between 55.7% and 57.6%, [by Anthropic's account](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card). Test the default and one step lower before you pay for the top setting.
 
-**Pin the version and keep the test.** Record the exact model ID, as we describe in [pinning model versions](/blog/pinning-model-versions), and rerun the set when a new release lands. On this month's evidence, that will be soon.
+**Pin the version and keep the test.** Record the exact model ID, as we describe in [pinning model versions](/blog/ai-feature-flags), and rerun the set when a new release lands. On this month's evidence, that will be soon.
 
 <KeyLine>The best coding model is the one with the lowest cost per accepted change in your repository. Everything else is a shortlist.</KeyLine>
 

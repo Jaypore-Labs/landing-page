@@ -91,9 +91,9 @@ Operations teams can give assistants tools for shipment lookup and exception lis
  [ Logs, traces, metrics ] --> [ SIEM ]
 ```
 
-- **Auth and SSO.** Use remote servers over HTTP with OAuth tied to your identity provider. See [MCP authentication](/blog/mcp-authentication) and [MCP authorization](/blog/mcp-authorization).
+- **Auth and SSO.** Use remote servers over HTTP with OAuth tied to your identity provider. See MCP authentication and MCP authorization.
 - **Secrets.** Servers hold backend credentials; clients never do. Store them in a vault and rotate them.
-- **Network boundaries.** Host servers inside your network behind a gateway. Block outbound traffic except to the systems each server needs. Our [MCP server hosting](/blog/mcp-server-hosting) guide covers options.
+- **Network boundaries.** Host servers inside your network behind a gateway. Block outbound traffic except to the systems each server needs. Our MCP server hosting guide covers options.
 - **Human in the loop.** Mark write tools clearly and require client-side confirmation for them.
 - **Data residency.** Servers run where you put them, but the model provider sees tool results. Know what leaves your region.
 - **Scaling.** Run stateless servers behind a load balancer and scale per system.
@@ -103,7 +103,7 @@ Operations teams can give assistants tools for shipment lookup and exception lis
 
 The licensing is permissive (Apache-2.0 and MIT), so forking and adapting the reference code is straightforward. Keep license notices.
 
-The larger risk is prompt injection. Any tool result, whether a web page, a ticket or a document, can carry instructions aimed at the model. Combine a server that reads untrusted content with one that can take actions, and you have a path for data to leak. Our post on [MCP prompt injection](/blog/mcp-prompt-injection) covers defenses.
+The larger risk is prompt injection. Any tool result, whether a web page, a ticket or a document, can carry instructions aimed at the model. Combine a server that reads untrusted content with one that can take actions, and you have a path for data to leak. Our post on MCP prompt injection covers defenses.
 
 For HIPAA, SOC 2 and GDPR, MCP is a protocol and carries no certification. Compliance depends on how you build, host, log and control access to your servers, and on your model provider's terms.
 

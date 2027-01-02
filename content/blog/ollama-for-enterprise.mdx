@@ -47,7 +47,7 @@ Ollama is strongest where privacy matters more than throughput. Good candidates:
 6. **CI and test fixtures.** A small model in a container gives integration tests a deterministic-enough local endpoint without paying for API calls.
 7. **Batch jobs with relaxed deadlines.** Overnight classification or summarization where a few requests at a time is enough.
 
-Small models do more of this work than most teams expect. We make that case in [small models are underrated](/blog/small-models-are-underrated).
+Small models do more of this work than most teams expect. We make that case in [small models are underrated](/blog/multi-model-routing).
 
 ## Ollama use cases by industry
 
@@ -105,7 +105,7 @@ For a shared internal deployment, put Ollama behind a gateway and never expose i
 - **GPU sizing.** The model, quantisation and context length must fit in VRAM. Concurrent model loads need all models to fit at once. Start with one model per node and measure.
 - **Data residency.** In local-only mode, prompts and outputs stay on your hardware. Disable cloud features to keep it that way.
 - **Scaling.** Ollama queues requests and returns a 503 when the queue is full. `OLLAMA_NUM_PARALLEL`, `OLLAMA_MAX_LOADED_MODELS` and `OLLAMA_MAX_QUEUE` tune behavior. Per the FAQ, each model processes 1 request at a time by default on most backends, up to 3 models per GPU stay loaded, and the queue holds 512 requests. Beyond that, scale by adding nodes behind a load balancer.
-- **Observability.** Log at the gateway: user, model, token counts, latency and status. Ollama's own logs are for debugging, not audit. Set latency targets early; our [AI latency budgets](/blog/ai-latency-budgets) piece explains how.
+- **Observability.** Log at the gateway: user, model, token counts, latency and status. Ollama's own logs are for debugging, not audit. Set latency targets early; our [AI latency budgets](/blog/ai-inference-explained) piece explains how.
 
 ## Ollama security, compliance and licensing
 

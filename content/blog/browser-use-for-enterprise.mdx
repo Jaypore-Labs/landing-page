@@ -81,7 +81,7 @@ Paralegals search court dockets and public registries that have no API. An agent
 - **Auth and SSO.** Trigger runs from your workflow system under a named service identity. Tie each run to the employee who requested it.
 - **Secrets.** Pull credentials from a vault at run time and use domain-scoped secrets. Never put passwords in the task text.
 - **Network boundaries.** Run each browser in its own container. Force all traffic through an egress proxy with a domain allowlist, and block internal IP ranges so a page cannot steer the agent into your network.
-- **Human in the loop.** Require approval before any irreversible step: submit, pay, delete, send. Our post on [safety guardrails](/blog/safety-guardrails) covers patterns.
+- **Human in the loop.** Require approval before any irreversible step: submit, pay, delete, send. Our post on [safety guardrails](/blog/constrained-decoding) covers patterns.
 - **Data residency.** Decide where the browser runs, where the model runs and where screenshots are stored. A self-hosted model and local browser keep data in your region.
 - **Scaling.** Treat runs as jobs on a queue with concurrency limits per target site. Portals rate-limit and block aggressive traffic.
 - **Observability.** Record each step, URL, screenshot and model call. Our guide to [agent observability](/blog/agent-observability) covers what to capture.

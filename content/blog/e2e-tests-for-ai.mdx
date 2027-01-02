@@ -52,7 +52,7 @@ Model output varies between runs, so exact-text assertions are the fastest route
 - **Required facts.** The summary contains the account number and the refund amount.
 - **Actions taken.** The agent called the right tool with the right arguments, and didn't call the ones it shouldn't.
 
-Tools already support this. [promptfoo's assertion types](https://www.promptfoo.dev/docs/configuration/expected-outputs/) include deterministic checks such as `is-json`, `contains-json` and `javascript`, trajectory checks such as `trajectory:tool-used` and `trajectory:tool-sequence`, and model-graded checks such as `llm-rubric`. Use code-based checks wherever you can. The Anthropic guide describes them as fast, cheap and reproducible, while model-based graders are non-deterministic and need calibration against human judgment. When you do need a model grader, [calibrate your judge](/blog/calibrating-your-judge) first.
+Tools already support this. [promptfoo's assertion types](https://www.promptfoo.dev/docs/configuration/expected-outputs/) include deterministic checks such as `is-json`, `contains-json` and `javascript`, trajectory checks such as `trajectory:tool-used` and `trajectory:tool-sequence`, and model-graded checks such as `llm-rubric`. Use code-based checks wherever you can. The Anthropic guide describes them as fast, cheap and reproducible, while model-based graders are non-deterministic and need calibration against human judgment. When you do need a model grader, [calibrate your judge](/blog/what-makes-an-eval-good) first.
 
 ## Handling nondeterminism and flaky AI tests
 
@@ -160,7 +160,7 @@ End-to-end tests for AI workflows are expensive and brittle. Use them sparingly.
 
 ## Related reading
 
-- [Integration tests for AI features](/blog/integration-tests-for-ai): the companion layer.
+- Integration tests for AI features: the companion layer.
 - [The new test pyramid](/blog/new-test-pyramid): the surrounding pattern.
 
 ---

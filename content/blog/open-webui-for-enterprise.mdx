@@ -37,7 +37,7 @@ Key capabilities, based on the project documentation and its configuration optio
 
 1. **A sanctioned internal AI assistant.** Replace shadow use of consumer chat tools with an approved portal behind SSO, with logs you own and models you choose.
 2. **One front door to many models.** Expose a curated list of models, some cloud and some self-hosted, and control which groups can use which. Put a model gateway behind it for keys and cost tracking.
-3. **Air-gapped or sovereign AI.** Run Open WebUI with local models on GPUs in your own data center for teams that cannot use external APIs at all. Smaller open models handle many internal tasks well; see why [small models are underrated](/blog/small-models-are-underrated).
+3. **Air-gapped or sovereign AI.** Run Open WebUI with local models on GPUs in your own data center for teams that cannot use external APIs at all. Smaller open models handle many internal tasks well; see why [small models are underrated](/blog/multi-model-routing).
 4. **Team knowledge bases.** Give a department a knowledge base of its own documents with group-scoped access.
 5. **Internal tool access.** Wire Tools to internal APIs so users can ask the assistant to look up an order or a ticket. Keep these read-only until you trust the controls. Our [MCP fundamentals tutorial](/blog/mcp-fundamentals-tutorial) covers the integration side.
 6. **Model evaluation by real users.** Let pilot groups compare models side by side on their actual work before you commit to a provider.
@@ -126,7 +126,7 @@ If you want a permissive license so you can rebrand freely, LibreChat or Anythin
 - **When you need a product UI, not a chat portal.** Customer-facing AI features belong in your own application, designed around the task. Open WebUI is a general chat interface.
 - **When you must white-label at scale without a license.** Above 50 users, the branding clause applies.
 - **When you need structured workflows.** Multi-step processes with approvals and system writes are better built in a workflow tool or custom service. Consider n8n or Dify, or custom code.
-- **When retrieval quality is critical.** Built-in knowledge bases are fine for convenience. For regulated answers you need tuned retrieval and [evals for retrieval](/blog/evals-for-retrieval).
+- **When retrieval quality is critical.** Built-in knowledge bases are fine for convenience. For regulated answers you need tuned retrieval and [evals for retrieval](/blog/rag-vs-fine-tuning).
 - **When nobody owns model governance.** A portal with many models and open Tools, and no owner, is a shadow AI problem with a nicer interface.
 
 ## How Jaypore Labs helps with Open WebUI
