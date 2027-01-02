@@ -15,6 +15,7 @@ export function RelatedInsights({ slugs, title, eyebrow = "Insights", className 
   const posts = slugs.map((s) => {
     const p = all.find((x) => x.slug === s);
     if (!p) throw new Error(`RelatedInsights: no blog post "${s}"`);
+    if (!p.index) throw new Error(`RelatedInsights: "${s}" is index: false; link an indexed article`);
     return p;
   });
   if (!posts.length) return null;
