@@ -63,7 +63,7 @@ A rescue should produce a document before it produces code. If the first thing y
   caption="You should be able to stop after any step and keep what you've paid for."
 />
 
-**The findings list** ranks each problem by severity, says where it is, and explains how to reproduce it. Raw scanner output isn't an audit. In the study above, AI auditors produced 11,150 raw reports, and after removing duplicates, testing and human review, 1,186 stood up. You're paying for that filtering. Our post on [security code audits](/blog/security-code-pattern-audits) covers how the triage works.
+**The findings list** ranks each problem by severity, says where it is, and explains how to reproduce it. Raw scanner output isn't an audit. In the study above, AI auditors produced 11,150 raw reports, and after removing duplicates, testing and human review, 1,186 stood up. You're paying for that filtering. Our post on [security code audits](/blog/getting-started-with-claude-code) covers how the triage works.
 
 **The verdict** should be per module. Screens are often worth keeping. The data model and the permission rules are where rebuilding is more likely to pay off, because everything else depends on them. Be skeptical of a full-rewrite quote from someone who hasn't opened the repository.
 
@@ -124,7 +124,7 @@ Send these in writing. The answers sort candidates quickly.
 2. **How will you check that one customer can't see another's data?** A good answer involves two test accounts and trying to break in, not only running a scanner. Lovable's documentation says its checks [can't replace a full security review](https://docs.lovable.dev/features/security).
 3. **Where will you make changes?** On a branch or a copy, never straight in the live app.
 4. **What would make you recommend a rebuild?** Look for specific conditions, such as a data model that can't separate customers.
-5. **Which tests will you leave behind?** At minimum: signup, the main thing your app does, and payment. Those keep running [after launch](/blog/post-launch-test-plan).
+5. **Which tests will you leave behind?** At minimum: signup, the main thing your app does, and payment. Those keep running [after launch](/blog/e2e-tests-for-ai).
 6. **Will you use AI tools, and who reviews the output?** "Yes, and I read every change" is a perfectly good answer.
 7. **Who owns the accounts?** You do: code, hosting, database, domain and Stripe.
 
@@ -144,13 +144,13 @@ Any experienced web developer, provided you control the Replit workspace, the da
 
 No. Freeze changes until the report arrives. Otherwise the findings describe an app that no longer exists.
 
-If the app has turned into a real product, the repair is also a good time to plan [the step from MVP to scale](/blog/mvp-to-scale-saas-journey). Our [engineering services](/services) cover audit, repair and rebuild work, and the [case studies](/portfolio) show the kind of production systems we build.
+If the app has turned into a real product, the repair is also a good time to plan [the step from MVP to scale](/services). Our [engineering services](/services) cover audit, repair and rebuild work, and the [case studies](/portfolio) show the kind of production systems we build.
 
 ## Related reading
 
-- [Claude Code for security code audits and CVE sweeps](/blog/security-code-pattern-audits)
+- [Claude Code for security code audits and CVE sweeps](/blog/getting-started-with-claude-code)
 - [Supabase enterprise: pricing, RLS, pgvector and hosting](/blog/supabase-for-enterprise)
-- [From MVP to scale: a practical guide for SaaS founders](/blog/mvp-to-scale-saas-journey)
+- [From MVP to scale: a practical guide for SaaS founders](/services)
 
 ---
 

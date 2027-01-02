@@ -37,7 +37,7 @@ These are the patterns where n8n earns its keep.
 6. **Scheduled reporting and reconciliation.** Nightly jobs that pull data from two systems, compare, and open tickets for mismatches.
 7. **Event-driven alerting.** Watch a database, queue or monitoring tool, enrich the event, and notify the owning team with context.
 
-If your use case involves AI agents calling tools, our [multi-agent orchestration guide](/blog/multi-agent-orchestration) covers the design questions n8n will not answer for you.
+If your use case involves AI agents calling tools, our [multi-agent orchestration guide](/blog/ai-agent-kitchen-brigade) covers the design questions n8n will not answer for you.
 
 ## n8n use cases by industry
 
@@ -131,7 +131,7 @@ The honest framing: Zapier and Make win on speed for non-technical teams when da
 - **When you need durable, long-running transactions.** Multi-day sagas with compensation logic and strict exactly-once semantics belong in a workflow engine like Temporal, written and tested as code.
 - **When nobody will own it.** Visual workflows sprawl. Without naming, review and Git-based promotion, you end up with hundreds of undocumented flows that only one person understands.
 - **When throughput is extreme.** n8n scales horizontally, but a high-volume streaming pipeline is better served by a message broker and purpose-built consumers.
-- **When the AI step is the hard part.** n8n will call a model. It will not evaluate retrieval quality or catch regressions for you. See our posts on [agent observability](/blog/agent-observability) and [evals for retrieval](/blog/evals-for-retrieval).
+- **When the AI step is the hard part.** n8n will call a model. It will not evaluate retrieval quality or catch regressions for you. See our posts on [agent observability](/blog/agent-observability) and [evals for retrieval](/blog/rag-vs-fine-tuning).
 
 ## How we help
 

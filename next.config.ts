@@ -1,3 +1,4 @@
+import { retiredBlogRedirects } from "./src/data/blog-redirects";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -68,6 +69,7 @@ const nextConfig: NextConfig = {
         destination: "/portfolio",
         permanent: true,
       },
+      ...retiredBlogRedirects,
     ];
   },
 };

@@ -38,7 +38,7 @@ vLLM earns its place when volume, concurrency or cost per token matter:
 6. **Structured extraction.** Schema-constrained output for pipelines that feed downstream systems and cannot tolerate malformed JSON.
 7. **Agent workloads.** Tool-calling models with long contexts, where prefix caching cuts the cost of repeated system prompts.
 
-The economics are the point. Our [token economics](/blog/token-economics) piece explains how to compare self-hosted cost per token with API pricing honestly.
+The economics are the point. Our [token economics](/blog/ai-inference-explained) piece explains how to compare self-hosted cost per token with API pricing honestly.
 
 ## Use cases by industry
 
@@ -94,7 +94,7 @@ Firms and legal departments can host models for contract review and clause extra
 - **GPU sizing.** Weights, KV cache and context length all compete for VRAM. Larger models need tensor parallelism across several GPUs. Quantisation trades some quality for capacity. Benchmark your own prompts and output lengths before buying hardware.
 - **Data residency.** Weights and inference stay in your region and account. Mirror weights internally so production nodes do not reach out to public hubs.
 - **Scaling.** Scale horizontally with replicas behind the gateway. On Kubernetes, the project's [production-stack](https://github.com/vllm-project/production-stack) is a reference for cluster-wide deployment. Model load time is real, so keep warm capacity.
-- **Observability.** vLLM exposes Prometheus metrics. Track time to first token, tokens per second, queue depth and KV cache use, and log usage per caller at the gateway. Our [AI latency budgets](/blog/ai-latency-budgets) piece covers setting targets.
+- **Observability.** vLLM exposes Prometheus metrics. Track time to first token, tokens per second, queue depth and KV cache use, and log usage per caller at the gateway. Our [AI latency budgets](/blog/ai-inference-explained) piece covers setting targets.
 
 ## Security, compliance and licensing
 

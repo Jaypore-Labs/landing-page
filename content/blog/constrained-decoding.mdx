@@ -170,7 +170,7 @@ def extract_invoice(text: str) -> dict:
     return invoice
 ```
 
-In a real system, step 3 is a Pydantic or Zod model that repeats the whole schema as well as the business rules, as described in [output validation](/blog/output-validation-libs). The repetition is deliberate. Anthropic's own documentation says that [in rare cases](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) a response might not match the schema, and a validator also protects you on the day someone changes provider.
+In a real system, step 3 is a Pydantic or Zod model that repeats the whole schema as well as the business rules, as described in output validation. The repetition is deliberate. Anthropic's own documentation says that [in rare cases](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) a response might not match the schema, and a validator also protects you on the day someone changes provider.
 
 ## Schema design rules for constrained decoding
 
@@ -222,7 +222,7 @@ Designing these boundaries between models and the systems that depend on them is
 ## Related reading
 
 - [Structured output: JSON mode vs schemas](/blog/structured-output)
-- [Output validation with Pydantic and Zod](/blog/output-validation-libs)
+- Output validation with Pydantic and Zod
 - [Hallucination checks](/blog/hallucination-checks)
 - [vLLM for enterprise](/blog/vllm-for-enterprise)
 

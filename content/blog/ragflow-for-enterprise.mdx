@@ -91,7 +91,7 @@ Research offices and libraries can index papers and reports with the Paper metho
 - **Sizing.** The README's recommended starting point is 4 CPU cores, 16 GB RAM and 50 GB disk, and notes that real needs depend on data volume, parsing and concurrency. In the open-source 1.0 release, DeepDoc parsing runs on CPU, so plan CPU capacity for ingestion. GPU sizing applies to the model servers, not RAGFlow itself.
 - **Data residency.** Documents, chunks and indexes stay in your stores. If you use hosted models, chunks are sent to that provider at query time. Use self-hosted models to keep everything in-region.
 - **Scaling.** Separate ingestion load from query load, schedule bulk parsing off-peak, and scale the document engine and model endpoints independently.
-- **Observability.** Track parse failures, ingestion lag, retrieval hit rates and answer latency. Build a retrieval eval set early; see [evals for retrieval](/blog/evals-for-retrieval).
+- **Observability.** Track parse failures, ingestion lag, retrieval hit rates and answer latency. Build a retrieval eval set early; see [evals for retrieval](/blog/rag-vs-fine-tuning).
 
 ## Security, compliance and licensing
 

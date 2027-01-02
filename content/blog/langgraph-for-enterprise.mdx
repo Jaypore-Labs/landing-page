@@ -37,7 +37,7 @@ LangGraph fits work that has several steps, needs state, and needs a person to a
 3. **Internal support agents.** Answer employee questions from policy documents, and escalate with full context when the agent is not confident.
 4. **Multi-step research.** Plan a set of searches, run them, compare results and produce a sourced report. Our post on [plan vs act loops](/blog/plan-vs-act-loop) covers the pattern.
 5. **Long-running operations.** Jobs that wait hours or days for an external event, such as a signed document or a supplier reply, and then continue.
-6. **Supervisor and worker agents.** A coordinating agent hands narrow tasks to specialized sub-agents. See [multi-agent orchestration](/blog/multi-agent-orchestration).
+6. **Supervisor and worker agents.** A coordinating agent hands narrow tasks to specialized sub-agents. See [multi-agent orchestration](/blog/ai-agent-kitchen-brigade).
 
 ## Use cases by industry
 
@@ -94,7 +94,7 @@ For HIPAA, SOC 2 and GDPR, the library itself is not the concern. The concern is
 What you must add yourself:
 
 - Per-user authorization on every tool call.
-- Input and output guardrails. See [safety guardrails](/blog/safety-guardrails).
+- Input and output guardrails. See [safety guardrails](/blog/constrained-decoding).
 - Evaluation suites that run on every change to prompts or graph structure.
 - Retention and deletion for checkpoints.
 - Cost limits per run and per tenant.
@@ -116,7 +116,7 @@ Our honest view: for one model call plus a couple of tools, plain code is often 
 - **When you need a no-code builder.** LangGraph is a developer framework.
 - **When the workflow is fully deterministic.** Use a standard workflow engine; add a model call only where judgment is needed.
 - **When your team is not Python or TypeScript.** Other ecosystems have their own options.
-- **When you cannot invest in operations.** Durable state, traces and evals need owners. Long-running agents need more care, as we cover in [long-horizon tasks](/blog/long-horizon-tasks).
+- **When you cannot invest in operations.** Durable state, traces and evals need owners. Long-running agents need more care, as we cover in [long-horizon tasks](/blog/plan-vs-act-loop).
 
 ## How we help
 

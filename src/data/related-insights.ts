@@ -7,12 +7,12 @@
 export const industryInsights: Record<string, string[]> = {
   healthcare: ["agents-in-healthcare", "hipaa-and-ai", "medieval-scribes-ai-scribes", "agents-in-pharma", "hallucination-checks", "pii-in-test-fixtures"],
   "financial-services": ["agents-in-finance-compliance", "claude-code-forecast-commentary", "eu-ai-act-engineering-impact", "ai-procurement-questions", "pii-in-test-fixtures", "ai-inference-explained"],
-  insurance: ["agents-in-insurance", "hallucination-checks", "eu-ai-act-engineering-impact", "building-your-first-eval-set", "ai-procurement-questions", "confidence-calibration"],
-  legal: ["agents-in-legal", "hallucination-checks", "rag-is-a-public-library", "confidence-calibration", "eu-ai-act-engineering-impact", "rag-vs-fine-tuning"],
-  manufacturing: ["agents-in-manufacturing", "agents-in-energy", "ai-cost-attribution", "agent-supervision-loops", "ai-incident-response", "ai-feature-flags"],
+  insurance: ["agents-in-insurance", "hallucination-checks", "eu-ai-act-engineering-impact", "building-your-first-eval-set", "ai-procurement-questions", "what-makes-an-eval-good"],
+  legal: ["agents-in-legal", "hallucination-checks", "rag-is-a-public-library", "what-makes-an-eval-good", "eu-ai-act-engineering-impact", "rag-vs-fine-tuning"],
+  manufacturing: ["agents-in-manufacturing", "ai-inference-explained", "ai-cost-attribution", "agent-supervision-loops", "ai-incident-response", "ai-feature-flags"],
   logistics: ["agents-in-logistics", "ai-incident-response", "ai-and-air-traffic-control", "agent-supervision-loops", "semantic-caching", "multi-model-routing"],
   retail: ["agents-in-retail", "agents-in-fashion", "agents-in-customer-support", "semantic-caching", "ab-testing-ai-agents", "is-saas-dead"],
-  "education-research": ["agents-in-education", "rag-is-a-public-library", "building-your-first-eval-set", "vector-db-architecture", "rag-vs-fine-tuning", "agents-in-non-profit"],
+  "education-research": ["agents-in-education", "rag-is-a-public-library", "building-your-first-eval-set", "vector-db-architecture", "rag-vs-fine-tuning", "what-makes-an-eval-good"],
 };
 
 export const pageInsights = {
