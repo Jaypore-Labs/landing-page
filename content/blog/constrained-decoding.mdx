@@ -1,85 +1,231 @@
 ---
 title: "Constrained decoding: the underrated lever"
-description: "When grammars constrain the model's output token-by-token, retries become unnecessary. Where the tooling supports it, use it."
+description: "Constrained decoding forces LLM output to fit a grammar or JSON Schema, token by token. What it guarantees, what it costs, and why you still validate."
 date: "2026-04-28"
+updated: "2027-01-02"
 author: "Yash Shah"
 category: "Engineering"
 tags: ["LLM", "Constrained Decoding", "Engineering", "Predictable Output", "Grammars"]
+takeaways:
+  - "Constrained decoding blocks every token that would break your grammar or schema. It guarantees the shape of a finished answer, never whether the values are right."
+  - "An accepted schema is not always an enforced one. Providers reject, ignore or skip different JSON Schema keywords, so validate every response in your own code."
+  - "Recent studies trace most of the quality loss to the prompt and output format, not the token mask. Let the model reason before it fills in fields."
+  - "Keep an exit in every schema: nullable fields, an unknown option in enums, and a code path for refusals and cut-off responses."
 ---
 
-A team's structured-output reliability sat at 96%. The 4% misses were the source of every "wait, what?" incident. The team's solution — retry-on-validation-failure — added latency and didn't always succeed. Constrained decoding raised reliability to 99.7%.
+Constrained decoding is a way of generating text in which a language model may only pick tokens that keep its output valid under a grammar or schema. It guarantees that a completed answer has the right shape, such as JSON that matches your JSON Schema, but it does not guarantee that the values inside are correct.
 
-When the model's output is constrained at the token level by a grammar, the validation success rate climbs to nearly 100%. The cost: more setup work, sometimes a slight quality trade-off in fluent prose.
+That makes it a strong replacement for "ask for JSON, parse, retry on failure", and a poor replacement for validation. The engineering work is in knowing where the guarantee stops: which parts of your schema are enforced, what happens when a response is cut off, and what the constraint does to quality and latency.
 
-## Where grammars beat retries
+## How constrained decoding works, token by token
 
-Constrained decoding wins when:
+At every step a model assigns a score to each token in its vocabulary, and a sampler picks one. Constrained decoding adds a step between the two. A grammar engine tracks what has been written so far, works out which tokens could legally come next, and rules out the rest.
 
-- The output is highly structured (JSON, SQL, code in a specific language).
-- The schema is fixed and known at request time.
-- The provider supports grammar-constrained output.
-- The cost of retry is high (latency, money, user-facing).
+<Flow
+  title="One step of constrained decoding"
+  steps="Compile::The JSON Schema, regex or grammar becomes a parser. Done once per schema, then cached. | Score::The model scores every token in the vocabulary, as usual. | Mask*::The engine sets the probability of every illegal token to zero. | Sample::The sampler picks from the legal tokens that remain. | Advance::The parser moves forward and the next step begins."
+  caption="The model still chooses. The grammar only decides what it may choose from."
+/>
 
-It loses when:
+OpenAI [describes this design](https://openai.com/index/introducing-structured-outputs-in-the-api/) for its Structured Outputs feature: the schema is converted to a context-free grammar, and invalid tokens are masked to a probability of zero after each token. Training alone took the model in that announcement to 93% on OpenAI's complex-schema evaluation. Adding the constraint took it to 100%. Those are the vendor's own 2024 figures for one model, but they show the division of labor well: training makes valid output likely, and the mask makes invalid output unreachable.
 
-- The output is mostly prose with structure embedded.
-- Schema varies per request.
-- Provider doesn't support it.
-- The grammar is so restrictive it cripples generation quality.
+## What constrained decoding guarantees, and what it doesn't
 
-## Cost shape
+<Compare
+  title="Where the guarantee stops"
+  leftTitle="Still your problem"
+  rightTitle="Handled by the grammar"
+  left="Values that are well formed and wrong | Responses cut off at the token limit | Refusals, which arrive outside your schema | Rules across fields, such as line items adding up to a total | Schema keywords the provider doesn't enforce"
+  right="Valid JSON syntax, with no stray prose or code fences | Required keys present and correctly named | The right type in each field | Enum values limited to your list | No fields you didn't define"
+/>
 
-Grammar-constrained generation:
+The left column is the dangerous one, because little in it fails loudly. Three cases deserve explicit handling.
 
-- Often slightly slower per token (overhead).
-- Eliminates retry rounds (faster overall).
-- Uses fewer tokens (no malformed output to throw away).
+**Truncation.** A mask controls which token comes next. It can't make the model finish. Anthropic's documentation says a response that stops at `max_tokens` [might not match your schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting), and OpenAI's launch post gives the same warning.
 
-Net: usually faster and cheaper than retry-based approaches.
+**Refusals.** When Claude declines a request, the refusal message takes precedence over the schema. OpenAI also tells developers to handle refusals separately. Code that goes straight to `json.loads` will report a parsing bug when the real event was a policy decision.
 
-## Tooling state
+**Plausible wrong values.** A date field will contain a date. Whether it is the invoice date or the due date is a question for evaluation and [hallucination checks](/blog/hallucination-checks), not for a grammar.
 
-Provider support varies. Anthropic, OpenAI, and others have varying degrees of grammar/schema enforcement. Open-source frameworks (Outlines, Guidance, llguidance) provide grammar constraints over open-source models.
+## Constrained decoding vs JSON mode, retries and validation
 
-The tooling is improving. Where it's mature, use it. Where it's not, fall back to schema + validation.
+These get treated as alternatives. They work at different layers.
 
-## Reviewer ritual
+| Technique | What it does | What it misses |
+| --- | --- | --- |
+| Prompting for JSON | Makes the right shape likely | Everything, some of the time |
+| JSON mode | Makes the output parse | Your field names, types and enums |
+| Constrained decoding with a schema | Makes the output match the enforced part of your schema | Wrong values, refusals, truncation |
+| Validation in your code | Catches any rule you can express | It only detects; you still decide what happens next |
+| Retry | Gives the model another attempt | Adds latency and cost, and can fail the same way again |
 
-When adopting constrained decoding:
+For a fixed schema, use constrained decoding and validation together, and keep retries for the failures that remain. We cover the difference between the two API modes in [JSON mode vs schemas](/blog/structured-output).
 
-- Eval the constrained version against the unconstrained baseline.
-- Check for quality regressions on tasks where the constraint is less natural.
-- Verify the cost shape matches expectations.
-- Document the constraint rules so future engineers understand them.
+## Does constrained decoding hurt output quality?
 
-## A real adoption
+The mask itself seems to do little harm. The output format you ask for can do a lot, and the two are often confused.
 
-A team adopted constrained decoding for their data-extraction pipeline:
+The worry dates from a 2024 paper, [Let Me Speak Freely?](https://arxiv.org/abs/2408.02442), which reported a significant decline in reasoning under format restrictions. Later work separated the causes:
 
-- Pre: 96% schema validity, 4% retries, occasional misses.
-- Post: 99.8% schema validity, near-zero retries.
+- [The Format Tax](https://arxiv.org/abs/2604.03616) (April 2026) compared asking for a format with enforcing one. Of 39 test conditions with a significant effect, 36 already showed it from the prompt alone, before any constraint was applied.
+- [Constrained Decoding: Harmful or Beneficial?](https://arxiv.org/abs/2610.35328) (revised December 2026) attributes the apparent loss to comparisons that used different prompts and formats. With those matched, its authors report that constrained decoding equaled or beat unconstrained decoding.
+- [JSONSchemaBench](https://arxiv.org/html/2501.10868v3) measured an 8B model on GSM8K math problems at 80.1% unconstrained, and between 81.6% and 83.8% with four different constraint engines.
 
-Quality of extracted fields was equivalent. Latency dropped (no retries). Cost dropped slightly.
+The evidence comes mostly from open models on academic tasks, so treat it as a strong prior and not as proof about your workload. It does point to a practical design: **let the model think in free text, then constrain the answer.** In The Format Tax, answering freely first and formatting in a second turn significantly improved 42 of 72 comparisons and made 3% worse. A reasoning model that thinks before the constrained part begins follows the same principle.
 
-The team kept unconstrained mode for prose-heavy tasks. The mix matched the workload.
+Constraints also don't add ability. In a [September 2026 study of small models](https://arxiv.org/abs/2609.23742), constrained decoding brought all five models to 100% schema validity on 14 tasks. The smallest, at 0.6B parameters, scored 0.200 on a multi-call tool task both with and without it. Perfectly formed wrong answers are harder to notice than broken ones, so track field accuracy separately from schema validity.
 
-## What we won't ship
+## What constrained decoding costs in latency
 
-**Constrained decoding for prose-heavy tasks** without quality eval.
+There are two costs: compiling the schema, and computing a mask for each token.
 
-**Adoption** without provider stability assessment (will the provider continue supporting this?).
+**Compilation** is paid on first use. OpenAI's launch post said typical schemas take under 10 seconds on the first request and complex ones up to a minute, with later requests served from cache. Anthropic also compiles schemas to grammars, and on Claude 5.5 and earlier models it [caches them for 24 hours](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models) from last use. A stable schema pays this rarely. A schema generated per request can pay it every time.
 
-**Migration** from constrained to unconstrained without notice.
+**Masking** depends heavily on the engine. The [LLGuidance](https://github.com/guidance-ai/llguidance) project reports about 50 microseconds of CPU time per mask on average with a 128k-token vocabulary. Constrained output can even be faster than free text, because when the grammar allows only one continuation, such as a required key name, an engine can insert it without asking the model.
 
-## Close
+<BarChart
+  title="Milliseconds per output token, medium-difficulty schemas"
+  data="Unconstrained::16.68 | Guidance*::7.57 | llama.cpp grammar::29.08 | Outlines::46.57"
+  caption="Lower is better. Llama 3.1 8B on one A100, batch size 1. These are early 2025 versions, so use the chart to see how far engines differ, not to choose one today."
+  source="JSONSchemaBench, Table 2 (February 2025)"
+/>
 
-Constrained decoding is the underrated lever. Where supported and applicable, it nearly eliminates structured-output failures. The setup work is real. The reliability gain is large. Most teams could ship more constrained-decoding paths than they currently do.
+The [same table](https://arxiv.org/html/2501.10868v3) puts median compile time at 8.05 seconds for Outlines and 0.01 seconds for Guidance. Those versions are almost two years old, so run your own schemas on current ones before you decide.
+
+## Structured output support across OpenAI, Claude, Gemini and vLLM
+
+This is what the vendors document as of January 2027.
+
+| Platform | How you ask for it | What to watch |
+| --- | --- | --- |
+| [OpenAI API](https://developers.openai.com/api/docs/guides/structured-outputs) | `text.format` with `json_schema`, or strict function tools | Every field must be required, and `allOf`, `not` and `if`/`then` are unsupported. Limits include 10 levels of nesting and 1,000 enum values |
+| [Claude API](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules) | `output_config.format`, or `strict: true` on tools | No recursive `$defs` and no numeric bounds. `minLength` and `maxLength` are accepted but not enforced |
+| [Gemini API](https://ai.google.dev/gemini-api/docs/structured-output) | A response schema in JSON Schema form | Some unsupported keywords, including `minLength` and `uniqueItems`, are dropped with no error |
+| [vLLM](https://docs.vllm.ai/en/latest/features/structured_outputs/) | `structured_outputs` with a JSON Schema, regex, choice list, grammar or structural tag | The older `guided_json` fields were removed in v0.12.0 |
+
+For formats other than JSON, OpenAI's custom tools accept [Lark or regex grammars](https://developers.openai.com/api/docs/guides/function-calling), with sampling constrained by LLGuidance.
+
+If you run your own models, two recent changes matter. vLLM [v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0), released in December 2026, removed the `lm-format-enforcer` backend and can now use more than one structured-output backend on a single server in `auto` mode. And [XGrammar-2](https://blog.mlc.ai/2026/05/04/xgrammar-2-fast-customizable-structured-generation), released in May 2026, added structural tags, which give tool calls and other agent output formats one shared description. The wider serving decision is covered in [vLLM for enterprise](/blog/vllm-for-enterprise).
+
+### An accepted schema is not always an enforced schema
+
+The third column of that table is easy to miss. Take a minimum length on a string. Gemini drops the keyword without an error, and Claude accepts it without enforcing it. In both cases the request succeeds, and nothing in your code shows that the rule was never applied.
+
+Open-source engines have the same gap. JSONSchemaBench took real schemas from GitHub and measured how often each framework both accepted the schema and produced output that complied with it.
+
+<BarChart
+  title="Share of real-world schemas satisfied"
+  data="No constraint::38 | Guidance*::69 | llama.cpp::57 | XGrammar::52 | Outlines::29"
+  format="pct"
+  caption="Empirical coverage on the GitHub Medium set of 1,976 schemas, using a 1B model. A schema the framework rejects counts against it. Early 2025 versions."
+  source="JSONSchemaBench, Table 4 (February 2025)"
+/>
+
+The ranking is dated. The lesson isn't: support for JSON Schema is partial, and it varies by engine and version. Before you rely on a keyword, send a prompt that tempts the model to break it and see what comes back.
+
+## A production pattern: constrain, check the stop reason, validate
+
+This example extracts invoice data with the Claude API. The order of the checks carries over to any provider.
+
+```python
+import json
+import anthropic
+
+client = anthropic.Anthropic()
+
+INVOICE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "supplier": {"type": "string"},
+        "currency": {"type": "string", "enum": ["USD", "EUR", "GBP", "unknown"]},
+        "due_date": {"type": ["string", "null"]},
+        "line_totals_cents": {"type": "array", "items": {"type": "integer"}},
+        "total_cents": {"type": "integer"},
+    },
+    "required": [
+        "supplier", "currency", "due_date", "line_totals_cents", "total_cents",
+    ],
+    "additionalProperties": False,
+}
+
+def extract_invoice(text: str) -> dict:
+    response = client.messages.create(
+        model="claude-opus-5-6",
+        max_tokens=8000,
+        messages=[{"role": "user", "content": f"Extract the invoice data:\n\n{text}"}],
+        output_config={"format": {"type": "json_schema", "schema": INVOICE_SCHEMA}},
+    )
+
+    # 1. Did the model finish? Refusals and truncation end up here.
+    if response.stop_reason != "end_turn":
+        raise RuntimeError(f"Incomplete extraction: {response.stop_reason}")
+
+    # 2. The shape is constrained, so parsing should succeed.
+    raw = next(block.text for block in response.content if block.type == "text")
+    invoice = json.loads(raw)
+
+    # 3. The rules the schema does not express.
+    if sum(invoice["line_totals_cents"]) != invoice["total_cents"]:
+        raise ValueError("Line items do not add up to the total")
+    return invoice
+```
+
+In a real system, step 3 is a Pydantic or Zod model that repeats the whole schema as well as the business rules, as described in [output validation](/blog/output-validation-libs). The repetition is deliberate. Anthropic's own documentation says that [in rare cases](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) a response might not match the schema, and a validator also protects you on the day someone changes provider.
+
+## Schema design rules for constrained decoding
+
+1. **Give the model a way out.** If a field is a required string and the document doesn't contain it, the model has to write something. Allow `null`, and add `unknown` or `other` to enums.
+2. **Require every key and make values nullable.** OpenAI insists on this. On Claude 5.5 and earlier, [Anthropic recommends it](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models), because a model that skips an optional property can't go back to it after writing a later one.
+3. **Put evidence before conclusions.** OpenAI emits keys in schema order, and Claude keeps schema order for required properties. If a rationale comes after the decision, it can't inform the decision.
+4. **Keep the schema stable.** Changing it can trigger a new compile, and on Claude it also invalidates the prompt cache for that conversation.
+5. **Move numeric and cross-field rules into code.** Provider support for them varies, and your own validator works everywhere.
+6. **Don't accept schemas from untrusted users.** Researchers have shown that the schema itself can carry a jailbreak, with [reported attack success rates of 94.3% to 99.5%](https://arxiv.org/abs/2503.24191) against flagship models. Treat a schema as part of your prompt, with the same review and access control.
+
+## When to use constrained decoding, and when to skip it
+
+Use it when software reads the output: data extraction, classification, tool arguments, routing decisions, queries in a restricted language. If a parser sits downstream and the shape is known in advance, constrained decoding should be the default.
+
+Skip it, or confine it to a final step, in these cases:
+
+- **People read the output.** Forcing a report into JSON fields adds format pressure and buys nothing.
+- **The task needs long reasoning.** Let the model work in free text first, then constrain a short answer.
+- **The structure changes with every request.** Compile cost and limited testing can outweigh the benefit.
+- **The schema is close to the provider's limits.** Split the job into smaller calls with simpler schemas.
+
+### Rollout checklist
+
+- Build an evaluation set of real inputs, including ones with missing fields and ones the model should refuse.
+- Run the constrained and unconstrained versions with the same prompt. Compare field accuracy as well as schema validity.
+- List every keyword in your schema and mark it enforced, ignored or rejected for your provider and model version.
+- Measure first-request latency separately from cached latency.
+- Log the stop reason, validation failures and the rate of `null` and `unknown` values. A sudden rise in any of them is an early warning.
+- Repeat the run whenever the model, serving engine or schema changes.
+
+<KeyLine>Constrained decoding removes a class of bugs you can see. Validation and evaluation are for the ones you can't.</KeyLine>
+
+## Constrained decoding FAQ
+
+### Is constrained decoding the same as structured output?
+
+Structured output is the feature, and constrained decoding is a technique used to deliver it. A system can also produce structured output through prompting and retries, with a much weaker guarantee.
+
+### Does constrained decoding guarantee valid JSON?
+
+For a response that completes normally, and for the parts of the schema the engine enforces, that is what it is built to do. Refusals and truncated responses can still fail to parse, so check the stop reason first.
+
+### Does constrained decoding stop hallucinations?
+
+No. It can limit an answer to a list of allowed values, which rules out invented categories. The model can still choose the wrong one.
+
+Designing these boundaries between models and the systems that depend on them is part of our [architecture and integration work](/solutions).
 
 ## Related reading
 
-- [Structured output](/blog/structured-output) — preceding layer.
-- [Output validation libs](/blog/output-validation-libs) — companion approach.
+- [Structured output: JSON mode vs schemas](/blog/structured-output)
+- [Output validation with Pydantic and Zod](/blog/output-validation-libs)
+- [Hallucination checks](/blog/hallucination-checks)
+- [vLLM for enterprise](/blog/vllm-for-enterprise)
 
 ---
 
-*We build AI-enabled software and help businesses put AI to work. If you're adopting constrained decoding, we'd love to hear about it. [Get in touch.](/contact)*
+**Putting model output into systems that can't tolerate surprises?** We design and build AI-enabled software with the validation, evaluation and fallback paths it needs in production. [Talk to a senior architect](/contact).
